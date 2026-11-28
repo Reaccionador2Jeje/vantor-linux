@@ -1,0 +1,61 @@
+name: Build and publish VANTOR Hyprland theme
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/hyprland-vantor/**"
+      - ".github/workflows/build-nyan-hyprland-theme.yml"
+      - "tools/publish-package.sh"
+permissions:
+  contents: write
+concurrency:
+  group: vantor-nyan-hyprland-theme
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate config, session and original wallpaper; assemble package
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          root="$PWD/build/vantor-hyprland-theme"
+          test -s desktop/hyprland-vantor/hyprland.conf
+          test -s desktop/hyprland-vantor/wallpaper.svg
+          test -s desktop/hyprland-vantor/vantor-hyprland.desktop
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse('desktop/hyprland-vantor/wallpaper.svg')
+          cfg=open('desktop/hyprland-vantor/hyprland.conf',encoding='utf-8').read()
+          for item in ('$mainMod = SUPER', 'col.active_border', 'animations {', 'workspace = 1,'):
+              assert item in cfg, f'missing config feature: {item}'
+          assert 'exec-once' not in cfg, 'theme must not start undeclared optional services'
+          print('[OK] VANTOR Hyprland config and original wallpaper validated')
+          PY
+          install -D -m 0644 desktop/hyprland-vantor/hyprland.conf "$root/usr/share/vantor/hyprland/hyprland.conf"
+          install -D -m 0644 desktop/hyprland-vantor/wallpaper.svg "$root/usr/share/vantor/hyprland/wallpaper.svg"
+          install -D -m 0644 desktop/hyprland-vantor/vantor-hyprland.desktop "$root/usr/share/wayland-sessions/vantor-hyprland.desktop"
+          install -D -m 0644 desktop/hyprland-vantor/README.md "$root/usr/share/doc/vantor-hyprland-theme/README.md"
+          mkdir -p build
+          tar -czf build/vantor-hyprland-theme-0.1.0-all.tar.gz -C "$root" .
+          tar -tzf build/vantor-hyprland-theme-0.1.0-all.tar.gz
+          sha256sum build/vantor-hyprland-theme-0.1.0-all.tar.gz
+      - name: Publish to official Nyan repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tools/publish-package.sh \
+            build/vantor-hyprland-theme-0.1.0-all.tar.gz \
+            vantor-hyprland-theme 0.1.0 all \
+            "VANTOR Hyprland anime-inspired config and original wallpaper (not the compositor)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vantor-hyprland-theme-0.1.0
+          path: build/vantor-hyprland-theme-0.1.0-all.tar.gz
+          if-no-files-found: error
+          retention-days: 30
