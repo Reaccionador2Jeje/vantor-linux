@@ -66,7 +66,9 @@ The interactive installer now includes these additional setup actions:
 - **Additional packages:** refreshes the selected Nyan index and accepts package names separated by spaces. Nyan verifies package checksums and dependency metadata as it installs.
 - **System preferences:** saves hostname, locale (`/etc/locale.conf`) and timezone (`/etc/timezone`); copies the timezone file to `/etc/localtime` when it exists in the Live environment.
 
-These options are also available from the installer menu after installation. The current package selection prompt uses package names rather than a graphical catalog; package availability depends on the selected mirror and architecture. Static networking requires the BusyBox `ip` applet in the image.
+These options are also available from the installer menu after installation. Before any of these four target-modifying actions writes files or invokes Nyan, the selected target must already exist as a directory, must not be a symbolic link or `/`, and must be a mounted filesystem. The installer canonicalizes the path and checks the mount with `mountpoint` (or `/proc/mounts` when that utility is unavailable); it refuses missing or unmounted targets instead of creating them. Use the exact mount point of the installed system, as with the main installation flow. This guard does not change the installed Live-account policy. The current package selection prompt uses package names rather than a graphical catalog; package availability depends on the selected mirror and architecture. Static networking requires the BusyBox `ip` applet in the image.
+
+The interactive network, Nyan mirror, additional-package and system-preference actions now share the same mounted-target safety requirement. Network configuration can still apply settings to the running Live session where applicable; the new check specifically prevents writing target configuration or running Nyan against the wrong root.
 
 
 ## Disk inspection and GRUB BIOS installation
