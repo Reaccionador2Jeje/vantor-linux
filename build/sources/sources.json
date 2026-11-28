@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "project": "VANTOR Linux",
+    "schema_version": 1,
+    "project": "VANTOR Linux",
   "target": "x86_64-vantor-linux-gnu",
   "status": "bootstrap-pinned",
   "policy": "Bootstrap sources are pinned using upstream-published checksums. Kernel 6.18.65 SHA-256 is sourced from kernel.org sha256sums.asc. Remaining components stay unpinned until their own upstream digests or signatures are verified.",
@@ -60,7 +60,7 @@
       "status": "pinned",
       "sha512": null,
       "mirrors": [
-        "https://sources.buildroot.net/busybox-1.37.0.tar.bz2"
+        "https://www.busybox.net/downloads/busybox-1.37.0.tar.bz2"
       ]
     },
     {
