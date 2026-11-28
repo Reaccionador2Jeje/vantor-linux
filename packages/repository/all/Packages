@@ -1,2 +1,2 @@
 # VANTOR-PACKAGES 1
-vantor-desktop-config	0.1.0	all	356745ed995329f25f42cd5a7b4539bfce05d48a34a30969580fcc10d55290e0	vantor-desktop-config-0.1.0-all.tar.gz	VANTOR branded Openbox and tint2 desktop session configuration	xorg-server,openbox,tint2,xsetroot
+vantor-desktop-config	0.1.0	all	385eadbb36cab629b64e86ff16a95a6d2cdcde431ac550abed9aab35472deb60	vantor-desktop-config-0.1.0-all.tar.gz	VANTOR branded Openbox and tint2 desktop session configuration	xorg-server,openbox,tint2,xsetroot
