@@ -6,27 +6,36 @@
 
 **ONE SYSTEM. EVERY GENERATION.**
 
-VANTOR is an independent Linux distribution project for universal computing. It is being built from source rather than derived from an existing Linux distribution.
+VANTOR is an independent Linux distribution project built from source rather than derived from an existing distribution.
 
-> **Status:** early development — Genesis 0.1.0. This repository does not yet contain a bootable operating-system image.
+> **Status: experimental — Genesis 0.1.0.** An earlier x86_64 CI build produced an ISO that reached the Live shell in QEMU. This is not proof that the latest build, physical hardware, or an installed system boots. Do not use VANTOR on a production system or valuable data.
+
+## Try VANTOR first
+
+1. Open the [x86_64 ISO build workflow](../../actions/workflows/build-image.yml) and select a successful run. Its ISO is an Actions artifact, subject to expiration and GitHub's download requirements.
+2. Check that the corresponding [QEMU boot test](../../actions/workflows/test-image-qemu.yml) also succeeded for that build. A successful build alone does not prove it boots.
+3. Download the artifact and try the ISO in an isolated virtual machine. For Android, see the [Limbo guide](docs/testing-limbo.md). Back up data and avoid attaching important disks.
+4. The [installer guide](docs/installer.md) describes the experimental manual installation path and its limits. The installer does not partition or format disks, and current Live images do not bundle the GRUB tools needed to finish bootloader installation. A complete installed-system boot has not been validated.
+
+The i486 Legacy image has a separate [build workflow](../../actions/workflows/build-legacy-image.yml); its boot and real-hardware compatibility are not yet confirmed. The earlier successful [x86_64 build](../../actions/runs/46091676515) and [QEMU test](../../actions/runs/46092967766) are historical results, not a guarantee for subsequent commits.
 
 ## Official identity
 
 The official identity uses a metallic V emblem and cyan orbital ring, with a deep-space navy interface palette. The source of truth is [assets/branding/theme.json](assets/branding/theme.json), with reusable CSS tokens in [assets/branding/theme.css](assets/branding/theme.css). Read the [visual identity guide](docs/branding.md).
 
-The rootfs generator installs the official VANTOR identity, root and Live accounts, static sudo 1.9.17p2, a password-authenticated Live sudo policy, an authenticated wheel policy, Nyan, VANTOR diagnostics and the native text-mode installer. The primary edition is **VANTOR Minimal**. Its first package build is automated, but the installer remains an early-stage tool: it requires a mounted target and does not partition disks or install a bootloader yet.
+The primary edition is **VANTOR Minimal**. Its build pipeline combines VANTOR identity, root and Live accounts, static sudo, Nyan, diagnostics and a native text-mode installer with BusyBox and OpenRC. The installer is early-stage and requires a mounted target; see its guide for the actual capabilities and limitations.
 
 ## Project goals
 
-- Build an independent x86_64 Linux system from source.
-- Keep build inputs and versions explicit.
+- Build an independent x86_64 Linux system from source, with clear and reproducible inputs.
+- Make testing, installation and administration approachable without sacrificing control.
 - Automate validation and builds with GitHub Actions.
-- Produce a minimal bootable image before adding a desktop environment.
+- Develop a minimal bootable image before adding a desktop environment.
 - Maintain separate x86_64 and low-resource i486 Legacy kernel profiles; expand to AArch64 only after these are reproducible.
 
 ## Hardware generations
 
-VANTOR Minimal is being designed for modern x86_64 computers and a separate 32-bit i486 Legacy profile. Linux 6.1.193 is pinned for the legacy kernel because the current 6.18 kernel line no longer supports 486 CPUs. 386/286/8086 systems are not supported by this Linux build. The i486 path now has a separate static BusyBox build and Nyan package publication workflow. Build it with `make rootfs-legacy`, `make busybox-legacy` and `make image-legacy`. The complete pipeline creates `output/vantor-minimal-0.1.0-i486.iso`; boot validation is still pending. See [hardware compatibility](docs/hardware-compatibility.md).
+VANTOR Minimal targets modern x86_64 computers and a separate 32-bit i486 Legacy profile. Linux 6.1.193 is pinned for the legacy kernel because the 6.18 line no longer supports 486 CPUs. 386/286/8086 systems are not supported by this Linux build. The i486 path has a separate static BusyBox build and Nyan package publication workflow. Build with `make rootfs-legacy`, `make busybox-legacy` and `make image-legacy`; the complete pipeline creates `output/vantor-minimal-0.1.0-i486.iso`. Boot validation is still pending. See [hardware compatibility](docs/hardware-compatibility.md).
 
 ## Initial technical direction
 
@@ -37,46 +46,36 @@ VANTOR Minimal is being designed for modern x86_64 computers and a separate 32-b
 | C library | glibc |
 | Toolchain | GNU Binutils + GCC |
 | Minimal userspace | BusyBox |
-| Init and service manager | OpenRC is mandatory for all editions; BusyBox remains for bootstrap and recovery |\n| Privilege delegation | Upstream sudo 1.9.17p2, statically linked for x86_64 and i486 |
+| Init and service manager | OpenRC is mandatory for all editions; BusyBox remains for bootstrap and recovery |
+| Privilege delegation | Upstream sudo 1.9.17p2, statically linked for x86_64 and i486 |
 | Build environment | GitHub Actions |
 | Android VM test app | Limbo PC Emulator (QEMU engine) |
 
-These are project decisions, not claims that the components have already been integrated.
+These project choices do not imply every component has been validated on every target.
 
 ## Repository layout
 
-- \`assets/branding/\` — official logo and shared visual design tokens
-- \`boot/branding/\` — boot identity integration contract
-- \`build/config/\` — versioned build configuration
-- \`build/scripts/\` — build and validation scripts
-- \`docs/\` — architecture, branding, and development notes
-- \`kernel/\` — kernel configuration and integration
-- \`packages/\` — package metadata and recipes
-- \`rootfs/\` — root filesystem skeleton documentation
-- \`tests/\` — automated tests
-- \`tools/\` — developer utilities
+- `assets/branding/` — official logo and shared visual design tokens
+- `boot/branding/` — boot identity integration contract
+- `build/config/` — versioned build configuration
+- `build/scripts/` — build and validation scripts
+- `docs/` — architecture, branding, and development notes
+- `kernel/` — kernel configuration and integration
+- `packages/` — package metadata and recipes
+- `rootfs/` — root filesystem skeleton documentation
+- `tests/` — automated tests
+- `tools/` — developer utilities
 
-## Getting started
+## Developer getting started
 
-The host-check script reports the tools available on your build machine:
+Check host tools and run repository checks:
 
-\`\`\`bash
+```bash
 bash tools/check-host.sh
-\`\`\`
-
-Run repository checks and unit tests:
-
-\`\`\`bash
 make check
-\`\`\`
+```
 
-Assemble the initial root filesystem skeleton:
-
-\`\`\`bash
-make rootfs
-\`\`\`
-
-The generated tree is placed in \`build/work/rootfs\`. It is not bootable yet because BusyBox, the kernel, and the final initramfs image have not been integrated.
+Create the root filesystem skeleton with `make rootfs`. It is written to `build/work/rootfs`; this step alone does not build a bootable image. The complete x86_64 pipeline is `make image`, which builds the kernel and userspace, assembles the initramfs and creates the ISO. See the build scripts and [QEMU workflow](.github/workflows/test-image-qemu.yml) for dependencies and validation; a successful local build still needs a boot test.
 
 ## Android / Termux testing
 
@@ -90,7 +89,7 @@ The first VANTOR Desktop Genesis shell is under `desktop/`. It uses an intention
 
 The first x86_64 cross-toolchain plan is documented in [docs/toolchain.md](docs/toolchain.md). The initial Linux kernel baseline is 6.18.65, with its build contract and QEMU driver profile documented in [docs/kernel.md](docs/kernel.md). Android VM testing is documented in [docs/testing-limbo.md](docs/testing-limbo.md); Limbo PC Emulator is the selected manual test target. Initial build scripts exist for Binutils pass 1 and GCC pass 1, with a manual [GitHub Actions toolchain workflow](.github/workflows/toolchain.yml).
 
-Upstream candidates are recorded in \`build/sources/sources.json\`; each source must have a verified digest before download/build automation can use it. \`make sources-ready\` deliberately fails until all selected sources are pinned. \`make fetch-sources\` verifies digests before saving archives.
+Upstream candidates are recorded in `build/sources/sources.json`; selected sources must have verified digests before download/build automation can use them. `make sources-ready` checks pinned sources; `make fetch-sources` verifies digests before saving archives.
 
 ## Community package contributions
 
@@ -98,11 +97,11 @@ Anyone can propose packages through a fork and Pull Request; repository write ac
 
 ## Build status
 
-CI validates repository structure, configuration, source metadata, safe extraction, rootfs generation and rootfs identity files. The first-stage toolchain scripts, GRUB boot menu, kernel build script and initial rootfs generator are implemented. OpenRC 0.64.1 is pinned and integrated into both x86_64 and i486 ISO build pipelines as the intended PID 1 and service manager. Its static binaries, VANTOR service scripts, runlevels and initramfs guard are built by GitHub Actions; successful compilation and boot compatibility remain subject to those workflow results and Limbo/QEMU testing. See [OpenRC integration](docs/openrc.md).
+CI validates repository structure, configuration, source metadata, safe extraction, rootfs generation and identity files. The x86_64 and i486 image pipelines build OpenRC 0.64.1 as the intended PID 1 and service manager. Check the individual workflow and boot-test results for each commit; build success does not imply real-hardware or installed-system compatibility. See [OpenRC integration](docs/openrc.md).
 
 ## Nyan package management
 
-VANTOR's native package manager is **Nyan**. The POSIX shell client is included in the generated rootfs. Its GitHub Releases mirror does not depend on Cloudflare R2. The initial Minimal profile is built from VANTOR Base Files and static BusyBox; the Nyan catalog distinguishes bundled tools from planned packages such as nano, Vim and Fastfetch. Sudo is built directly into the base images. The first published language package is Lua 5.4.9 for x86_64. Once VANTOR has its network and TLS tools available, the intended workflow is:
+VANTOR's native package manager is **Nyan**. The POSIX shell client is included in the generated rootfs. Its GitHub Releases mirror does not depend on Cloudflare R2. The Minimal profile is built from VANTOR Base Files and static BusyBox; the architecture-specific repository index determines which packages are actually available. The first published language package is Lua 5.4.9 for x86_64. When network and TLS tools are available, the intended workflow is:
 
 ```sh
 nyan update
@@ -111,7 +110,7 @@ nyan install lua
 lua -v
 ```
 
-Nyan supports dependency-first installation, Minimal and Development profile meta-packages, SHA-256 checks and archive safety tests. It remains experimental: signed repository metadata, transactional upgrades, automatic dependency cleanup and shared-file ownership are not implemented. See [docs/nyan.md](docs/nyan.md) and [the installer guide](docs/installer.md).
+Nyan supports dependency-first installation, Minimal and Development profile meta-packages, SHA-256 checks and archive safety tests. It remains experimental: signed repository metadata, transactional upgrades, automatic dependency cleanup and shared-file ownership are not implemented. See [docs/nyan.md](docs/nyan.md) and the [installer guide](docs/installer.md).
 
 ## Licensing
 
