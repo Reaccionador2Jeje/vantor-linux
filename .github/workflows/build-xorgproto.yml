@@ -1,0 +1,47 @@
+name: Build and publish Nyan xorgproto headers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/build-xorgproto-package.sh"
+      - ".github/workflows/build-xorgproto.yml"
+      - "tools/publish-package.sh"
+permissions:
+  contents: write
+concurrency:
+  group: vantor-nyan-xorgproto-publish
+  cancel-in-progress: false
+jobs:
+  build-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out VANTOR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y build-essential meson ninja-build xz-utils
+      - name: Build and test pinned upstream source
+        run: bash tools/build-xorgproto-package.sh all
+      - name: Publish architecture-independent package into supported Nyan indexes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          archive=build/nyan-desktop/xorgproto-2026.1-all.tar.gz
+          for arch in x86_64 i486 aarch64; do
+            bash tools/publish-package.sh \
+              "$archive" xorgproto 2026.1 "$arch" \
+              "X.Org protocol headers and pkg-config metadata (architecture-independent development foundation)"
+          done
+      - name: Upload verified archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: nyan-xorgproto-${{ github.sha }}
+          path: build/nyan-desktop/xorgproto-2026.1-all.tar.gz
+          if-no-files-found: error
+          retention-days: 30
