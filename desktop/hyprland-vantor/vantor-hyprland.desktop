@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=VANTOR Hyprland (Nebula Bloom)
+Comment=VANTOR-themed Hyprland session starter
+Exec=Hyprland --config /usr/share/vantor/hyprland/hyprland.conf
+Type=Application
+DesktopNames=Hyprland;VANTOR;
