@@ -14,6 +14,26 @@ die() { printf '[VANTOR Installer] ERROR: %s\n' "$*" >&2; exit 1; }
 info() { printf '[VANTOR Installer] %s\n' "$*"; }
 valid_name() { case "$1" in ''|[!a-z]*|*[!a-z0-9-]*) return 1;; esac; [ "${#1}" -le 32 ]; }
 
+# Print the canonical path only when it is an existing mounted target directory.
+# Callers capture this in command substitution so these scratch variables cannot
+# overwrite their POSIX-shell globals.
+require_mounted_target() {
+    [ "$#" -eq 1 ] || return 1
+    candidate=$1
+    [ -d "$candidate" ] || return 1
+    [ ! -L "$candidate" ] || return 1
+    [ "$candidate" != "/" ] || return 1
+    candidate=$(cd "$candidate" 2>/dev/null && pwd -P) || return 1
+    [ "$candidate" != "/" ] || return 1
+    mounts_file=${VANTOR_PROC_MOUNTS:-/proc/mounts}
+    if command -v mountpoint >/dev/null 2>&1; then
+        mountpoint -q "$candidate" || return 1
+    else
+        awk -v path="$candidate" '$2 == path { found=1 } END { exit !found }' "$mounts_file" || return 1
+    fi
+    printf '%s\n' "$candidate"
+}
+
 ask() {
     title=$1 prompt=$2 default=$3
     if command -v dialog >/dev/null 2>&1; then
@@ -64,6 +84,7 @@ menu() {
 
 network_setup() {
  if [ "$#" -gt 0 ]; then target=$1; else target=$(ask "Network" "Installed system root:" "/mnt") || return 0; fi
+ target=$(require_mounted_target "$target") || die "network settings require an existing mounted target other than / or a symbolic link"
  iface=$(ask "Network" "Interface (e.g. eth0):" "eth0") || return 0
  mode=$(ask "Network" "Mode: dhcp or static:" "dhcp") || return 0
  case "$iface" in ''|*[!A-Za-z0-9_.:-]*) die "invalid interface";; esac
@@ -97,6 +118,7 @@ valid_ipv4_cidr() {
 }
 mirror_setup() {
  target=$(ask "Nyan mirror" "Installed system root:" "/mnt") || return 0
+ target=$(require_mounted_target "$target") || die "mirror settings require an existing mounted target other than / or a symbolic link"
  repo=$(ask "Nyan mirror" "HTTPS repository base URL:" "https://vantor-linux.cristopheriguaran-7.workers.dev") || return 0
  case "$repo" in https://*) ;; *) die "mirror must use HTTPS";; esac
  case "$repo" in *[!A-Za-z0-9:/._+-]*) die "invalid URL";; esac
@@ -108,6 +130,7 @@ mirror_setup() {
 }
 packages_setup() {
  if [ "$#" -gt 0 ]; then target=$1; else target=$(ask "Nyan packages" "Installed system root:" "/mnt") || return 0; fi
+ target=$(require_mounted_target "$target") || die "package operations require an existing mounted target other than / or a symbolic link"
  [ -x "$NYAN_BIN" ] || die "Nyan not found"
  repo=$(awk -F= '$1=="NYAN_REPO"{print $2}' "$target/etc/nyan.conf" 2>/dev/null || true)
  arch=$(awk -F= '$1=="NYAN_ARCH"{print $2}' "$target/etc/nyan.conf" 2>/dev/null || true)
@@ -134,6 +157,7 @@ packages_setup() {
 }
 preferences_setup() {
  if [ "$#" -gt 0 ]; then target=$1; else target=$(ask "System preferences" "Installed system root:" "/mnt") || return 0; fi
+ target=$(require_mounted_target "$target") || die "preferences require an existing mounted target other than / or a symbolic link"
  current_hostname=$(cat "$target/etc/hostname" 2>/dev/null || echo vantor)
  hostname=$(ask "Hostname" "Computer name:" "$current_hostname") || return 0
  timezone=$(ask "Timezone" "Timezone (e.g. America/Santiago):" "America/Santiago") || return 0
@@ -478,40 +502,42 @@ about() {
     message "VANTOR Linux Minimal Installer $VERSION\n\nA modular text interface. Disk inspection is read-only; existing ext2/ext3/ext4 partitions can be mounted without formatting. It never partitions or formats disks. GRUB installation is available only when grub-install and its BIOS modules are present. The target filesystem must already be mounted."
 }
 
-if [ "${1:-}" = "--version" ]; then echo "VANTOR Installer $VERSION"; exit 0; fi
-if [ "${1:-}" = "--prepare-boot" ]; then
-    [ "$#" -eq 5 ] || die "usage: vantor-install --prepare-boot TARGET KERNEL INITRAMFS ARCH"
-    prepare_boot_files "$2" "$3" "$4" "$5"
-    exit 0
+if [ "${VANTOR_INSTALLER_LIBRARY:-0}" != 1 ]; then
+    if [ "${1:-}" = "--version" ]; then echo "VANTOR Installer $VERSION"; exit 0; fi
+    if [ "${1:-}" = "--prepare-boot" ]; then
+        [ "$#" -eq 5 ] || die "usage: vantor-install --prepare-boot TARGET KERNEL INITRAMFS ARCH"
+        prepare_boot_files "$2" "$3" "$4" "$5"
+        exit 0
+    fi
+    if [ "${1:-}" = "--configure" ]; then
+        [ "$#" -eq 4 ] || die "usage: vantor-install --configure TARGET HOSTNAME USERNAME"
+        configure_target "$2" "$3" "$4"
+        exit 0
+    fi
+    if [ "$(id -u)" -ne 0 ]; then die "run the installer as root"; fi
+    while :; do
+        action=$(menu) || exit 0
+        case "$action" in
+            install) install_minimal ;;
+            configure)
+                target=$(ask "Target" "Installed system directory:" "/mnt") || continue
+                hostname=$(ask "Hostname" "System hostname:" "vantor") || continue
+                username=$(ask "User" "Standard user:" "live") || continue
+                configure_target "$target" "$hostname" "$username"
+                message "System account configuration completed."
+                ;;
+            boot) prepare_boot_interactive ;;
+            network) network_setup ;;
+            mirror) mirror_setup ;;
+            packages) packages_setup ;;
+            prefs) preferences_setup ;;
+            storage) storage_inspect ;;
+            mountroot) mount_existing_partition ;;
+            check) installation_check ;;
+            bootloader) install_bootloader ;;
+            about) about ;;
+            exit) clear 2>/dev/null || true; exit 0 ;;
+            *) exit 0 ;;
+        esac
+    done
 fi
-if [ "${1:-}" = "--configure" ]; then
-    [ "$#" -eq 4 ] || die "usage: vantor-install --configure TARGET HOSTNAME USERNAME"
-    configure_target "$2" "$3" "$4"
-    exit 0
-fi
-if [ "$(id -u)" -ne 0 ]; then die "run the installer as root"; fi
-while :; do
-    action=$(menu) || exit 0
-    case "$action" in
-        install) install_minimal ;;
-        configure)
-            target=$(ask "Target" "Installed system directory:" "/mnt") || continue
-            hostname=$(ask "Hostname" "System hostname:" "vantor") || continue
-            username=$(ask "User" "Standard user:" "live") || continue
-            configure_target "$target" "$hostname" "$username"
-            message "System account configuration completed."
-            ;;
-        boot) prepare_boot_interactive ;;
-        network) network_setup ;;
-        mirror) mirror_setup ;;
-        packages) packages_setup ;;
-        prefs) preferences_setup ;;
-        storage) storage_inspect ;;
-        mountroot) mount_existing_partition ;;
-        check) installation_check ;;
-        bootloader) install_bootloader ;;
-        about) about ;;
-        exit) clear 2>/dev/null || true; exit 0 ;;
-        *) exit 0 ;;
-    esac
-done
