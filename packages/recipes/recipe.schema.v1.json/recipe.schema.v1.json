@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vantor-linux.github.io/schemas/package-recipes-v1.json",
+  "title": "VANTOR package recipe database v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "inputs", "recipes"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "inputs": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/input"}
+    },
+    "recipes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/recipe"}
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "version", "sha256"],
+      "properties": {
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "version": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "license"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._+-]*$"},
+        "source": {"$ref": "#/$defs/source"},
+        "license": {"type": "string", "minLength": 1}
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "status", "description", "source", "license", "architectures", "package_dependencies", "build", "tests"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9+._-]*$"},
+        "version": {"type": "string", "minLength": 1},
+        "status": {"enum": ["planned", "building", "verified"]},
+        "description": {"type": "string", "minLength": 1},
+        "source": {"$ref": "#/$defs/source"},
+        "license": {"type": "string", "minLength": 1},
+        "architectures": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["x86_64", "i486", "aarch64"]}},
+        "package_dependencies": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["build", "runtime"],
+          "properties": {
+            "build": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+            "runtime": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        },
+        "build": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["driver", "args", "requires"],
+          "properties": {
+            "driver": {"type": "string", "pattern": "^[A-Za-z0-9_./-]+$"},
+            "args": {"type": "array", "items": {"type": "string"}},
+            "requires": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          }
+        },
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "argv"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "argv": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    }
+  }
+}
