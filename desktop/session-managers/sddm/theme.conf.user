@@ -1,0 +1,7 @@
+[General]
+background=/usr/share/backgrounds/vantor/nebula-bloom.png
+type=image
+color=#071321
+font=Noto Sans
+fontSize=10
+backgroundMode=fill
