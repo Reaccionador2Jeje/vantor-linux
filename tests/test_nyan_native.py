@@ -84,6 +84,7 @@ class NyanNativeBuildTests(unittest.TestCase):
             "--disable-maintainer-mode",
             "-static",
             "-static-libgcc",
+            "-all-static",
             'export CC="$TARGET-gcc -static"',
             "qemu-i386 -cpu 486",
             "readelf",
