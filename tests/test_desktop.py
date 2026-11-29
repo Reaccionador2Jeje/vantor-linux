@@ -44,6 +44,9 @@ class DesktopGenesisTests(unittest.TestCase):
         config = (DESKTOP / "hyprland-vantor/hyprland.conf").read_text()
         self.assertIn("exec-once = waybar", config)
         self.assertIn("exec-once = hyprpaper", config)
+        self.assertNotIn("$terminal = foot\\n", config)
+        self.assertIn("WAYLAND // ANIME EDITION", (DESKTOP / "hyprland-vantor/wallpaper.svg").read_text())
+        self.assertIn("Noto Sans", (DESKTOP / "hyprland-vantor/waybar/style.css").read_text())
         session = (DESKTOP / "hyprland-vantor/vantor-hyprland.desktop").read_text()
         self.assertIn("Exec=Hyprland", session)
 
