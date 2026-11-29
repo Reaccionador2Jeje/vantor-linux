@@ -39,13 +39,6 @@ jobs:
           test -s desktop/config/gtk-3.0/settings.ini
           test -s desktop/config/Xresources
           test -s desktop/config/picom.conf
-          test -s desktop/hyprland-vantor/hyprland.conf
-          test -s desktop/hyprland-vantor/waybar/config.jsonc
-          test -s desktop/hyprland-vantor/waybar/style.css
-          test -s desktop/hyprland-vantor/hyprpaper.conf
-          test -s desktop/hyprland-vantor/foot.ini
-          test -s desktop/hyprland-vantor/vantor-hyprland.desktop
-          python3 -m json.tool desktop/hyprland-vantor/waybar/config.jsonc >/dev/null
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends librsvg2-bin
           root="$PWD/build/vantor-desktop"
@@ -63,12 +56,6 @@ jobs:
           install -D -m 0644 desktop/config/gtk-3.0/settings.ini "$root/etc/xdg/gtk-3.0/settings.ini"
           install -D -m 0644 desktop/config/Xresources "$root/etc/skel/.Xresources"
           install -D -m 0644 desktop/config/picom.conf "$root/etc/xdg/vantor/picom.conf"
-          install -D -m 0644 desktop/hyprland-vantor/vantor-hyprland.desktop "$root/usr/share/wayland-sessions/vantor-hyprland.desktop"
-          install -D -m 0644 desktop/hyprland-vantor/hyprland.conf "$root/usr/share/vantor/hyprland/hyprland.conf"
-          install -D -m 0644 desktop/hyprland-vantor/hyprpaper.conf "$root/usr/share/vantor/hyprland/hyprpaper.conf"
-          install -D -m 0644 desktop/hyprland-vantor/foot.ini "$root/usr/share/vantor/hyprland/foot.ini"
-          install -D -m 0644 desktop/hyprland-vantor/waybar/config.jsonc "$root/etc/xdg/waybar/config.jsonc"
-          install -D -m 0644 desktop/hyprland-vantor/waybar/style.css "$root/etc/xdg/waybar/style.css"
           tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner \
             -czf build/vantor-desktop-0.2.0-x86_64.tar.gz -C "$root" .
           tar -tzf build/vantor-desktop-0.2.0-x86_64.tar.gz
