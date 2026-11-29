@@ -24,6 +24,7 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
+          mkdir -p build
           root="$PWD/build/vantor-hyprland-theme"
           test -s desktop/hyprland-vantor/hyprland.conf
           test -s desktop/hyprland-vantor/wallpaper.svg
@@ -60,7 +61,7 @@ jobs:
           bash tools/publish-package.sh \
             build/vantor-hyprland-theme-0.2.0-x86_64.tar.gz \
             vantor-hyprland-theme 0.2.0 x86_64 \
-            "VANTOR Hyprland, Waybar, Hyprpaper and Foot configuration plus original wallpaper" \\
+            "VANTOR Hyprland, Waybar, Hyprpaper and Foot configuration plus original wallpaper" \
             hyprland,waybar,hyprpaper,foot
       - uses: actions/upload-artifact@v4
         with:
