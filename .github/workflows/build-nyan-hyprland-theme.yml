@@ -34,28 +34,37 @@ jobs:
           cfg=open('desktop/hyprland-vantor/hyprland.conf',encoding='utf-8').read()
           for item in ('$mainMod = SUPER', 'col.active_border', 'animations {', 'workspace = 1,'):
               assert item in cfg, f'missing config feature: {item}'
-          assert 'exec-once' not in cfg, 'theme must not start undeclared optional services'
+          for item in ('exec-once = waybar', 'exec-once = hyprpaper -c /usr/share/vantor/hyprland/hyprpaper.conf'):
+              assert item in cfg, f'missing optional service startup: {item}'
           print('[OK] VANTOR Hyprland config and original wallpaper validated')
           PY
           install -D -m 0644 desktop/hyprland-vantor/hyprland.conf "$root/usr/share/vantor/hyprland/hyprland.conf"
-          install -D -m 0644 desktop/hyprland-vantor/wallpaper.svg "$root/usr/share/vantor/hyprland/wallpaper.svg"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          rsvg-convert -w 1920 -h 1080 desktop/hyprland-vantor/wallpaper.svg > build/nebula-bloom.png
+          install -D -m 0644 build/nebula-bloom.png "$root/usr/share/vantor/hyprland/nebula-bloom.png"
+          install -D -m 0644 desktop/hyprland-vantor/hyprpaper.conf "$root/usr/share/vantor/hyprland/hyprpaper.conf"
+          install -D -m 0644 desktop/hyprland-vantor/foot.ini "$root/usr/share/vantor/hyprland/foot.ini"
+          install -D -m 0644 desktop/hyprland-vantor/waybar/config.jsonc "$root/etc/xdg/waybar/config.jsonc"
+          install -D -m 0644 desktop/hyprland-vantor/waybar/style.css "$root/etc/xdg/waybar/style.css"
           install -D -m 0644 desktop/hyprland-vantor/vantor-hyprland.desktop "$root/usr/share/wayland-sessions/vantor-hyprland.desktop"
           install -D -m 0644 desktop/hyprland-vantor/README.md "$root/usr/share/doc/vantor-hyprland-theme/README.md"
           mkdir -p build
-          tar -czf build/vantor-hyprland-theme-0.1.0-all.tar.gz -C "$root" .
-          tar -tzf build/vantor-hyprland-theme-0.1.0-all.tar.gz
-          sha256sum build/vantor-hyprland-theme-0.1.0-all.tar.gz
+          tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner -czf build/vantor-hyprland-theme-0.2.0-x86_64.tar.gz -C "$root" .
+          tar -tzf build/vantor-hyprland-theme-0.2.0-x86_64.tar.gz
+          sha256sum build/vantor-hyprland-theme-0.2.0-x86_64.tar.gz
       - name: Publish to official Nyan repository
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash tools/publish-package.sh \
-            build/vantor-hyprland-theme-0.1.0-all.tar.gz \
-            vantor-hyprland-theme 0.1.0 all \
-            "VANTOR Hyprland anime-inspired config and original wallpaper (not the compositor)"
+            build/vantor-hyprland-theme-0.2.0-x86_64.tar.gz \
+            vantor-hyprland-theme 0.2.0 x86_64 \
+            "VANTOR Hyprland, Waybar, Hyprpaper and Foot configuration plus original wallpaper" \\
+            hyprland,waybar,hyprpaper,foot
       - uses: actions/upload-artifact@v4
         with:
-          name: vantor-hyprland-theme-0.1.0
-          path: build/vantor-hyprland-theme-0.1.0-all.tar.gz
+          name: vantor-hyprland-theme-0.2.0-x86_64
+          path: build/vantor-hyprland-theme-0.2.0-x86_64.tar.gz
           if-no-files-found: error
           retention-days: 30
