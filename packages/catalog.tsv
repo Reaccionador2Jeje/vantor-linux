@@ -35,7 +35,7 @@ freerdp	remote-desktop	planned	FreeRDP client tools for RDP remote desktop conne
 remmina	remote-desktop	planned	Graphical remote desktop client supporting VNC and RDP through plugins
 xsetroot	desktop	planned	Minimal X11 root-window utilities
 pcmanfm	desktop	planned	Optional desktop icons and file manager
-vantor-desktop	desktop	building	VANTOR-branded Openbox and tint2 session configuration
+vantor-desktop	desktop	published	VANTOR Genesis X11 Openbox and tint2 configuration package (x86_64)
 lightdm	desktop	planned	Optional graphical login manager and X session selector
 vantor-about	diagnostics	building	VANTOR release, kernel, architecture and uptime summary
 vantor-doctor	diagnostics	building	Read-only checks for core VANTOR filesystems, tools and repository access
@@ -229,4 +229,4 @@ hyprpaper	desktop	planned	Hyprland wallpaper daemon
 foot	desktop	planned	Lightweight Wayland terminal emulator
 xdg-desktop-portal-hyprland	desktop	planned	Desktop portal backend for Hyprland
 wl-clipboard	desktop	planned	Wayland clipboard integration utilities
-vantor-hyprland-theme	desktop	building	VANTOR Hyprland Waybar Hyprpaper and Foot configuration bundle
+vantor-hyprland-theme	desktop	published	VANTOR Hyprland Waybar Hyprpaper and Foot configuration bundle (x86_64)
