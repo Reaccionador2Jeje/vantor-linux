@@ -56,10 +56,12 @@ The package catalog records component names and intent; it does not mean the bin
 
 ## Platform-specific Nyan profiles
 
-The profile manifests under `desktop/profiles/` now separate three use cases:
+The profile manifests under `desktop/profiles/` define nine separate targets:
 
-- `android-termux`: ARM64 Android userspace, XFCE session on a private TigerVNC `Xvnc` display. It does not assume Android provides a Linux DRM seat, a system display manager, or native Xorg.
-- `pc`: x86_64 VANTOR Genesis with a native Xorg/Xinit Openbox + tint2 session. TigerVNC and display managers are optional, not mandatory.\n- `wayland`: x86_64 native Hyprland session with Waybar and Hyprpaper configuration; compositor and companion binaries remain planned.
-- `remote`: remote-access tools only (TigerVNC required; x11vnc, wayvnc, FreeRDP and Remmina optional). It does not install a local desktop session.
+- `android-termux`: ARM64 Android userspace with XFCE over a private TigerVNC display.
+- `pc`: native X.Org/Xinit Openbox + tint2.
+- `wayland`: native Hyprland with Waybar, Hyprpaper and Foot.
+- `xfce4`, `gnome`, `kde-plasma`, `lxqt` and `lxde`: independent desktop environments with their own dependency manifests.
+- `remote`: remote-access tools only; no local desktop session.
 
 These are validated manifests, not installable profile packages yet. Nyan must not offer installation until all required packages and their runtime dependencies have built and been published for the target architecture. Android Termux is an ARM64 target and is separate from the x86_64 PC target.
