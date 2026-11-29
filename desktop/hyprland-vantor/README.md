@@ -1,6 +1,6 @@
-# VANTOR Hyprland — Nebula Bloom
+# VANTOR Hyprland — Nebula Bloom Anime Edition
 
-VANTOR's native Wayland configuration bundle uses a navy/cyan palette, an original wallpaper illustration, Hyprland window rules and key bindings, Waybar panel styling, Hyprpaper settings and a Foot terminal palette.
+VANTOR's native Wayland configuration bundle uses a navy/cyan palette, an original anime-inspired engineer character wallpaper, Hyprland window rules and key bindings, Waybar panel styling, Hyprpaper settings and a Foot terminal palette.
 
 The `vantor-hyprland-theme` 0.2.0 package is published for x86_64 in the Nyan repository. It contains configuration and artwork only. It does **not** contain Hyprland, Waybar, Hyprpaper, Foot, Wayland libraries, Mesa, GPU drivers, portals or their runtime dependencies. Those components remain planned and must be built for VANTOR before the Wayland profile can be installed.
 
