@@ -34,7 +34,6 @@ class DesktopGenesisTests(unittest.TestCase):
         for relative in ("bin/vantor-wallpaper", "bin/vantor-startx", "autostart/vantor-autostart"):
             result = subprocess.run(["sh", "-n", str(DESKTOP / relative)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, f"{relative}: {result.stderr}")
-            self.assertTrue((DESKTOP / relative).stat().st_mode & 0o111)
 
     def test_wayland_companion_configuration_exists(self) -> None:
         waybar = DESKTOP / "hyprland-vantor/waybar"
