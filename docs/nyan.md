@@ -28,13 +28,13 @@ The tab-separated `Packages` index starts with `# VANTOR-PACKAGES 1`. Each row h
 
 The optional seventh field is a comma-separated list of package names. Nyan installs dependencies first and detects dependency cycles. Published installation profiles are represented by meta-packages named `vantor-profile-PROFILE`; `nyan install-profile development` installs the profile package and its dependencies. Existing six-field rows remain valid. Dependency installation is not yet transactional: if a later package fails, already installed dependencies remain installed.
 
-Nyan exposes five profile names:
+Nyan exposes the following profile names:
 
 - `minimal` — the primary VANTOR edition. Its meta-package depends on `vantor-base-files`, which contains the VANTOR bootstrap userspace and static BusyBox.
 - `base` — reserved for a future split of the Minimal base into smaller independently maintained packages.
 - `desktop` — lightweight VANTOR Openbox session; not yet published as a complete installable profile.
 - `wayland` — Wayland foundation and compositor packages; planned.
-- `xfce4`, `gnome`, `kde-plasma`, `lxqt`, `lxde` — optional desktop profiles; planned and not installable yet. See [desktop profile definitions](../desktop/profiles/README.md).
+- `wayland`, `xfce4`, `gnome`, `kde-plasma`, `lxqt`, `lxde` — optional desktop profiles; planned and not installable yet. `kde-plasma` is recognized by the Nyan profile selector, but its Qt 6/KDE runtime closure is not published yet. See [desktop profile definitions](../desktop/profiles/README.md).
 - `development` — Lua 5.4.9 starter language environment.
 - `remote-desktop` — optional remote graphical access tools: TigerVNC, x11vnc, wayvnc, FreeRDP and Remmina. These are catalog entries only; none is installable until its build and repository publication are complete.
 - `network` — DHCP, DNS, TLS and network diagnostic tools; not yet published.
