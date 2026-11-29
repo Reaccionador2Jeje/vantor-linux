@@ -34,7 +34,7 @@ tar -xzf "$WORK/downloads/$TOOLCHAIN.tgz" -C "$WORK/toolchain" --strip-component
 export PATH="$WORK/toolchain/bin:$PATH"
 cat > "$WORK/static-gcc" <<EOF
 #!/bin/sh
-exec "$TARGET-gcc" "$@" -static
+exec "$TARGET-gcc" "\$@" -static
 EOF
 chmod 0755 "$WORK/static-gcc"
 export CC="$WORK/static-gcc" AR="$TARGET-ar" RANLIB="$TARGET-ranlib" STRIP="$TARGET-strip"
