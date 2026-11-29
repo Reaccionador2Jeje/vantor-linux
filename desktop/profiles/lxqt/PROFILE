@@ -1,0 +1,10 @@
+# VANTOR desktop profile manifest v1
+name=lxqt
+platform=linux
+architecture=x86_64
+session=lxqt
+display=xorg
+mode=native-display
+required=xorg-server,dbus,mesa,qt6-base,lxqt-session,lxqt,qterminal,pcmanfm-qt,xdg-desktop-portal
+optional=labwc,wayland,wayland-protocols,qt6-wayland
+notes=Selectable lxqt desktop profile for VANTOR Genesis x86_64; all packages remain planned until the complete dependency closure and login session pass runtime tests.
