@@ -1,12 +1,23 @@
 #!/bin/sh
 # Optional desktop integrations. Missing applications are intentionally ignored.
 set -eu
+pids=""
 start_optional() {
     command -v "$1" >/dev/null 2>&1 || return 0
     "$@" >/dev/null 2>&1 &
+    pids="$pids $!"
 }
+cleanup() {
+    for pid in $pids; do
+        kill "$pid" 2>/dev/null || true
+    done
+}
+trap cleanup EXIT HUP INT TERM
 start_optional picom --config /etc/xdg/vantor/picom.conf
 start_optional nm-applet
 start_optional blueman-applet
 start_optional pasystray
 start_optional xfce4-power-manager
+if [ -n "$pids" ]; then
+    wait
+fi
