@@ -35,7 +35,7 @@ nyan profiles
 nyan install-profile xfce4
 ```
 
-A graphical login manager and session selector will be offered only after both the X11 and Wayland session paths have passed boot and login tests.
+The `vantor-session-managers` configuration package supplies VANTOR-branded SDDM, GDM and LightDM greeter settings plus `vantor-display-manager`. The selector registers exactly one installed manager in OpenRC's default runlevel. The manager binaries remain planned until their runtime packages and dependency closures are built.
 
 ## Additional system components
 
