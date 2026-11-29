@@ -59,7 +59,7 @@ vdf	storage	building	Human-readable filesystem capacity report
 vdu	storage	building	Compact directory and file usage report
 vports	network	building	Read-only TCP listening and UDP socket overview
 vman	documentation	building	View local manual pages or command help
-jq	development	building	jq 1.8.1 JSON processor with bundled Oniguruma
+jq	development	published	jq 1.8.1 static musl JSON processor with bundled Oniguruma (x86_64, i486)
 less	editors	building	less 710 terminal pager
 wayland-protocols	desktop	planned	Wayland protocol definitions
 wayland	desktop	planned	Wayland client and server libraries
