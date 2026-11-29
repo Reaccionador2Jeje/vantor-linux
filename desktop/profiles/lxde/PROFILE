@@ -1,0 +1,10 @@
+# VANTOR desktop profile manifest v1
+name=lxde
+platform=linux
+architecture=x86_64
+session=lxde
+display=xorg
+mode=native-display
+required=xorg-server,xinit,dbus,mesa,lxsession,lxpanel,openbox,lxterminal,pcmanfm
+optional=lightdm,picom
+notes=Selectable LXDE desktop profile for VANTOR Genesis x86_64; all packages remain planned until the complete dependency closure and login session pass runtime tests.
