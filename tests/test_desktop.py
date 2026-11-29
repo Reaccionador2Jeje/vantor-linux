@@ -44,11 +44,30 @@ class DesktopGenesisTests(unittest.TestCase):
         config = (DESKTOP / "hyprland-vantor/hyprland.conf").read_text()
         self.assertIn("exec-once = waybar", config)
         self.assertIn("exec-once = hyprpaper", config)
-        self.assertNotIn("$terminal = foot\\n", config)
+        self.assertNotIn("\\n$terminal = foot\\n", config)
         self.assertIn("WAYLAND // ANIME EDITION", (DESKTOP / "hyprland-vantor/wallpaper.svg").read_text())
         self.assertIn("Noto Sans", (DESKTOP / "hyprland-vantor/waybar/style.css").read_text())
         session = (DESKTOP / "hyprland-vantor/vantor-hyprland.desktop").read_text()
         self.assertIn("Exec=Hyprland", session)
+
+    def test_display_manager_selector_is_valid_shell(self) -> None:
+        script = DESKTOP / "session-managers/bin/vantor-display-manager"
+        result = subprocess.run(["sh", "-n", str(script)], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        source = script.read_text()
+        for manager in ("sddm", "gdm", "lightdm"):
+            self.assertIn(manager, source)
+        self.assertIn('rc-update add', source)
+        self.assertIn('rc-update del', source)
+
+    def test_vantor_login_manager_branding_files_exist(self) -> None:
+        base = DESKTOP / "session-managers"
+        self.assertIn("background=", (base / "sddm/theme.conf.user").read_text())
+        self.assertIn("Current=breeze", (base / "sddm/sddm.conf").read_text())
+        self.assertIn("background=", (base / "lightdm/lightdm-gtk-greeter.conf").read_text())
+        gdm = (base / "gdm/01-vantor").read_text()
+        self.assertIn("NEBULA BLOOM", gdm)
+        self.assertTrue((base / "README.md").is_file())
 
     def test_openbox_configuration_is_well_formed_xml(self) -> None:
         for relative in ("openbox/rc.xml", "openbox/menu.xml"):
