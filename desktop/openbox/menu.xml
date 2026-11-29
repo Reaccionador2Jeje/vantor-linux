@@ -2,7 +2,8 @@
 <openbox_menu xmlns="http://openbox.org/3.4/menu">
   <menu id="root-menu" label="VANTOR">
     <item label="Terminal"><action name="Execute"><command>xterm</command></action></item>
-    <item label="File Manager"><action name="Execute"><command>pcmanfm</command></action></item>
+    <item label="Files"><action name="Execute"><command>pcmanfm</command></action></item>
+    <item label="VANTOR Control"><action name="Execute"><command>xterm -e vantorctl status</command></action></item>
     <separator/>
     <item label="System Information"><action name="Execute"><command>xterm -e vantorctl status</command></action></item>
     <item label="Nyan Packages"><action name="Execute"><command>xterm -e nyan</command></action></item>
