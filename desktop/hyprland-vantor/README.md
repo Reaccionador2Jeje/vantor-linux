@@ -1,15 +1,15 @@
-# VANTOR Hyprland theme — Nebula Bloom
+# VANTOR Hyprland — Nebula Bloom
 
-An original VANTOR anime-inspired visual starter for Hyprland: navy surfaces, cyan/orbit-blue accents, gentle motion, readable spacing, and a locally bundled wallpaper illustration.
+VANTOR's native Wayland configuration bundle uses a navy/cyan palette, an original wallpaper illustration, Hyprland window rules and key bindings, Waybar panel styling, Hyprpaper settings and a Foot terminal palette.
 
-This package is **configuration and artwork only**. It does not contain Hyprland, a Wayland server, session manager, terminal, panel, portal backend, Mesa, GPU drivers, or a complete desktop environment. The compositor and its runtime dependency closure must be built and validated separately before Nyan can install Hyprland itself.
+The `vantor-hyprland-theme` 0.2.0 package is published for x86_64 in the Nyan repository. It contains configuration and artwork only. It does **not** contain Hyprland, Waybar, Hyprpaper, Foot, Wayland libraries, Mesa, GPU drivers, portals or their runtime dependencies. Those components remain planned and must be built for VANTOR before the Wayland profile can be installed.
 
-After installing Hyprland and optional companion applications, copy or launch:
+The packaged session entry launches:
 
 ```sh
 Hyprland --config /usr/share/vantor/hyprland/hyprland.conf
 ```
 
-The config uses `foot` as its terminal binding. Install foot separately or edit `$terminal`. To set the supplied wallpaper, install/configure a wallpaper application such as Hyprpaper separately; no wallpaper daemon is assumed here.
+The configuration starts Waybar and Hyprpaper using their packaged configuration files. Install all four runtime applications (Hyprland, Waybar, Hyprpaper and Foot), the Wayland/Mesa stack and the Hyprland portal backend before selecting the session. The wallpaper is installed as a PNG at `/usr/share/vantor/hyprland/nebula-bloom.png`.
 
-The artwork is an original vector illustration created for VANTOR, not a depiction of an existing anime character. It uses VANTOR's navy/cyan/blue visual palette and includes a stylized adult systems engineer.
+The wallpaper is original vector artwork created for VANTOR. It is not a depiction of an existing anime character.
