@@ -235,3 +235,4 @@ pasystray	desktop	planned	PulseAudio and PipeWire system tray volume control
 breeze	desktop	planned	Breeze SDDM theme runtime used with VANTOR background override
 lightdm-gtk-greeter	desktop	planned	GTK greeter for LightDM with VANTOR anime background
 dconf	desktop	planned	GNOME system configuration database for GDM greeter branding
+vantor-session-managers	desktop	building	VANTOR anime-branded SDDM GDM LightDM configuration and exclusive OpenRC selector
