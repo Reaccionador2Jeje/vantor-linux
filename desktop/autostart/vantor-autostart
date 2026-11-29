@@ -1,0 +1,12 @@
+#!/bin/sh
+# Optional desktop integrations. Missing applications are intentionally ignored.
+set -eu
+start_optional() {
+    command -v "$1" >/dev/null 2>&1 || return 0
+    "$@" >/dev/null 2>&1 &
+}
+start_optional picom --config /etc/xdg/vantor/picom.conf
+start_optional nm-applet
+start_optional blueman-applet
+start_optional pasystray
+start_optional xfce4-power-manager
