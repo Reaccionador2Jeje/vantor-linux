@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VANTOR Files
+Comment=Browse files and removable drives
+Exec=pcmanfm
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileManager;
