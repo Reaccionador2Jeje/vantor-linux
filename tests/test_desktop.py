@@ -59,6 +59,8 @@ class DesktopGenesisTests(unittest.TestCase):
         launcher = (DESKTOP / "applications/vantor-terminal.desktop").read_text()
         self.assertIn("[Desktop Entry]", launcher)
         self.assertIn("Exec=xterm", launcher)
+        self.assertTrue((DESKTOP / "applications/vantor-files.desktop").is_file())
+        self.assertTrue((DESKTOP / "applications/vantor-control.desktop").is_file())
         session = (DESKTOP / "xsessions/vantor.desktop").read_text()
         self.assertIn("Exec=/usr/bin/vantor-session", session)
 
