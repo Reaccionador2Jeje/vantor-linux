@@ -32,9 +32,14 @@ fetch_verify "https://github.com/musl-cc/musl.cc/releases/download/v0.0.1/$TOOLC
 mkdir -p "$WORK/toolchain"
 tar -xzf "$WORK/downloads/$TOOLCHAIN.tgz" -C "$WORK/toolchain" --strip-components=1
 export PATH="$WORK/toolchain/bin:$PATH"
-export CC="$TARGET-gcc" AR="$TARGET-ar" RANLIB="$TARGET-ranlib" STRIP="$TARGET-strip"
+cat > "$WORK/static-gcc" <<EOF
+#!/bin/sh
+exec "$TARGET-gcc" "$@" -static
+EOF
+chmod 0755 "$WORK/static-gcc"
+export CC="$WORK/static-gcc" AR="$TARGET-ar" RANLIB="$TARGET-ranlib" STRIP="$TARGET-strip"
 export CFLAGS="-Os -std=c99 -ffunction-sections -fdata-sections $ARCH_FLAGS"
-export LDFLAGS="-static -static-libgcc -Wl,-Bstatic -Wl,--gc-sections"
+export LDFLAGS="-static-libgcc -Wl,-Bstatic -Wl,--gc-sections"
 BUILD_TRIPLET="$(gcc -dumpmachine)"
 
 JQ="$WORK/downloads/jq-1.8.1.tar.gz"
@@ -43,7 +48,7 @@ tar -xzf "$JQ" -C "$WORK/src"
 mkdir -p "$WORK/build-jq"
 (
   cd "$WORK/build-jq"
-  export LIBS="-static -static-libgcc"
+  export LIBS="-static-libgcc"
   "$WORK/src/jq-1.8.1/configure" --build="$BUILD_TRIPLET" --host="$TARGET" \
     --prefix=/usr/local --disable-shared --enable-static \
     --with-oniguruma=builtin --disable-maintainer-mode --disable-docs
