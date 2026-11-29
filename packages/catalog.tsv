@@ -223,4 +223,9 @@ qemu-system-aarch64	virtualization	planned	QEMU ARM64 system emulator
 mate	desktop	planned	MATE desktop environment meta-package
 mate-session-manager	desktop	planned	MATE graphical session manager
 mate-panel	desktop	planned	MATE panel, application menu and taskbar
-hyprland\tdesktop\tplanned\tHyprland Wayland compositor and window manager\nwaybar\tdesktop\tplanned\tWayland status bar and system tray\nhyprpaper\tdesktop\tplanned\tHyprland wallpaper daemon\nfoot\tdesktop\tplanned\tLightweight Wayland terminal emulator\nxdg-desktop-portal-hyprland\tdesktop\tplanned\tDesktop portal backend for Hyprland\n
+hyprland	desktop	planned	Hyprland Wayland compositor and window manager
+waybar	desktop	planned	Wayland status bar and system tray
+hyprpaper	desktop	planned	Hyprland wallpaper daemon
+foot	desktop	planned	Lightweight Wayland terminal emulator
+xdg-desktop-portal-hyprland	desktop	planned	Desktop portal backend for Hyprland
+wl-clipboard	desktop	planned	Wayland clipboard integration utilities
