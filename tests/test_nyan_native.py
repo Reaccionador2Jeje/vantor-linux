@@ -84,6 +84,7 @@ class NyanNativeBuildTests(unittest.TestCase):
             "--disable-maintainer-mode",
             "-static",
             "-static-libgcc",
+            'export CC="$TARGET-gcc -static"',
             "qemu-i386 -cpu 486",
             "readelf",
             "jq unexpectedly requires a dynamic interpreter",
