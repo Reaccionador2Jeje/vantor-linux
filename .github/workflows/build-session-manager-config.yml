@@ -1,0 +1,78 @@
+name: Build VANTOR session manager configuration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/session-managers/**"
+      - "desktop/hyprland-vantor/wallpaper.svg"
+      - "assets/branding/vantor-mark.svg"
+      - ".github/workflows/build-session-manager-config.yml"
+      - "tools/publish-package.sh"
+permissions:
+  contents: write
+concurrency:
+  group: vantor-session-manager-config
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate configs and assemble VANTOR greeter integration
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          sh -n desktop/session-managers/bin/vantor-display-manager
+          test -s desktop/session-managers/sddm/theme.conf.user
+          test -s desktop/session-managers/sddm/sddm.conf
+          test -s desktop/session-managers/lightdm/90-vantor.conf
+          test -s desktop/session-managers/lightdm/lightdm-gtk-greeter.conf
+          test -s desktop/session-managers/gdm/01-vantor
+          python3 - <<'PY'
+          import configparser
+          for path in (
+              'desktop/session-managers/sddm/sddm.conf',
+              'desktop/session-managers/lightdm/90-vantor.conf',
+              'desktop/session-managers/lightdm/lightdm-gtk-greeter.conf',
+          ):
+              config = configparser.ConfigParser(interpolation=None, strict=True)
+              config.read(path)
+              assert config.sections(), f'empty config: {path}'
+          print('[OK] SDDM and LightDM config syntax validated')
+          PY
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
+          mkdir -p build
+          rsvg-convert -w 1920 -h 1080 desktop/hyprland-vantor/wallpaper.svg > build/nebula-bloom.png
+          root="$PWD/build/vantor-session-managers"
+          install -D -m 0755 desktop/session-managers/bin/vantor-display-manager "$root/usr/bin/vantor-display-manager"
+          install -D -m 0644 desktop/session-managers/sddm/sddm.conf "$root/etc/sddm.conf.d/90-vantor.conf"
+          install -D -m 0644 desktop/session-managers/sddm/theme.conf.user "$root/usr/share/sddm/themes/breeze/theme.conf.user"
+          install -D -m 0644 desktop/session-managers/lightdm/90-vantor.conf "$root/etc/lightdm/lightdm.conf.d/90-vantor.conf"
+          install -D -m 0644 desktop/session-managers/lightdm/lightdm-gtk-greeter.conf "$root/etc/lightdm/lightdm-gtk-greeter.conf"
+          install -D -m 0644 desktop/session-managers/gdm/01-vantor "$root/etc/dconf/db/gdm.d/01-vantor"
+          install -D -m 0644 assets/branding/vantor-mark.svg "$root/usr/share/pixmaps/vantor-logo.svg"
+          install -D -m 0644 build/nebula-bloom.png "$root/usr/share/backgrounds/vantor/nebula-bloom.png"
+          install -D -m 0644 desktop/session-managers/README.md "$root/usr/share/doc/vantor-session-managers/README.md"
+          tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner -czf build/vantor-session-managers-0.1.0-x86_64.tar.gz -C "$root" .
+          tar -tzf build/vantor-session-managers-0.1.0-x86_64.tar.gz
+          sha256sum build/vantor-session-managers-0.1.0-x86_64.tar.gz
+      - name: Publish to Nyan repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tools/publish-package.sh \
+            build/vantor-session-managers-0.1.0-x86_64.tar.gz \
+            vantor-session-managers 0.1.0 x86_64 \
+            "VANTOR Nebula Bloom SDDM GDM and LightDM greeter integration" \
+            ""
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vantor-session-managers-0.1.0-x86_64
+          path: build/vantor-session-managers-0.1.0-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 30
