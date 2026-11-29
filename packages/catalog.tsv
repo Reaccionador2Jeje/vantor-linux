@@ -236,3 +236,23 @@ breeze	desktop	planned	Breeze SDDM theme runtime used with VANTOR background ove
 lightdm-gtk-greeter	desktop	planned	GTK greeter for LightDM with VANTOR anime background
 dconf	desktop	planned	GNOME system configuration database for GDM greeter branding
 vantor-session-managers	desktop	building	VANTOR anime-branded SDDM GDM LightDM configuration and exclusive OpenRC selector
+qt6-declarative	desktop	planned	Qt 6 QML and Quick runtime
+qt6-svg	desktop	planned	Qt 6 SVG module
+qt6-tools	development	planned	Qt 6 build and deployment tools
+qt6-multimedia	desktop	planned	Qt 6 multimedia runtime
+kf6-coreaddons	desktop	planned	KDE Frameworks 6 core utilities
+kf6-config	desktop	planned	KDE Frameworks 6 configuration system
+kf6-i18n	desktop	planned	KDE Frameworks 6 localization
+kf6-window-system	desktop	planned	KDE Frameworks 6 window system integration
+kf6-globalaccel	desktop	planned	KDE Frameworks 6 global shortcuts
+kf6-kio	desktop	planned	KDE Frameworks 6 file and network access
+kf6-solid	desktop	planned	KDE Frameworks 6 hardware integration
+kf6-activities	desktop	planned	KDE Activities runtime
+kf6-archive	desktop	planned	KDE archive handling library
+plasma-activities	desktop	planned	KDE Plasma Activities service
+plasma-integration	desktop	planned	KDE Plasma Qt integration
+systemsettings	desktop	planned	KDE Plasma system settings application
+kscreen	desktop	planned	KDE display configuration service
+kglobalaccel	desktop	planned	KDE global shortcut daemon
+spectacle	desktop	planned	KDE screenshot utility
+xwayland	desktop	planned	X11 application compatibility on Wayland
