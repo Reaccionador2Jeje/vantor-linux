@@ -25,6 +25,9 @@ jobs:
         run: |
           set -Eeuo pipefail
           sh -n desktop/bin/vantor-session
+          sh -n desktop/bin/vantor-wallpaper
+          sh -n desktop/bin/vantor-startx
+          sh -n desktop/autostart/vantor-autostart
           test -s desktop/xsessions/vantor.desktop
           test -s desktop/openbox/rc.xml
           test -s desktop/openbox/menu.xml
@@ -33,15 +36,36 @@ jobs:
           test -s desktop/applications/vantor-terminal.desktop
           test -s desktop/applications/vantor-files.desktop
           test -s desktop/applications/vantor-control.desktop
+          test -s desktop/config/gtk-3.0/settings.ini
+          test -s desktop/config/Xresources
+          test -s desktop/config/picom.conf
+          test -s desktop/hyprland-vantor/hyprland.conf
+          test -s desktop/hyprland-vantor/waybar/config.jsonc
+          test -s desktop/hyprland-vantor/waybar/style.css
+          test -s desktop/hyprland-vantor/hyprpaper.conf
+          test -s desktop/hyprland-vantor/foot.ini
+          python3 -m json.tool desktop/hyprland-vantor/waybar/config.jsonc >/dev/null
           root="$PWD/build/vantor-desktop"
           install -D -m 0755 desktop/bin/vantor-session "$root/usr/bin/vantor-session"
+          install -D -m 0755 desktop/bin/vantor-wallpaper "$root/usr/bin/vantor-wallpaper"
+          install -D -m 0755 desktop/bin/vantor-startx "$root/usr/bin/vantor-startx"
+          install -D -m 0755 desktop/autostart/vantor-autostart "$root/usr/bin/vantor-autostart"
           install -D -m 0644 desktop/xsessions/vantor.desktop "$root/usr/share/xsessions/vantor.desktop"
           mkdir -p "$root/usr/share/vantor/desktop" "$root/usr/share/applications" "$root/usr/share/themes"
           cp -a desktop/openbox desktop/tint2 "$root/usr/share/vantor/desktop/"
           cp -a desktop/applications/. "$root/usr/share/applications/"
           cp -a desktop/themes/VANTOR "$root/usr/share/themes/VANTOR"
+          install -D -m 0644 desktop/hyprland-vantor/wallpaper.svg "$root/usr/share/backgrounds/vantor/nebula-bloom.svg"
+          install -D -m 0644 desktop/config/gtk-3.0/settings.ini "$root/etc/xdg/gtk-3.0/settings.ini"
+          install -D -m 0644 desktop/config/Xresources "$root/etc/skel/.Xresources"
+          install -D -m 0644 desktop/config/picom.conf "$root/etc/xdg/vantor/picom.conf"
+          install -D -m 0644 desktop/hyprland-vantor/hyprland.conf "$root/usr/share/vantor/hyprland/hyprland.conf"
+          install -D -m 0644 desktop/hyprland-vantor/hyprpaper.conf "$root/usr/share/vantor/hyprland/hyprpaper.conf"
+          install -D -m 0644 desktop/hyprland-vantor/foot.ini "$root/usr/share/vantor/hyprland/foot.ini"
+          install -D -m 0644 desktop/hyprland-vantor/waybar/config.jsonc "$root/etc/xdg/waybar/config.jsonc"
+          install -D -m 0644 desktop/hyprland-vantor/waybar/style.css "$root/etc/xdg/waybar/style.css"
           tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner \
-            -czf build/vantor-desktop-0.1.2-x86_64.tar.gz -C "$root" .
+            -czf build/vantor-desktop-0.2.0-x86_64.tar.gz -C "$root" .
           tar -tzf build/vantor-desktop-0.1.2-x86_64.tar.gz
           sha256sum build/vantor-desktop-0.1.2-x86_64.tar.gz
       - name: Publish Nyan package and dependency metadata
@@ -50,13 +74,13 @@ jobs:
         run: |
           bash tools/publish-package.sh \
             build/vantor-desktop-0.1.2-x86_64.tar.gz \
-            vantor-desktop 0.1.2 x86_64 \
-            "VANTOR Genesis graphical session, Openbox theme, panel and launchers" \
-            xorg-server,xinit,openbox,tint2,xsetroot,xterm,pcmanfm,adwaita-icon-theme,hicolor-icon-theme
+            vantor-desktop 0.2.0 x86_64 \
+            "VANTOR Genesis X11 and Wayland desktop configuration, theme, panels, wallpaper and launchers" \
+            xorg-server,xinit,openbox,tint2,xsetroot,xterm,pcmanfm,adwaita-icon-theme,hicolor-icon-theme,feh,picom,hyprland,waybar,hyprpaper,foot
       - name: Upload package build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vantor-desktop-0.1.2-x86_64
+          name: vantor-desktop-0.2.0-x86_64
           path: build/vantor-desktop-0.1.2-x86_64.tar.gz
           if-no-files-found: error
           retention-days: 14
