@@ -1,0 +1,10 @@
+# VANTOR desktop profile manifest v1
+name=xfce4
+platform=linux
+architecture=x86_64
+session=xfce4
+display=xorg
+mode=native-display
+required=xorg-server,xinit,dbus,mesa,xfce4-session,xfce4-panel,xfwm4,xfce4-settings,xfce4-terminal,thunar,xdg-desktop-portal,xdg-desktop-portal-gtk
+optional=lightdm,picom,network-manager-applet,pavucontrol
+notes=Selectable xfce4 desktop profile for VANTOR Genesis x86_64; all packages remain planned until the complete dependency closure and login session pass runtime tests.
