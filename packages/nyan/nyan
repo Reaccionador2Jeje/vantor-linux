@@ -245,13 +245,14 @@ case "$cmd" in
   profiles)
     index=$(index_file); [ -s "$index" ] || die "run 'nyan update' first"
     echo "VANTOR installation profiles:"
-    for profile in minimal base desktop development network; do
+    for profile in minimal base desktop development network kde-plasma; do
       case "$profile" in
         minimal) description="VANTOR Minimal base system";;
         base) description="Essential command-line system";;
         desktop) description="Graphical desktop environment";;
         development) description="Compilers and programming languages";;
         network) description="Network utilities and diagnostics";;
+        kde-plasma) description="KDE Plasma 6 Wayland desktop";;
       esac
       if package_row "vantor-profile-$profile" >/dev/null 2>&1 && [ -n "$(package_row "vantor-profile-$profile")" ]; then
         printf "  %-13s available — %s\\n" "$profile" "$description"
@@ -262,7 +263,7 @@ case "$cmd" in
     ;;
   install-profile)
     [ "$#" -eq 2 ] || die "usage: nyan install-profile PROFILE"
-    case "$2" in minimal|base|desktop|development|network) ;; *) die "unknown profile: $2";; esac
+    case "$2" in minimal|base|desktop|development|network|kde-plasma) ;; *) die "unknown profile: $2";; esac
     index=$(index_file); [ -s "$index" ] || die "run 'nyan update' first"
     package="vantor-profile-$2"
     [ -n "$(package_row "$package")" ] || die "profile '$2' is not published yet"
