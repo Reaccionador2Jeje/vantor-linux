@@ -29,14 +29,18 @@ jobs:
           test -s desktop/openbox/rc.xml
           test -s desktop/openbox/menu.xml
           test -s desktop/tint2/tint2rc
-          root="$PWD/build/vantor-desktop-config"
+          test -s desktop/themes/VANTOR/openbox-3/themerc
+          test -s desktop/applications/vantor-terminal.desktop
+          test -s desktop/applications/vantor-files.desktop
+          test -s desktop/applications/vantor-control.desktop
+          root="$PWD/build/vantor-desktop"
           install -D -m 0755 desktop/bin/vantor-session "$root/usr/bin/vantor-session"
           install -D -m 0644 desktop/xsessions/vantor.desktop "$root/usr/share/xsessions/vantor.desktop"
           mkdir -p "$root/usr/share/vantor/desktop" "$root/usr/share/applications"
           cp -a desktop/openbox desktop/tint2 "$root/usr/share/vantor/desktop/"
           cp -a desktop/applications/. "$root/usr/share/applications/"
           cp -a desktop/themes/VANTOR "$root/usr/share/themes/VANTOR"
-          tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner \\
+          tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner \
             -czf build/vantor-desktop-0.1.1-all.tar.gz -C "$root" .
           tar -tzf build/vantor-desktop-0.1.1-all.tar.gz
           sha256sum build/vantor-desktop-0.1.1-all.tar.gz
@@ -45,10 +49,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash tools/publish-package.sh \
-            build/vantor-desktop-config-0.1.0-all.tar.gz \
-            vantor-desktop-config 0.1.0 all \
-            "VANTOR branded Openbox and tint2 desktop session configuration" \
-            xorg-server,openbox,tint2,xsetroot
+            build/vantor-desktop-0.1.1-all.tar.gz \
+            vantor-desktop 0.1.1 all \
+            "VANTOR Genesis graphical session, Openbox theme, panel and launchers" \
+            xorg-server,openbox,tint2,xsetroot,xterm,pcmanfm
       - name: Upload package build artifact
         uses: actions/upload-artifact@v4
         with:
