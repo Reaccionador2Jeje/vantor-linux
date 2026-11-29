@@ -30,6 +30,22 @@ class DesktopGenesisTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("DISPLAY is empty", result.stderr)
 
+    def test_desktop_helpers_have_valid_shell_syntax(self) -> None:
+        for relative in ("bin/vantor-wallpaper", "bin/vantor-startx", "autostart/vantor-autostart"):
+            result = subprocess.run(["sh", "-n", str(DESKTOP / relative)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, f"{relative}: {result.stderr}")
+            self.assertTrue((DESKTOP / relative).stat().st_mode & 0o111)
+
+    def test_wayland_companion_configuration_exists(self) -> None:
+        waybar = DESKTOP / "hyprland-vantor/waybar"
+        self.assertTrue((waybar / "config.jsonc").is_file())
+        self.assertTrue((waybar / "style.css").is_file())
+        self.assertTrue((DESKTOP / "hyprland-vantor/hyprpaper.conf").is_file())
+        self.assertTrue((DESKTOP / "hyprland-vantor/foot.ini").is_file())
+        config = (DESKTOP / "hyprland-vantor/hyprland.conf").read_text()
+        self.assertIn("exec-once = waybar", config)
+        self.assertIn("exec-once = hyprpaper", config)
+
     def test_openbox_configuration_is_well_formed_xml(self) -> None:
         for relative in ("openbox/rc.xml", "openbox/menu.xml"):
             root = ET.parse(DESKTOP / relative).getroot()
