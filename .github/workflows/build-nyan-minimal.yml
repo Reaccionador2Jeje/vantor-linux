@@ -2,6 +2,7 @@ name: Build VANTOR Minimal package
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "tools/prepare-rootfs.py"
       - "installer/**"
