@@ -15,6 +15,8 @@ VANTOR keeps the console-first Minimal base independent from graphical component
 
 ## Current status
 
+Published configuration archives: `vantor-desktop` 0.2.0 (`x86_64`) and `vantor-hyprland-theme` 0.2.0 (`x86_64`). Both passed their GitHub Actions packaging jobs and are indexed in the Nyan x86_64 repository. They are configuration bundles, **not complete desktop runtime builds**.
+
 The VANTOR X11 configuration archive contains the Openbox session, tint2 panel, theme, launchers, GTK/Xresources defaults, wallpaper and optional Picom settings. The separate Hyprland theme package contains the Wayland session entry, Hyprland configuration, Waybar panel, Hyprpaper wallpaper settings and Foot terminal palette. Neither package contains the actual X.Org server, Openbox, tint2, Hyprland, Waybar, Hyprpaper, Foot, Mesa, or their runtime libraries. Those binaries and dependency closures remain `planned`, so neither desktop profile is installable as a complete environment yet. The repository package index is the source of truth for binary availability.
 
 Desktop packaging requires a reproducible source build or trusted upstream binary package, dependency closure, per-architecture ABI/runtime validation, archive checksums, license notices and smoke tests. The first supported graphical target will be x86_64 Genesis. i486 Legacy remains console-first; ARM64 graphical packages are a separate target.
