@@ -25,13 +25,25 @@ if [ ! -r "$OPENBOX_CONFIG" ] || [ ! -r "$OPENBOX_MENU" ] || [ ! -r "$TINT2_CONF
 fi
 
 # Keep the initial graphics path simple and compatible with old virtual GPUs.
-xsetroot -solid "#071321"
-if command -v xset >/dev/null 2>&1; then
-    xsetroot -cursor_name left_ptr 2>/dev/null || true
+if command -v xrdb >/dev/null 2>&1 && [ -r "$HOME/.Xresources" ]; then
+    xrdb -merge "$HOME/.Xresources" 2>/dev/null || true
 fi
+if command -v vantor-wallpaper >/dev/null 2>&1; then
+    vantor-wallpaper
+else
+    xsetroot -solid "#071321"
+fi
+xsetroot -cursor_name left_ptr 2>/dev/null || true
 
 tint2 -c "$TINT2_CONFIG" &
 PANEL_PID=$!
+
+if command -v vantor-autostart >/dev/null 2>&1; then
+    vantor-autostart &
+    AUTOSTART_PID=$!
+else
+    AUTOSTART_PID=
+fi
 
 if command -v pcmanfm >/dev/null 2>&1; then
     pcmanfm --desktop --profile vantor >/dev/null 2>&1 &
@@ -44,6 +56,9 @@ cleanup() {
     kill "$PANEL_PID" 2>/dev/null || true
     if [ -n "$DESKTOP_PID" ]; then
         kill "$DESKTOP_PID" 2>/dev/null || true
+    fi
+    if [ -n "$AUTOSTART_PID" ]; then
+        kill "$AUTOSTART_PID" 2>/dev/null || true
     fi
 }
 trap cleanup EXIT HUP INT TERM
