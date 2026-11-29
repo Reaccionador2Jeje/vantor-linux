@@ -72,7 +72,7 @@ class DesktopGenesisTests(unittest.TestCase):
             capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        for profile in ("android-termux", "pc", "remote", "wayland"):
+        for profile in ("android-termux", "pc", "remote", "wayland", "xfce4", "gnome", "kde-plasma", "lxqt", "lxde"):
             self.assertIn(f"validated {profile}", result.stdout)
 
     def test_desktop_launcher_has_valid_entry(self) -> None:
