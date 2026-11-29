@@ -45,6 +45,8 @@ class DesktopGenesisTests(unittest.TestCase):
         config = (DESKTOP / "hyprland-vantor/hyprland.conf").read_text()
         self.assertIn("exec-once = waybar", config)
         self.assertIn("exec-once = hyprpaper", config)
+        session = (DESKTOP / "hyprland-vantor/vantor-hyprland.desktop").read_text()
+        self.assertIn("Exec=Hyprland", session)
 
     def test_openbox_configuration_is_well_formed_xml(self) -> None:
         for relative in ("openbox/rc.xml", "openbox/menu.xml"):
@@ -71,7 +73,7 @@ class DesktopGenesisTests(unittest.TestCase):
             capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        for profile in ("android-termux", "pc", "remote"):
+        for profile in ("android-termux", "pc", "remote", "wayland"):
             self.assertIn(f"validated {profile}", result.stdout)
 
     def test_desktop_launcher_has_valid_entry(self) -> None:
