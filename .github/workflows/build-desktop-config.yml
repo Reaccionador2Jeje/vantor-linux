@@ -43,8 +43,11 @@ jobs:
           test -s desktop/hyprland-vantor/waybar/config.jsonc
           test -s desktop/hyprland-vantor/waybar/style.css
           test -s desktop/hyprland-vantor/hyprpaper.conf
-          test -s desktop/hyprland-vantor/foot.ini\n          test -s desktop/hyprland-vantor/vantor-hyprland.desktop
+          test -s desktop/hyprland-vantor/foot.ini
+          test -s desktop/hyprland-vantor/vantor-hyprland.desktop
           python3 -m json.tool desktop/hyprland-vantor/waybar/config.jsonc >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin
           root="$PWD/build/vantor-desktop"
           install -D -m 0755 desktop/bin/vantor-session "$root/usr/bin/vantor-session"
           install -D -m 0755 desktop/bin/vantor-wallpaper "$root/usr/bin/vantor-wallpaper"
@@ -55,11 +58,13 @@ jobs:
           cp -a desktop/openbox desktop/tint2 "$root/usr/share/vantor/desktop/"
           cp -a desktop/applications/. "$root/usr/share/applications/"
           cp -a desktop/themes/VANTOR "$root/usr/share/themes/VANTOR"
-          install -D -m 0644 desktop/hyprland-vantor/wallpaper.svg "$root/usr/share/backgrounds/vantor/nebula-bloom.svg"
+          rsvg-convert -w 1920 -h 1080 desktop/hyprland-vantor/wallpaper.svg > build/nebula-bloom.png
+          install -D -m 0644 build/nebula-bloom.png "$root/usr/share/backgrounds/vantor/nebula-bloom.png"
           install -D -m 0644 desktop/config/gtk-3.0/settings.ini "$root/etc/xdg/gtk-3.0/settings.ini"
           install -D -m 0644 desktop/config/Xresources "$root/etc/skel/.Xresources"
           install -D -m 0644 desktop/config/picom.conf "$root/etc/xdg/vantor/picom.conf"
-          install -D -m 0644 desktop/hyprland-vantor/vantor-hyprland.desktop "$root/usr/share/wayland-sessions/vantor-hyprland.desktop"\n          install -D -m 0644 desktop/hyprland-vantor/hyprland.conf "$root/usr/share/vantor/hyprland/hyprland.conf"
+          install -D -m 0644 desktop/hyprland-vantor/vantor-hyprland.desktop "$root/usr/share/wayland-sessions/vantor-hyprland.desktop"
+          install -D -m 0644 desktop/hyprland-vantor/hyprland.conf "$root/usr/share/vantor/hyprland/hyprland.conf"
           install -D -m 0644 desktop/hyprland-vantor/hyprpaper.conf "$root/usr/share/vantor/hyprland/hyprpaper.conf"
           install -D -m 0644 desktop/hyprland-vantor/foot.ini "$root/usr/share/vantor/hyprland/foot.ini"
           install -D -m 0644 desktop/hyprland-vantor/waybar/config.jsonc "$root/etc/xdg/waybar/config.jsonc"
@@ -67,13 +72,13 @@ jobs:
           tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner \
             -czf build/vantor-desktop-0.2.0-x86_64.tar.gz -C "$root" .
           tar -tzf build/vantor-desktop-0.2.0-x86_64.tar.gz
-          sha256sum build/vantor-desktop-0.1.2-x86_64.tar.gz
+          sha256sum build/vantor-desktop-0.2.0-x86_64.tar.gz
       - name: Publish Nyan package and dependency metadata
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash tools/publish-package.sh \
-            build/vantor-desktop-0.1.2-x86_64.tar.gz \
+            build/vantor-desktop-0.2.0-x86_64.tar.gz \
             vantor-desktop 0.2.0 x86_64 \
             "VANTOR Genesis X11 and Wayland desktop configuration, theme, panels, wallpaper and launchers" \
             xorg-server,xinit,openbox,tint2,xsetroot,xterm,pcmanfm,adwaita-icon-theme,hicolor-icon-theme
@@ -81,6 +86,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: vantor-desktop-0.2.0-x86_64
-          path: build/vantor-desktop-0.1.2-x86_64.tar.gz
+          path: build/vantor-desktop-0.2.0-x86_64.tar.gz
           if-no-files-found: error
           retention-days: 14
