@@ -1,6 +1,7 @@
 * {
-  font-family: "DejaVu Sans", "Noto Sans", sans-serif;
+  font-family: "Noto Sans", "DejaVu Sans", sans-serif;
   font-size: 11px;
+  font-weight: 600;
   border: none;
   border-radius: 0;
   min-height: 0;
@@ -8,7 +9,8 @@
 window#waybar {
   background: rgba(7, 19, 33, 0.94);
   color: #F4F8FF;
-  border-bottom: 1px solid #24435F;
+  border-bottom: 1px solid #00CFFF;
+  box-shadow: 0 2px 18px rgba(0, 207, 255, 0.16);
 }
 #workspaces button {
   color: #9BB0C8;
@@ -17,7 +19,7 @@ window#waybar {
 }
 #workspaces button.active {
   color: #00CFFF;
-  background: #132A43;
+  background: linear-gradient(180deg, #173653, #10263D);
   border-bottom: 2px solid #00CFFF;
 }
 #clock, #network, #pulseaudio, #bluetooth, #battery, #tray {
@@ -25,7 +27,8 @@ window#waybar {
   margin: 4px 2px;
   color: #D9E7F5;
   background: #0C1D30;
-  border-radius: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 207, 255, 0.12);
 }
 #battery.warning { color: #F4C66A; }
 #battery.critical { color: #FF6B7A; }
