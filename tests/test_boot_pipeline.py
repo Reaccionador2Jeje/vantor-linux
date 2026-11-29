@@ -25,7 +25,7 @@ class BootPipelineTests(unittest.TestCase):
         self.assertIn("for attempt in range(1, 4)", fetcher)
         self.assertIn('entry.get("mirrors", [])', fetcher)
         self.assertIn("actual != expected", fetcher)
-        self.assertIn("sources.buildroot.net/busybox-1.37.0.tar.bz2", manifest)
+        self.assertIn("https://www.busybox.net/downloads/busybox-1.37.0.tar.bz2", manifest)
 
     def test_bootloader_has_normal_and_diagnostic_entries(self):
         grub = (ROOT / "boot/grub/grub.cfg").read_text()
