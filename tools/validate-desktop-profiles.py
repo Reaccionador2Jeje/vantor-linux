@@ -13,6 +13,11 @@ ALLOWED = {
     "pc": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "xorg"},
     "remote": {"platform": "linux", "architecture": "any", "mode": "remote-access", "display": "remote"},
     "wayland": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "wayland"},
+    "xfce4": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "xorg"},
+    "gnome": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "wayland"},
+    "kde-plasma": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "wayland"},
+    "lxqt": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "xorg"},
+    "lxde": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "xorg"},
 }
 REQUIRED_KEYS = {"name", "platform", "architecture", "session", "display", "mode", "required", "optional", "notes"}
 
