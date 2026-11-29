@@ -1,0 +1,10 @@
+# VANTOR desktop profile manifest v1
+name=hyprland-anime
+platform=linux
+architecture=x86_64
+session=hyprland
+display=wayland
+mode=native-display
+required=hyprland,wayland,wayland-protocols,mesa,libdrm,mesa-dri,libinput,seatd,dbus,hyprlang,hyprcursor,hyprutils,hyprgraphics,aquamarine,hyprwayland-scanner,hyprland-protocols,libdisplay-info,libliftoff,pixman,cairo,pango,libxkbcommon,libxcb,xcb-proto,xcb-util,xcb-util-keysyms,libxfixes,libx11,libxcomposite,libxrender,libxcursor,xcb-util-wm,xcb-util-errors,tomlplusplus,re2,foot,waybar,hyprpaper,xorgproto,vantor-hyprland-theme
+optional=xorg-xwayland,xdg-desktop-portal,xdg-desktop-portal-hyprland
+notes=Optional x86_64 Wayland desktop target; manifest only, not installable until all ABI-matched runtime packages, OpenRC seat service and graphical smoke tests are published.

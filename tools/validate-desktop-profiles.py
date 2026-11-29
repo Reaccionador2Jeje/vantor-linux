@@ -8,10 +8,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_DIR = ROOT / "desktop/profiles"
 CATALOG = ROOT / "packages/catalog.tsv"
+REPOSITORY = ROOT / "packages/repository"
 ALLOWED = {
     "android-termux": {"platform": "android", "architecture": "aarch64", "mode": "virtual-display", "display": "tigervnc"},
     "pc": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "xorg"},
     "remote": {"platform": "linux", "architecture": "any", "mode": "remote-access", "display": "remote"},
+    "hyprland-anime": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "wayland"},
 }
 REQUIRED_KEYS = {"name", "platform", "architecture", "session", "display", "mode", "required", "optional", "notes"}
 
@@ -66,10 +68,24 @@ def main() -> int:
         unknown = sorted(set(packages) - rows.keys())
         if unknown:
             fail(f"{path}: packages missing from Nyan catalog: {', '.join(unknown)}")
-        if any(rows[pkg] != "planned" for pkg in packages):
-            fail(f"{path}: profile packages must remain planned until real archives are published")
+        for pkg in packages:
+            status = rows[pkg]
+            if status == "published":
+                candidates = [REPOSITORY / values["architecture"] / "Packages", REPOSITORY / "all" / "Packages"]
+                if not any(index.is_file() and any(line.split("\t", 1)[0] == pkg for line in index.read_text().splitlines() if line and not line.startswith("#")) for index in candidates):
+                    fail(f"{path}: catalog marks {pkg} published but no matching Nyan index row exists")
+            elif status not in {"planned", "building"}:
+                fail(f"{path}: profile package {pkg} has non-releasable catalog status {status!r}")
+            elif status == "building":
+                print(f"  {pkg}: building (not yet installable)")
         if name == "android-termux" and "xorg-server" in packages:
             fail(f"{path}: Android virtual-display profile must not depend on native Xorg")
+        if name == "hyprland-anime" and values["architecture"] != "x86_64":
+            fail(f"{path}: Hyprland remains unsupported outside VANTOR Genesis x86_64")
+        if name == "hyprland-anime" and "vantor-hyprland-theme" not in packages:
+            fail(f"{path}: anime profile must include the published VANTOR Hyprland theme")
+        if name == "hyprland-anime" and not any(rows[pkg] == "planned" for pkg in packages if pkg != "vantor-hyprland-theme"):
+            fail(f"{path}: profile must remain non-installable until the compositor stack is built")
         if name == "pc" and "tigervnc" in values["required"].split(","):
             fail(f"{path}: TigerVNC must remain optional for native PC desktop")
         if name == "remote" and values["session"] != "none":

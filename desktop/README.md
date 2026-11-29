@@ -6,6 +6,7 @@ VANTOR keeps the console-first Minimal base independent from graphical component
 
 | Profile | Session/display stack | Desktop |
 |---|---|---|
+| `hyprland-anime` | Wayland, Mesa/DRM, seat integration, Hypr* dependency stack | VANTOR Hyprland session with Nebula Bloom anime theme; x86_64 only, planned |
 | `wayland` | Wayland libraries, protocol definitions, seat service, D-Bus, Mesa, compositor | Compositor/test session only; Wayland is not a desktop |
 | `xfce4` | Xorg + Xinit initially; Wayland compatibility is not assumed | Xfce session, panel, settings, XFWM, Thunar, terminal |
 | `gnome` | Mutter, GNOME session, Wayland + Xorg fallback where built | GNOME Shell, Control Center, Nautilus, terminal |
@@ -15,9 +16,9 @@ VANTOR keeps the console-first Minimal base independent from graphical component
 
 ## Current status
 
-The component names are recorded in `packages/catalog.tsv` as **planned**. They are not yet downloadable Nyan packages, and the profiles are not installable yet. The repository's package index is the source of truth for availability.
+The `hyprland-anime` manifest is the first x86_64 target definition, not an installable profile. The VANTOR Hyprland theme and `xorgproto` are published; Hyprland, its Wayland/graphics/runtime dependency closure, and the session components remain planned. `wayland-protocols` 1.49 is the first source-build milestone underway as architecture-independent protocol data; it is not `libwayland` or a runnable graphics component. The repository's package index is the source of truth for availability, and the profile validator confirms catalog entries marked published are present in that index.
 
-Desktop packaging requires a reproducible source build or trusted upstream binary package, dependency closure, per-architecture ABI/runtime validation, archive checksums, license notices and smoke tests. The first supported graphical target will be x86_64 Genesis. i486 Legacy remains console-first; ARM64 graphical packages are a separate target.
+Desktop packaging requires reproducible source builds for VANTOR's glibc ABI, a complete runtime dependency closure, safe shared-library packaging, per-architecture validation, archive checksums, license notices, and graphical smoke tests. The first supported graphical target is x86_64 Genesis. i486 Legacy remains console-first; ARM64 graphical packages are a separate target. Do not install binaries from another distribution or musl builders as if they were VANTOR glibc packages.
 
 ## Existing VANTOR session
 

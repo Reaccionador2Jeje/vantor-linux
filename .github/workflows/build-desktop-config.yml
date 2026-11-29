@@ -2,6 +2,7 @@ name: Build VANTOR Desktop configuration package
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "desktop/**"
       - ".github/workflows/build-desktop-config.yml"

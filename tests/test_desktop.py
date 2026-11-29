@@ -52,8 +52,13 @@ class DesktopGenesisTests(unittest.TestCase):
             capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        for profile in ("android-termux", "pc", "remote"):
+        for profile in ("android-termux", "pc", "remote", "hyprland-anime"):
             self.assertIn(f"validated {profile}", result.stdout)
+        manifest = (ROOT / "desktop/profiles/hyprland-anime/PROFILE").read_text()
+        self.assertIn("architecture=x86_64", manifest)
+        self.assertIn("vantor-hyprland-theme", manifest)
+        self.assertIn("hyprland", manifest)
+        self.assertIn("This manifest is a dependency checklist", (ROOT / "desktop/profiles/README.md").read_text())
 
     def test_desktop_launcher_has_valid_entry(self) -> None:
         launcher = (DESKTOP / "applications/vantor-terminal.desktop").read_text()
