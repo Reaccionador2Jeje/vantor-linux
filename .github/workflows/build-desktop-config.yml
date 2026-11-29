@@ -32,11 +32,14 @@ jobs:
           root="$PWD/build/vantor-desktop-config"
           install -D -m 0755 desktop/bin/vantor-session "$root/usr/bin/vantor-session"
           install -D -m 0644 desktop/xsessions/vantor.desktop "$root/usr/share/xsessions/vantor.desktop"
-          mkdir -p "$root/usr/share/vantor/desktop"
-          cp -a desktop/openbox desktop/tint2 desktop/themes desktop/applications "$root/usr/share/vantor/desktop/"
-          tar -czf build/vantor-desktop-config-0.1.0-all.tar.gz -C "$root" .
-          tar -tzf build/vantor-desktop-config-0.1.0-all.tar.gz
-          sha256sum build/vantor-desktop-config-0.1.0-all.tar.gz
+          mkdir -p "$root/usr/share/vantor/desktop" "$root/usr/share/applications"
+          cp -a desktop/openbox desktop/tint2 "$root/usr/share/vantor/desktop/"
+          cp -a desktop/applications/. "$root/usr/share/applications/"
+          cp -a desktop/themes/VANTOR "$root/usr/share/themes/VANTOR"
+          tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner \\
+            -czf build/vantor-desktop-0.1.1-all.tar.gz -C "$root" .
+          tar -tzf build/vantor-desktop-0.1.1-all.tar.gz
+          sha256sum build/vantor-desktop-0.1.1-all.tar.gz
       - name: Publish Nyan package and dependency metadata
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,7 +52,7 @@ jobs:
       - name: Upload package build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vantor-desktop-config-0.1.0
-          path: build/vantor-desktop-config-0.1.0-all.tar.gz
+          name: vantor-desktop-0.1.1
+          path: build/vantor-desktop-0.1.1-all.tar.gz
           if-no-files-found: error
           retention-days: 14
