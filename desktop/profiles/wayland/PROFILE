@@ -6,5 +6,5 @@ session=hyprland
 display=wayland
 mode=native-display
 required=wayland,wayland-protocols,mesa,dbus,hyprland,waybar,hyprpaper,foot,xdg-desktop-portal,xdg-desktop-portal-hyprland
-optional=seatd,xdg-utils,wl-clipboard
+optional=seatd,xdg-utils,wl-clipboard,sddm,gdm,lightdm
 notes=Native x86_64 Hyprland profile; compositor and companion applications are separate planned packages and must pass runtime dependency checks before installation.
