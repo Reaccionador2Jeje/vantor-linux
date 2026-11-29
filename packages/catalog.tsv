@@ -230,3 +230,5 @@ foot	desktop	planned	Lightweight Wayland terminal emulator
 xdg-desktop-portal-hyprland	desktop	planned	Desktop portal backend for Hyprland
 wl-clipboard	desktop	planned	Wayland clipboard integration utilities
 vantor-hyprland-theme	desktop	published	VANTOR Hyprland Waybar Hyprpaper and Foot configuration bundle (x86_64)
+gnome-keyring	security	planned	GNOME keyring and secrets service
+pasystray	desktop	planned	PulseAudio and PipeWire system tray volume control
