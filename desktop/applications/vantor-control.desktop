@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=VANTOR Control
+Comment=Inspect and manage the VANTOR system
+Exec=xterm -e vantorctl status
+Icon=preferences-system
+Terminal=false
+Categories=System;Settings;
