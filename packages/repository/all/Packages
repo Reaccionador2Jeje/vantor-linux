@@ -1,3 +1,3 @@
 # VANTOR-PACKAGES 1
 vantor-hyprland-theme	0.1.0	all	d71f3b14cff542c8f27ae1257b849eb9d61cdd2aada1b8a74f3ac390169a25d8	vantor-hyprland-theme-0.1.0-all.tar.gz	VANTOR Hyprland anime-inspired config and original wallpaper (not the compositor)	
-vantor-desktop-config	0.1.0	all	1e67e3fe1edae042615bd8767f557335f0df1b0d0f749ee3125bcf0fcb18eaa9	vantor-desktop-config-0.1.0-all.tar.gz	VANTOR branded Openbox and tint2 desktop session configuration	xorg-server,openbox,tint2,xsetroot
+vantor-desktop-config	0.1.0	all	7fac475c960fe4f205b9fbfdd5a708d5059bf16c96227bf208db6c16aff05195	vantor-desktop-config-0.1.0-all.tar.gz	VANTOR branded Openbox and tint2 desktop session configuration	xorg-server,openbox,tint2,xsetroot
