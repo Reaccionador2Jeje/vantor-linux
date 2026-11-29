@@ -1,0 +1,10 @@
+# VANTOR desktop profile manifest v1
+name=kde-plasma
+platform=linux
+architecture=x86_64
+session=plasma
+display=wayland
+mode=native-display
+required=dbus,mesa,qt6-base,qt6-wayland,kwin,plasma-workspace,plasma-desktop,konsole,dolphin,xdg-desktop-portal,xdg-desktop-portal-kde
+optional=sddm,pipewire,wireplumber
+notes=Selectable kde-plasma desktop profile for VANTOR Genesis x86_64; all packages remain planned until the complete dependency closure and login session pass runtime tests.
