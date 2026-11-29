@@ -16,27 +16,27 @@
     "max-length": 48
   },
   "clock": {
-    "format": "  {:%H:%M    %a %d %b}",
+    "format": "{:%H:%M  |  %a %d %b}",
     "tooltip-format": "{:%A, %d %B %Y}"
   },
   "network": {
-    "format-wifi": "  {essid}",
-    "format-ethernet": "󰈀  Connected",
-    "format-disconnected": "󰖪  Offline",
+    "format-wifi": "Wi-Fi  {essid}",
+    "format-ethernet": "LAN  Connected",
+    "format-disconnected": "Network  Offline",
     "tooltip": true
   },
   "pulseaudio": {
-    "format": "{icon}  {volume}%",
-    "format-muted": "󰝟  Muted",
+    "format": "Volume  {volume}%",
+    "format-muted": "Muted",
     "format-icons": {"default": ["", "", ""]}
   },
   "bluetooth": {
-    "format": "  {status}",
-    "format-disabled": "󰂲  Off"
+    "format": "Bluetooth  {status}",
+    "format-disabled": "Bluetooth  Off"
   },
   "battery": {
-    "format": "{icon}  {capacity}%",
-    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    "format": "Battery  {capacity}%",
+    "format-icons": ["Battery", "Battery", "Battery", "Battery", "Battery", "Battery", "Battery", "Battery", "Battery", "Battery", "Battery"]
   },
   "tray": {"spacing": 8}
 }
