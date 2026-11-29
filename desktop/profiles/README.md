@@ -10,7 +10,7 @@ These manifests define selectable desktop targets for the Nyan profile selector.
 | `wayland` | Hyprland | Wayland | Hyprland, Waybar, Hyprpaper, Foot |
 | `xfce4` | Xfce | X.Org/Xinit | XFCE session, panel, XFWM, settings, terminal, Thunar |
 | `gnome` | GNOME | Wayland | Mutter, GNOME Shell, Control Center, Terminal, Nautilus |
-| `kde-plasma` | KDE Plasma | Wayland | KWin, Plasma Workspace, Konsole, Dolphin |
+| `kde-plasma` | KDE Plasma 6 | Wayland | Qt 6, KDE Frameworks 6, KWin, Plasma Workspace, SDDM, Konsole, Dolphin |
 | `lxqt` | LXQt | X.Org | LXQt session, QTerminal, PCManFM-Qt; labwc optional |
 | `lxde` | LXDE | X.Org/Xinit | LXSession, LXPanel, Openbox, LXTerminal, PCManFM |
 
