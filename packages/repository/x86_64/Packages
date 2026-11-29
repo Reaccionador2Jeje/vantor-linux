@@ -33,8 +33,8 @@ jq	1.8.1	x86_64	f68caa1877ce7108d4a3afa372302141abe8cc5b2c5afb119eae6cdf6e7b5fe0
 less	710	x86_64	3eef14310bbaed4fea77db5a781f4fb5dcaff904ab44083e20ee133e88080bc4	less-710-x86_64.tar.gz	less 710 terminal pager, statically linked with musl	
 vantor-base-files	0.1.0	x86_64	719a6ddcd01e27f4558e4c8edf474006ac384a9ae1fa7de45366a6e218a48d02	vantor-base-files-0.1.0-x86_64.tar.gz	VANTOR Minimal base files, BusyBox, init and system accounts	
 vantor-profile-minimal	0.1.0	x86_64	bb625cd74dca0a7554864dea20d15037d49cfbe4cdd7fdd839e8f6429a001ee9	vantor-profile-minimal-0.1.0-x86_64.tar.gz	VANTOR primary Minimal installation profile	vantor-base-files
-vantor-hyprland-theme	0.2.0	x86_64	53841aaa8279d03f487c68942a14be6030eee0320f3fd55480c352dae024e00d	vantor-hyprland-theme-0.2.0-x86_64.tar.gz	VANTOR Hyprland, Waybar, Hyprpaper and Foot configuration plus original wallpaper	hyprland,waybar,hyprpaper,foot
 vantor-desktop	0.2.0	x86_64	71fc494efe5efe5ae84c1a910be04599196abeaf7099a54a95b53341da8d7163	vantor-desktop-0.2.0-x86_64.tar.gz	VANTOR Genesis X11 desktop configuration, theme, panels, wallpaper and launchers	xorg-server,xinit,openbox,tint2,xsetroot,xterm,pcmanfm,dbus,mesa,adwaita-icon-theme,hicolor-icon-theme
 nano	9.2	x86_64	007f0ad700a80617e4ac55bdfb1db20f82336a6d6dfcde0dcedca24d01f5a067	nano-9.2-x86_64.tar.gz	GNU nano 9.2 tiny static editor (musl + ncurses)	
 htop	3.4.1	x86_64	1ecb217ff2f5335e5c30b010d3f54d60841fd2a43384fb20b2446cdda0ed5696	htop-3.4.1-x86_64.tar.gz	htop 3.4.1 static process monitor (musl + ncurses)	
 dialog	1.3-20260721	x86_64	b490eb0e4a06ee16934d97495c0d5a71f995170f72505c60621949409678cbe8	dialog-1.3-20260721-x86_64.tar.gz	Dialog terminal UI widgets, static musl and ncurses	
+vantor-hyprland-theme	0.2.0	x86_64	189984d058ce796f82ea1568b0944f45ef2ec4c4c4b18875bf115e48a89f683b	vantor-hyprland-theme-0.2.0-x86_64.tar.gz	VANTOR Hyprland, Waybar, Hyprpaper and Foot configuration plus original wallpaper	hyprland,waybar,hyprpaper,foot
