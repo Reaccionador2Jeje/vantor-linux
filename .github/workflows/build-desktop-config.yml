@@ -36,7 +36,7 @@ jobs:
           root="$PWD/build/vantor-desktop"
           install -D -m 0755 desktop/bin/vantor-session "$root/usr/bin/vantor-session"
           install -D -m 0644 desktop/xsessions/vantor.desktop "$root/usr/share/xsessions/vantor.desktop"
-          mkdir -p "$root/usr/share/vantor/desktop" "$root/usr/share/applications"
+          mkdir -p "$root/usr/share/vantor/desktop" "$root/usr/share/applications" "$root/usr/share/themes"
           cp -a desktop/openbox desktop/tint2 "$root/usr/share/vantor/desktop/"
           cp -a desktop/applications/. "$root/usr/share/applications/"
           cp -a desktop/themes/VANTOR "$root/usr/share/themes/VANTOR"
