@@ -1,45 +1,35 @@
 # VANTOR graphical profile definitions
 
-These are profile manifests for the planned Nyan desktop selector. Package names match `packages/catalog.tsv`. They are intentionally **not** Nyan installable metapackages until each listed package and its transitive runtime dependencies has a verified archive in the repository index.
+These manifests define selectable desktop targets for the Nyan profile selector. Package names must match `packages/catalog.tsv`. A manifest is **not** an installable metapackage: Nyan must wait until every required package and its transitive runtime dependencies have verified archives for the target ABI.
 
-## Wayland foundation — `wayland`
+## Native x86_64 desktops
 
-Required foundation: `wayland`, `wayland-protocols`, `mesa`, `dbus`, `seatd`, `xdg-desktop-portal`, and one compositor. The first minimal compositor target is `weston`; lightweight desktop sessions may use `wlroots` with `labwc`. Do not install both compositors by default.
+| Profile | Session | Display stack | Desktop components |
+|---|---|---|---|
+| `pc` | Openbox | X.Org/Xinit | Openbox, tint2, PCManFM |
+| `wayland` | Hyprland | Wayland | Hyprland, Waybar, Hyprpaper, Foot |
+| `xfce4` | Xfce | X.Org/Xinit | XFCE session, panel, XFWM, settings, terminal, Thunar |
+| `gnome` | GNOME | Wayland | Mutter, GNOME Shell, Control Center, Terminal, Nautilus |
+| `kde-plasma` | KDE Plasma | Wayland | KWin, Plasma Workspace, Konsole, Dolphin |
+| `lxqt` | LXQt | X.Org | LXQt session, QTerminal, PCManFM-Qt; labwc optional |
+| `lxde` | LXDE | X.Org/Xinit | LXSession, LXPanel, Openbox, LXTerminal, PCManFM |
 
-## Xfce — `xfce4`
+## Special-purpose profiles
 
-`xorg-server`, `xinit`, `dbus`, `mesa`, `xfce4-session`, `xfce4-panel`, `xfwm4`, `xfce4-settings`, `xfce4-terminal`, `thunar`, `xdg-desktop-portal`, `xdg-desktop-portal-gtk`.
+- `android-termux`: XFCE over TigerVNC's private Xvnc display in an ARM64 Android userspace. No Android-wide display manager or DRM seat is assumed.
+- `remote`: TigerVNC server and optional X11/Wayland sharing or RDP clients; it does not select or install a local desktop.
 
-## GNOME — `gnome`
+## Shared graphical foundations
 
-`dbus`, `mesa`, `mutter`, `gnome-session`, `gnome-shell`, `gnome-control-center`, `gnome-terminal`, `nautilus`, `xdg-desktop-portal`, `xdg-desktop-portal-gtk`. Include GTK runtime and accessibility services in the dependency closure.
+The desktop package families include X.Org Server and drivers, Xinit, Wayland protocols, Mesa/DRM, D-Bus, seat/session integration, GTK and Qt runtimes, portals, fonts, icon themes, input support, audio, networking, Bluetooth, printing, scanning and removable-media integration.
 
-## KDE Plasma — `kde-plasma`
+Display managers (LightDM, GDM, SDDM or greetd) are optional choices. Do not install several by default. Likewise, choose one network manager and one audio/session stack; do not let multiple daemons manage the same device.
 
-`dbus`, `mesa`, `qt6-base`, `qt6-wayland`, `kwin`, `plasma-workspace`, `plasma-desktop`, `konsole`, `dolphin`, `xdg-desktop-portal`, `xdg-desktop-portal-kde`.
+## Release gates
 
-## LXQt — `lxqt`
+- Resolve dependencies only from packages built for the target ABI; never mix Debian/Ubuntu binaries blindly with VANTOR.
+- Audit shared libraries, symlinks, desktop entries, fonts, icons, D-Bus service files and init integration.
+- Verify graphical login, keyboard/mouse, display modes, GPU acceleration/fallback, audio, network, logout and TTY recovery in Limbo/QEMU.
+- Initial native release target is x86_64. i486 and aarch64 graphical environments remain unavailable until their packages are built and tested.
 
-`xorg-server`, `dbus`, `mesa`, `qt6-base`, `lxqt-session`, `lxqt`, `labwc` (optional Wayland session), `qterminal`, `pcmanfm-qt`, `xdg-desktop-portal`.
-
-## LXDE — `lxde`
-
-`xorg-server`, `xinit`, `dbus`, `mesa`, `lxsession`, `lxpanel`, `openbox`, `lxterminal`, `pcmanfm`.
-
-## Hyprland — `wayland`\n\n`wayland`, `wayland-protocols`, `mesa`, `dbus`, `hyprland`, `waybar`, `hyprpaper`, `foot`, `xdg-desktop-portal`, `xdg-desktop-portal-hyprland`. The VANTOR Wayland configuration is packaged separately from the compositor binaries; Waybar and Hyprpaper are optional companion processes.\n\n## Release gates
-
-- Resolve dependencies from packages built for the target ABI; never mix Debian/Ubuntu packages blindly with VANTOR.
-- Package symlinks, shared libraries, desktop entries, fonts, icons, D-Bus service files and systemd/OpenRC integration must be audited against VANTOR's init and Nyan archive policy.
-- Verify session start, keyboard/mouse, framebuffer/DRM, networking, logout, and fallback to TTY in Limbo/QEMU.
-- First release target: x86_64. i486 and aarch64 stay unavailable until their packages are built and tested.
-
-
-## Runtime-specific profiles
-
-Three machine-readable `PROFILE` manifests define platform boundaries:
-
-- `android-termux/PROFILE`: XFCE over TigerVNC's virtual X server in an ARM64 Android userspace. This is intended for a local VNC viewer connection; it does not claim native Android display integration.
-- `pc/PROFILE`: native Xorg/Xinit XFCE on x86_64 Genesis; remote access is optional.
-- `remote/PROFILE`: TigerVNC plus optional X11/Wayland sharing and RDP clients, without selecting a local desktop.\n- `wayland/PROFILE`: native x86_64 Hyprland session with Waybar, Hyprpaper and Foot; all runtime packages remain planned.
-
-Run `python3 tools/validate-desktop-profiles.py` to verify manifest fields and ensure every referenced package exists in the Nyan catalog. The validation workflow runs independently. All profile components remain planned until their actual archives and dependency closures are published.
+Run `python3 tools/validate-desktop-profiles.py` to verify profile fields and ensure all referenced packages exist in the Nyan catalog. This validates metadata only; it does not claim the desktop binaries are available.
