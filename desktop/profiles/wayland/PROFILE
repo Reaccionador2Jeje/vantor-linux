@@ -1,0 +1,10 @@
+# VANTOR desktop profile manifest v1
+name=wayland
+platform=linux
+architecture=x86_64
+session=hyprland
+display=wayland
+mode=native-display
+required=wayland,wayland-protocols,mesa,dbus,hyprland,waybar,hyprpaper,foot,xdg-desktop-portal,xdg-desktop-portal-hyprland
+optional=seatd,xdg-utils,wl-clipboard
+notes=Native x86_64 Hyprland profile; compositor and companion applications are separate planned packages and must pass runtime dependency checks before installation.
