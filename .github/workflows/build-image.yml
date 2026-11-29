@@ -3,6 +3,7 @@ name: Build VANTOR Genesis x86_64 ISO
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "build/scripts/build-kernel.sh"
       - "build/scripts/build-busybox.sh"

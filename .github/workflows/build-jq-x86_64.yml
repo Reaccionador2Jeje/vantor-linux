@@ -1,0 +1,29 @@
+name: Build and smoke-test jq for VANTOR x86_64
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/build-nyan-jq.sh"
+      - "tests/test_nyan_native.py"
+      - ".github/workflows/build-jq-x86_64.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate pinned builder and shell syntax
+        run: |
+          bash -n tools/build-nyan-jq.sh
+          python3 -m unittest tests.test_nyan_native.NyanNativeBuildTests.test_jq_is_pinned_static_and_smoke_tested_on_target -v
+      - name: Build, smoke-test and package jq
+        run: bash tools/build-nyan-jq.sh x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jq-1.8.1-x86_64-${{ github.sha }}
+          path: build/nyan-native/jq-1.8.1-x86_64.tar.gz
+          if-no-files-found: error
+          retention-days: 30
