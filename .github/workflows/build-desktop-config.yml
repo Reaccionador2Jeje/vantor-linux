@@ -52,7 +52,7 @@ jobs:
             build/vantor-desktop-0.1.1-all.tar.gz \
             vantor-desktop 0.1.1 all \
             "VANTOR Genesis graphical session, Openbox theme, panel and launchers" \
-            xorg-server,openbox,tint2,xsetroot,xterm,pcmanfm
+            xorg-server,openbox,tint2,xsetroot,xterm,pcmanfm,adwaita-icon-theme,hicolor-icon-theme
       - name: Upload package build artifact
         uses: actions/upload-artifact@v4
         with:
