@@ -1,0 +1,51 @@
+#!/bin/sh
+# Select exactly one installed graphical login manager on OpenRC systems.
+set -eu
+CONFIG_DIR=/etc/vantor
+CONFIG_FILE=$CONFIG_DIR/display-manager
+MANAGERS="sddm gdm lightdm"
+usage() {
+    echo "Usage: vantor-display-manager {list|show|set sddm|gdm|lightdm}" >&2
+    exit 2
+}
+[ "$#" -ge 1 ] || usage
+case "$1" in
+  list)
+    for manager in $MANAGERS; do
+      if [ -x "/etc/init.d/$manager" ]; then
+        printf '%s: installed\n' "$manager"
+      else
+        printf '%s: not installed\n' "$manager"
+      fi
+    done
+    exit 0
+    ;;
+  show)
+    if [ -r "$CONFIG_FILE" ]; then cat "$CONFIG_FILE"; else echo "none"; fi
+    exit 0
+    ;;
+  set)
+    [ "$#" -eq 2 ] || usage
+    manager=$2
+    case " $MANAGERS " in *" $manager "*) ;; *) usage ;; esac
+    [ "$(id -u)" -eq 0 ] || { echo "Run as root." >&2; exit 1; }
+    command -v rc-update >/dev/null 2>&1 || { echo "OpenRC rc-update is required." >&2; exit 1; }
+    [ -x "/etc/init.d/$manager" ] || { echo "$manager is not installed." >&2; exit 1; }
+    mkdir -p "$CONFIG_DIR"
+    tmp="$CONFIG_FILE.tmp.$$"
+    printf '%s\n' "$manager" > "$tmp"
+    chmod 0644 "$tmp"
+    mv "$tmp" "$CONFIG_FILE"
+    for other in $MANAGERS; do
+      if [ -x "/etc/init.d/$other" ]; then
+        if [ "$other" = "$manager" ]; then
+          rc-update add "$other" default
+        else
+          rc-update del "$other" default >/dev/null 2>&1 || true
+        fi
+      fi
+    done
+    echo "Selected $manager. Reboot or start its OpenRC service when ready."
+    ;;
+  *) usage ;;
+esac
