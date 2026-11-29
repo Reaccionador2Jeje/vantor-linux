@@ -15,17 +15,17 @@ VANTOR keeps the console-first Minimal base independent from graphical component
 
 ## Current status
 
-The component names are recorded in `packages/catalog.tsv` as **planned**. They are not yet downloadable Nyan packages, and the profiles are not installable yet. The repository's package index is the source of truth for availability.
+The `vantor-desktop` 0.1.1 configuration archive has been built and published to Nyan for the initial packaging check. It contains the Openbox session configuration, VANTOR theme, tint2 panel, launchers and X session entry. It does **not** include X.Org, Openbox, tint2, PCManFM, xterm, Mesa or their runtime libraries. Those dependencies remain `planned`, so the desktop is not yet installable as a complete environment. The repository package index is the source of truth for binary availability.
 
 Desktop packaging requires a reproducible source build or trusted upstream binary package, dependency closure, per-architecture ABI/runtime validation, archive checksums, license notices and smoke tests. The first supported graphical target will be x86_64 Genesis. i486 Legacy remains console-first; ARM64 graphical packages are a separate target.
 
 ## Existing VANTOR session
 
-The existing `desktop/bin/vantor-session` and Openbox/tint2 configuration are VANTOR's lightweight session integration. They are configuration files, not a complete published desktop package.
+The existing `desktop/bin/vantor-session` and Openbox/tint2 configuration are VANTOR's lightweight desktop integration. Their configuration archive is published; the underlying graphical runtime and dependency closure are still being built.
 
 ## Activation target
 
-Once the packages are published, the intended workflow is:
+Once the graphical runtime packages and dependency closure are published and tested, the intended workflow is:
 
 ```sh
 nyan update
@@ -57,7 +57,7 @@ The package catalog records component names and intent; it does not mean the bin
 The profile manifests under `desktop/profiles/` now separate three use cases:
 
 - `android-termux`: ARM64 Android userspace, XFCE session on a private TigerVNC `Xvnc` display. It does not assume Android provides a Linux DRM seat, a system display manager, or native Xorg.
-- `pc`: x86_64 VANTOR Genesis with a native Xorg/Xinit session. TigerVNC and display managers are optional, not mandatory.
+- `pc`: x86_64 VANTOR Genesis with a native Xorg/Xinit Openbox + tint2 session. TigerVNC and display managers are optional, not mandatory.
 - `remote`: remote-access tools only (TigerVNC required; x11vnc, wayvnc, FreeRDP and Remmina optional). It does not install a local desktop session.
 
 These are validated manifests, not installable profile packages yet. Nyan must not offer installation until all required packages and their runtime dependencies have built and been published for the target architecture. Android Termux is an ARM64 target and is separate from the x86_64 PC target.
