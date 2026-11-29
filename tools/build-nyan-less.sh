@@ -43,9 +43,9 @@ tar -xzf "$NCURSES" -C "$WORK/src"
 mkdir -p "$WORK/build-ncurses"
 (
   cd "$WORK/build-ncurses"
-  "$WORK/src/ncurses-6.6/configure" --build="$BUILD_TRIPLET" --host="$TARGET" --prefix=/usr/local \\
-    --with-normal --without-shared --without-debug --without-ada --without-cxx \\
-    --without-progs --without-tests --without-manpages --enable-widec \\
+  "$WORK/src/ncurses-6.6/configure" --build="$BUILD_TRIPLET" --host="$TARGET" --prefix=/usr/local \
+    --with-normal --without-shared --without-debug --without-ada --without-cxx \
+    --without-progs --without-tests --without-manpages --enable-widec \
     --disable-db-install --with-termlib --with-build-cc=cc
   make -j2
   make install.libs install.includes DESTDIR="$WORK/sysroot"

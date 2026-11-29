@@ -105,6 +105,10 @@ class NyanNativeBuildTests(unittest.TestCase):
         ):
             with self.subTest(value=value):
                 self.assertIn(value, less)
+        for line in less.splitlines():
+            if 'ncurses-6.6/configure' in line or '--with-normal' in line or '--without-progs' in line:
+                self.assertTrue(line.endswith('\\'))
+                self.assertFalse(line.endswith('\\\\'))
 
     def test_native_workflow_builds_six_packages_and_publishes_successes_once(self) -> None:
         workflow = (ROOT / ".github/workflows/build-nyan-native.yml").read_text()
