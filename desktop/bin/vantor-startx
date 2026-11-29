@@ -1,0 +1,12 @@
+#!/bin/sh
+# Start VANTOR's X11 session from a TTY.
+set -eu
+if ! command -v startx >/dev/null 2>&1; then
+    echo "VANTOR: startx is missing. Install the xinit component first." >&2
+    exit 127
+fi
+if [ -z "${DISPLAY:-}" ]; then
+    exec startx /usr/bin/vantor-session -- :0
+fi
+echo "VANTOR: an X11 display is already active at $DISPLAY." >&2
+exit 1
