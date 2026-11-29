@@ -1,0 +1,9 @@
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/vantor/nebula-bloom.png'
+picture-uri-dark='file:///usr/share/backgrounds/vantor/nebula-bloom.png'
+picture-options='zoom'
+
+[org/gnome/login-screen]
+banner-message-enable=true
+banner-message-text='VANTOR • NEBULA BLOOM'
+logo='/usr/share/pixmaps/vantor-logo.svg'
