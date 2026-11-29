@@ -29,7 +29,6 @@ vdu	0.1.0	x86_64	b78d2864db1a2f7b9975c3007f9757f5da48d2867bce7970c3e0be71f56e7b7
 vports	0.1.0	x86_64	5bedb29dda9d1b165c0957973ecd8cbe7386f764dae159dc02b5691860b35289	vports-0.1.0-all.tar.gz	VANTOR terminal utility: vports	
 vman	0.1.0	x86_64	c173d350d650ea58cbc2d149e76e1cc0ac0eb6565480be123f97628933c4c07c	vman-0.1.0-all.tar.gz	VANTOR terminal utility: vman	
 xorgproto	2026.1	x86_64	29d7f44bbeaf25fa437494b2176cd672fbed86d71370d3ff4bac5e06cc6d08b1	xorgproto-2026.1-all.tar.gz	X.Org protocol headers and pkg-config metadata (architecture-independent development foundation)	
-vantor-profile-minimal	0.1.0	x86_64	bb625cd74dca0a7554864dea20d15037d49cfbe4cdd7fdd839e8f6429a001ee9	vantor-profile-minimal-0.1.0-x86_64.tar.gz	VANTOR primary Minimal installation profile	vantor-base-files
 nano	9.2	x86_64	007f0ad700a80617e4ac55bdfb1db20f82336a6d6dfcde0dcedca24d01f5a067	nano-9.2-x86_64.tar.gz	GNU nano 9.2 tiny static editor (musl + ncurses)	
 htop	3.4.1	x86_64	1ecb217ff2f5335e5c30b010d3f54d60841fd2a43384fb20b2446cdda0ed5696	htop-3.4.1-x86_64.tar.gz	htop 3.4.1 static process monitor (musl + ncurses)	
 dialog	1.3-20260721	x86_64	b490eb0e4a06ee16934d97495c0d5a71f995170f72505c60621949409678cbe8	dialog-1.3-20260721-x86_64.tar.gz	Dialog terminal UI widgets, static musl and ncurses	
@@ -38,3 +37,4 @@ less	710	x86_64	3eef14310bbaed4fea77db5a781f4fb5dcaff904ab44083e20ee133e88080bc4
 vantor-desktop	0.2.0	x86_64	e0fb524a5a9ce50aa7b91acef6c35ebcd5f266c2c9f4402db2b3892fd59d3cfe	vantor-desktop-0.2.0-x86_64.tar.gz	VANTOR Genesis X11 desktop configuration, theme, panels, wallpaper and launchers	xorg-server,xinit,openbox,tint2,xsetroot,xterm,pcmanfm,dbus,mesa,adwaita-icon-theme,hicolor-icon-theme
 vantor-hyprland-theme	0.2.0	x86_64	5b98c174fae59814bce43bc562e4ef644d896cac6a228df54b5551c1578d51af	vantor-hyprland-theme-0.2.0-x86_64.tar.gz	VANTOR Hyprland, Waybar, Hyprpaper and Foot configuration plus original wallpaper	hyprland,waybar,hyprpaper,foot
 vantor-base-files	0.1.0	x86_64	63ebbc67aeb3a248aed86db068aa5dda7ca633be847b1b752f48320e60b22efc	vantor-base-files-0.1.0-x86_64.tar.gz	VANTOR Minimal base files, BusyBox, init and system accounts	
+vantor-profile-minimal	0.1.0	x86_64	76516dccd440df79b9cc60c961ffb385391573b8912e3b005536ef660d5f4822	vantor-profile-minimal-0.1.0-x86_64.tar.gz	VANTOR primary Minimal installation profile	vantor-base-files
