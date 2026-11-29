@@ -51,4 +51,12 @@
   <circle cx="41" cy="42" r="55" fill="none" stroke="#0877ff" stroke-width="2" opacity=".65"/>
  </g>
  <path d="M0 1035H1920" stroke="#00cfff" stroke-opacity=".18" stroke-width="2"/>
+ <g transform="translate(112 150)" font-family="sans-serif">
+  <text x="0" y="0" fill="#00cfff" font-size="22" letter-spacing="9">ATDEV PRESENTS</text>
+  <text x="0" y="94" fill="#f4f8ff" font-size="78" font-weight="700" letter-spacing="5">VANTOR</text>
+  <text x="4" y="142" fill="#7fdfff" font-size="26" letter-spacing="8">NEBULA BLOOM</text>
+  <path d="M0 168H390" stroke="#00cfff" stroke-width="3" opacity=".75"/>
+  <text x="0" y="210" fill="#b9cce3" font-size="19" letter-spacing="3">WAYLAND // ANIME EDITION</text>
+ </g>
+ <g transform="translate(112 990)" font-family="sans-serif" fill="#8fb5d2" font-size="16" letter-spacing="4"><text>ORIGINAL CHARACTER • ORIGINAL ARTWORK</text></g>
 </svg>
