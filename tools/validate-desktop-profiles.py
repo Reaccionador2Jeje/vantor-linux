@@ -12,6 +12,7 @@ ALLOWED = {
     "android-termux": {"platform": "android", "architecture": "aarch64", "mode": "virtual-display", "display": "tigervnc"},
     "pc": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "xorg"},
     "remote": {"platform": "linux", "architecture": "any", "mode": "remote-access", "display": "remote"},
+    "wayland": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "wayland"},
 }
 REQUIRED_KEYS = {"name", "platform", "architecture", "session", "display", "mode", "required", "optional", "notes"}
 
