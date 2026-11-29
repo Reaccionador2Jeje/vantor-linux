@@ -83,6 +83,7 @@ class NyanNativeBuildTests(unittest.TestCase):
             "--with-oniguruma=builtin",
             "--disable-maintainer-mode",
             "-static",
+            "-static-libgcc",
             "qemu-i386 -cpu 486",
             "readelf",
             "jq unexpectedly requires a dynamic interpreter",
