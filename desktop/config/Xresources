@@ -1,0 +1,27 @@
+! VANTOR terminal palette
+Xft.dpi: 96
+Xft.antialias: true
+Xft.hinting: true
+Xft.hintstyle: hintslight
+XTerm*faceName: DejaVu Sans Mono
+XTerm*faceSize: 10
+XTerm*background: #071321
+XTerm*foreground: #F4F8FF
+XTerm*cursorColor: #00CFFF
+XTerm*pointerColor: #00CFFF
+XTerm*color0: #071321
+XTerm*color1: #FF6B7A
+XTerm*color2: #56D6A4
+XTerm*color3: #F4C66A
+XTerm*color4: #399BFF
+XTerm*color5: #B58BFF
+XTerm*color6: #00CFFF
+XTerm*color7: #D9E7F5
+XTerm*color8: #52677F
+XTerm*color9: #FF8792
+XTerm*color10: #77E5B9
+XTerm*color11: #FFDA8A
+XTerm*color12: #73B7FF
+XTerm*color13: #C8A9FF
+XTerm*color14: #5DE2FF
+XTerm*color15: #FFFFFF
