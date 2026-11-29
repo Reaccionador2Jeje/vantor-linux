@@ -229,3 +229,4 @@ hyprpaper	desktop	planned	Hyprland wallpaper daemon
 foot	desktop	planned	Lightweight Wayland terminal emulator
 xdg-desktop-portal-hyprland	desktop	planned	Desktop portal backend for Hyprland
 wl-clipboard	desktop	planned	Wayland clipboard integration utilities
+vantor-hyprland-theme	desktop	building	VANTOR Hyprland Waybar Hyprpaper and Foot configuration bundle
