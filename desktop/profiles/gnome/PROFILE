@@ -6,5 +6,5 @@ session=gnome
 display=wayland
 mode=native-display
 required=dbus,mesa,gtk4,mutter,gnome-session,gnome-shell,gnome-control-center,gnome-terminal,nautilus,xdg-desktop-portal,xdg-desktop-portal-gtk
-optional=gdm,gnome-keyring,pipewire,wireplumber
+optional=gdm,lightdm,gnome-keyring,pipewire,wireplumber
 notes=Selectable gnome desktop profile for VANTOR Genesis x86_64; all packages remain planned until the complete dependency closure and login session pass runtime tests.
