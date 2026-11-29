@@ -232,3 +232,6 @@ wl-clipboard	desktop	planned	Wayland clipboard integration utilities
 vantor-hyprland-theme	desktop	published	VANTOR Hyprland Waybar Hyprpaper and Foot configuration bundle (x86_64)
 gnome-keyring	security	planned	GNOME keyring and secrets service
 pasystray	desktop	planned	PulseAudio and PipeWire system tray volume control
+breeze	desktop	planned	Breeze SDDM theme runtime used with VANTOR background override
+lightdm-gtk-greeter	desktop	planned	GTK greeter for LightDM with VANTOR anime background
+dconf	desktop	planned	GNOME system configuration database for GDM greeter branding
