@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help info check image desktop-files termux-files check-shell check-config check-sources check-python check-nyan openrc-files sources-ready fetch-sources toolchain kernel kernel-legacy busybox busybox-legacy sudo sudo-legacy sudo-files initramfs initramfs-legacy openrc openrc-legacy openrc-files rootfs rootfs-legacy termux-rootfs boot-files iso iso-legacy image-legacy clean kernel-files initramfs-files
+.PHONY: help info check image desktop-files termux-files check-shell check-config check-sources check-python check-nyan check-workflows openrc-files sources-ready fetch-sources toolchain kernel kernel-legacy busybox busybox-legacy sudo sudo-legacy sudo-files initramfs initramfs-legacy openrc openrc-legacy openrc-files rootfs rootfs-legacy termux-rootfs boot-files iso iso-legacy image-legacy clean kernel-files initramfs-files
 
 help:
 	@printf '%s\n' 'VANTOR Linux — Genesis' '' \
@@ -21,7 +21,7 @@ info:
 	printf '%s %s (%s)\nTarget: %s\nKernel: Linux %s (%s)\n' \
 	  "$$VANTOR_NAME" "$$VANTOR_VERSION" "$$VANTOR_CODENAME" "$$VANTOR_TARGET" "$$VANTOR_KERNEL_VERSION" "$$VANTOR_KERNEL_ARCH"
 
-check: check-config termux-files check-shell check-sources check-python check-nyan desktop-files openrc-files sudo-files core-files kernel-files initramfs-files boot-files
+check: check-config termux-files check-shell check-sources check-python check-nyan check-workflows desktop-files openrc-files sudo-files core-files kernel-files initramfs-files boot-files
 	@python3 -m json.tool assets/branding/theme.json > /dev/null
 	@echo "[OK] VANTOR repository checks passed."
 
@@ -71,6 +71,10 @@ check-sources:
 check-python:
 	@python3 -m compileall -q tools tests
 	@python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+check-workflows:
+	@python3 -m unittest tests.test_workflows tests.test_boot_pipeline
+	@echo "[OK] GitHub Actions workflow YAML is valid."
 
 sudo-files:
 	@test -s build/scripts/build-sudo.sh

@@ -12,6 +12,7 @@ Nyan is VANTOR's native package manager. It currently supports repository refres
 - `nyan catalog` — show bundled, published and planned core packages.
 - `nyan install NAME` — resolve and install declared dependencies before the requested package.
 - `nyan graphics` — list every graphical component in the catalog and show whether its package is actually published for the selected architecture.
+- `nyan components` — list the complete bundled, planned and published system component catalog.
 - `nyan profiles` — list planned system profiles and their publication status.
 - `nyan install-profile NAME` — reserved for profiles whose full package sets have been published.
 - `nyan installed` — list packages recorded as installed in the selected root.
@@ -28,6 +29,8 @@ The tab-separated `Packages` index starts with `# VANTOR-PACKAGES 1`. Each row h
 
 The optional seventh field is a comma-separated list of package names. Nyan installs dependencies first and detects dependency cycles. Published installation profiles are represented by meta-packages named `vantor-profile-PROFILE`; `nyan install-profile development` installs the profile package and its dependencies. Existing six-field rows remain valid. Dependency installation is not yet transactional: if a later package fails, already installed dependencies remain installed.
 
+Packages marked `all` are downloaded from `packages/all/`; architecture-specific packages continue to use `packages/<architecture>/`. This allows terminal utilities and configuration packages to share one verified archive across supported architectures.
+
 Nyan exposes the following profile names:
 
 - `minimal` — the primary VANTOR edition. Its meta-package depends on `vantor-base-files`, which contains the VANTOR bootstrap userspace and static BusyBox.
@@ -40,6 +43,8 @@ Nyan exposes the following profile names:
 - `network` — DHCP, DNS, TLS and network diagnostic tools; not yet published.
 
 `nyan graphics` deliberately distinguishes catalog entries from published archives: a component marked `planned` or `building` is not installable merely because it appears in the catalog. The command reports `available` only when the selected architecture's live repository index contains that package. This keeps Nyan from promising a desktop whose server, libraries or session dependencies are still missing.
+
+`nyan graphics` includes desktop stacks, drivers, audio, fonts, printing and hardware integration families. `nyan components` shows the complete catalog, and `nyan profiles` lists all native, Wayland and remote profile targets. Configuration packages such as `vantor-desktop`, `vantor-hyprland-theme`, `vantor-session-managers`, `vantor-desktop-config` and `xorgproto` are installable because their verified archives are published. Runtime server/compositor binaries remain separate and must have real verified package archives before they are marked published.
 
 The local package catalog is maintained in `packages/catalog.tsv` and is installed at `/usr/share/nyan/catalog.tsv`. It distinguishes bundled tools from packages that are still building or planned; only packages present in the architecture-specific repository index can be installed with Nyan. Core VANTOR commands (`vantorctl`, `vantor-hw`, `vantor-network`, `vantor-storage`, `vantor-service`, `vantor-modules`, `vantor-install`) and BusyBox `vi` belong to the base system and must be present before the first normal login. They are not optional add-ons. The `sudoers` wheel policy is already generated in the rootfs, but the actual `sudo` executable is still being integrated; do not treat the policy file as a working sudo installation. `nano` and full `vim` remain optional editor packages, while BusyBox `vi` is available immediately.
 

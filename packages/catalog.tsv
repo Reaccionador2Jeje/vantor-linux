@@ -23,6 +23,7 @@ curl	network	planned	TLS-capable transfer client
 ca-certificates	network	planned	Trusted certificate bundle
 dhcpcd	network	planned	DHCP client
 xorg-server	desktop	planned	X11 display server
+xorgproto	desktop	published	X.Org protocol headers and pkg-config metadata (x86_64, i486, aarch64)
 mesa	desktop	planned	OpenGL graphics stack
 openbox	desktop	planned	Lightweight window manager
 tint2	desktop	planned	Panel and taskbar
@@ -36,6 +37,7 @@ remmina	remote-desktop	planned	Graphical remote desktop client supporting VNC an
 xsetroot	desktop	planned	Minimal X11 root-window utilities
 pcmanfm	desktop	planned	Optional desktop icons and file manager
 vantor-desktop	desktop	published	VANTOR Genesis X11 Openbox and tint2 configuration package (x86_64)
+vantor-desktop-config	desktop	published	Architecture-independent VANTOR Openbox and tint2 session configuration
 lightdm	desktop	planned	Optional graphical login manager and X session selector
 vantor-about	diagnostics	building	VANTOR release, kernel, architecture and uptime summary
 vantor-doctor	diagnostics	building	Read-only checks for core VANTOR filesystems, tools and repository access
@@ -235,7 +237,7 @@ pasystray	desktop	planned	PulseAudio and PipeWire system tray volume control
 breeze	desktop	planned	Breeze SDDM theme runtime used with VANTOR background override
 lightdm-gtk-greeter	desktop	planned	GTK greeter for LightDM with VANTOR anime background
 dconf	desktop	planned	GNOME system configuration database for GDM greeter branding
-vantor-session-managers	desktop	building	VANTOR anime-branded SDDM GDM LightDM configuration and exclusive OpenRC selector
+vantor-session-managers	desktop	published	VANTOR anime-branded SDDM GDM LightDM configuration and exclusive OpenRC selector
 qt6-declarative	desktop	planned	Qt 6 QML and Quick runtime
 qt6-svg	desktop	planned	Qt 6 SVG module
 qt6-tools	development	planned	Qt 6 build and deployment tools

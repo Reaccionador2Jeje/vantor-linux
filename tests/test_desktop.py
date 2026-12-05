@@ -10,6 +10,19 @@ DESKTOP = ROOT / "desktop"
 
 
 class DesktopGenesisTests(unittest.TestCase):
+    def test_published_graphical_configuration_packages_are_in_catalog(self) -> None:
+        catalog = (ROOT / "packages/catalog.tsv").read_text()
+        for package in (
+            "xorgproto",
+            "vantor-desktop",
+            "vantor-desktop-config",
+            "vantor-hyprland-theme",
+            "vantor-session-managers",
+        ):
+            self.assertRegex(catalog, rf"(?m)^{package}\tdesktop\t(published|building)")
+        x86_index = (ROOT / "packages/repository/x86_64/Packages").read_text()
+        for package in ("xorgproto", "vantor-desktop", "vantor-hyprland-theme", "vantor-session-managers"):
+            self.assertIn(package, x86_index)
     def test_session_is_valid_shell_and_checks_dependencies(self) -> None:
         session = DESKTOP / "bin/vantor-session"
         self.assertTrue(session.stat().st_mode & 0o111)

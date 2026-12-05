@@ -53,7 +53,7 @@ jobs:
 
       - name: Install image build dependencies
         run: |
-          sudo apt-get update
+          sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install -y --no-install-recommends \
             build-essential bc bison flex libssl-dev libelf-dev libncurses-dev \
             dwarves kmod ccache python3 xz-utils bzip2 cpio gzip meson ninja-build pkg-config libcap-dev libcrypt-dev fakeroot psmisc \
@@ -103,6 +103,7 @@ jobs:
           files: |
             output/vantor-genesis-0.1.0-x86_64.iso
             output/vantor-genesis-0.1.0-x86_64.iso.sha256
+          overwrite_files: true
 
       - name: Upload unboot-tested ISO and build metadata
         uses: actions/upload-artifact@v4

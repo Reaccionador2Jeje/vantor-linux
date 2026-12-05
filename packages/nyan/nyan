@@ -100,6 +100,7 @@ Usage:
   nyan install PACKAGE [PACKAGE ...]
   nyan browse
   nyan graphics
+  nyan components
   nyan install-profile PROFILE
   nyan profiles
   nyan installed
@@ -156,7 +157,13 @@ install_one() {
   mkdir -p "$NYAN_CACHE" "$NYAN_STATE/installed"
   file="$NYAN_CACHE/$archive"
   nyan_progress "$name" 20 "downloading"
-  if ! fetch "$NYAN_REPO/packages/$NYAN_ARCH/$archive" "$file"; then nyan_progress_fail "$name"; die "download failed for $name"; fi
+  package_arch=$arch
+  if [ "$package_arch" = all ]; then
+    package_archive_dir=all
+  else
+    package_archive_dir=$NYAN_ARCH
+  fi
+  if ! fetch "$NYAN_REPO/packages/$package_archive_dir/$archive" "$file"; then nyan_progress_fail "$name"; die "download failed for $name"; fi
   nyan_progress "$name" 45 "downloaded"
   nyan_progress "$name" 55 "verifying"
   actual=$(sha256sum "$file" | awk '{print $1}')
@@ -234,7 +241,7 @@ case "$cmd" in
     printf "VANTOR graphical components (%s):\n" "$NYAN_ARCH"
     printf "%-24s %-12s %-12s %s\n" "PACKAGE" "CATALOG" "REPOSITORY" "DESCRIPTION"
     while IFS="$(printf '\t')" read -r pkg category status description; do
-      [ "$category" = "desktop" ] || continue
+      case "$category" in desktop|drivers|audio|fonts|printing|hardware) ;; *) continue;; esac
       case "$pkg" in ''|'#'*) continue;; esac
       if [ -n "$(package_row "$pkg")" ]; then availability=available; else availability=not-published; fi
       printf "%-24s %-12s %-12s %s\n" "$pkg" "$status" "$availability" "$description"
@@ -242,17 +249,30 @@ case "$cmd" in
     echo
     echo "Only packages marked available can be installed. Use: nyan install PACKAGE"
     ;;
+  components)
+    [ "$#" -eq 1 ] || die "usage: nyan components"
+    [ -r "$NYAN_CATALOG" ] || die "package catalog is not installed"
+    printf "VANTOR system component catalog (%s):\n" "$NYAN_ARCH"
+    printf "%-24s %-15s %-10s %s\n" "PACKAGE" "CATEGORY" "STATUS" "DESCRIPTION"
+    awk -F '\t' '!/^#/ && NF >= 4 {printf "%-24s %-15s %-10s %s\n",$1,$2,$3,$4}' "$NYAN_CATALOG"
+    ;;
   profiles)
     index=$(index_file); [ -s "$index" ] || die "run 'nyan update' first"
     echo "VANTOR installation profiles:"
-    for profile in minimal base desktop development network kde-plasma; do
+    for profile in minimal base desktop wayland xfce4 gnome kde-plasma lxqt lxde development network remote; do
       case "$profile" in
         minimal) description="VANTOR Minimal base system";;
         base) description="Essential command-line system";;
         desktop) description="Graphical desktop environment";;
+        wayland) description="Hyprland or Wayland-based desktop foundation";;
+        xfce4) description="Xfce desktop environment";;
+        gnome) description="GNOME desktop environment";;
+        kde-plasma) description="KDE Plasma 6 Wayland desktop";;
+        lxqt) description="LXQt desktop environment";;
+        lxde) description="LXDE desktop environment";;
         development) description="Compilers and programming languages";;
         network) description="Network utilities and diagnostics";;
-        kde-plasma) description="KDE Plasma 6 Wayland desktop";;
+        remote) description="Remote desktop and access tools";;
       esac
       if package_row "vantor-profile-$profile" >/dev/null 2>&1 && [ -n "$(package_row "vantor-profile-$profile")" ]; then
         printf "  %-13s available — %s\\n" "$profile" "$description"
@@ -263,7 +283,7 @@ case "$cmd" in
     ;;
   install-profile)
     [ "$#" -eq 2 ] || die "usage: nyan install-profile PROFILE"
-    case "$2" in minimal|base|desktop|development|network|kde-plasma) ;; *) die "unknown profile: $2";; esac
+    case "$2" in minimal|base|desktop|wayland|xfce4|gnome|kde-plasma|lxqt|lxde|development|network|remote) ;; *) die "unknown profile: $2";; esac
     index=$(index_file); [ -s "$index" ] || die "run 'nyan update' first"
     package="vantor-profile-$2"
     [ -n "$(package_row "$package")" ] || die "profile '$2' is not published yet"

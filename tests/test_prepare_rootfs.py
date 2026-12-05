@@ -70,6 +70,18 @@ class PrepareRootfsTests(unittest.TestCase):
             self.assertIn("nosplash", splash)
             self.assertTrue((output / "usr/share/nyan/catalog.tsv").is_file())
             self.assertIn("fastfetch", (output / "usr/share/nyan/catalog.tsv").read_text())
+            for directory in ("var/log/vantor", "var/lib/vantor", "run/vantor", "etc/profile.d", "etc/skel", "usr/share/doc/vantor"):
+                self.assertTrue((output / directory).is_dir(), f"missing system directory: /{directory}")
+            self.assertIn("127.0.0.1", (output / "etc/hosts").read_text())
+            self.assertIn("LANG=C.UTF-8", (output / "etc/locale.conf").read_text())
+            self.assertIn("UTC", (output / "etc/timezone").read_text())
+            self.assertIn("MODE=live", (output / "etc/vantor/system.conf").read_text())
+            self.assertIn("pending", (output / "etc/vantor/firstboot").read_text())
+            self.assertTrue((output / "usr/bin/vantor-welcome").stat().st_mode & 0o111)
+            self.assertTrue((output / "usr/sbin/vantor-firstboot").stat().st_mode & 0o111)
+            self.assertTrue((output / "etc/init.d/vantor-firstboot").stat().st_mode & 0o111)
+            self.assertIn("ONE SYSTEM. EVERY GENERATION.", (output / "usr/bin/vantor-welcome").read_text())
+            self.assertIn("machine-id", (output / "usr/sbin/vantor-firstboot").read_text())
             self.assertIn("root:x:0:0:", (output / "etc/passwd").read_text())
             self.assertIn("busybox --install -s /bin", (output / "sbin/vantor-init").read_text())
             self.assertIn("live:x:1000:1000:", (output / "etc/passwd").read_text())
@@ -125,7 +137,7 @@ class PrepareRootfsTests(unittest.TestCase):
             self.assertEqual(brand["core"]["init"], "OpenRC 0.64.1")
             self.assertEqual(brand["core"]["bootstrap"], "VANTOR Init 0.2.0")
             self.assertEqual(brand["core"]["hardware"], "VANTOR Hardware 0.1.0")
-            for script in ("init", "sbin/vantor-init", "usr/sbin/vantor-modules", "usr/sbin/vantor-network", "usr/sbin/vantor-service", "usr/sbin/vantor-storage", "etc/init.d/rcS", "usr/bin/vantor-splash", "usr/bin/vantor-live-session", "usr/bin/vantorctl", "usr/bin/vantor-hw", "usr/bin/nyan", "usr/bin/vantor-install"):
+            for script in ("init", "sbin/vantor-init", "usr/sbin/vantor-modules", "usr/sbin/vantor-network", "usr/sbin/vantor-service", "usr/sbin/vantor-storage", "usr/sbin/vantor-firstboot", "etc/init.d/rcS", "etc/init.d/vantor-firstboot", "usr/bin/vantor-splash", "usr/bin/vantor-live-session", "usr/bin/vantor-welcome", "usr/bin/vantorctl", "usr/bin/vantor-hw", "usr/bin/nyan", "usr/bin/vantor-install"):
                 check = subprocess.run(["sh", "-n", str(output / script)], capture_output=True, text=True, check=False)
                 self.assertEqual(check.returncode, 0, f"{script}: {check.stderr}")
 

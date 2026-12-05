@@ -19,7 +19,7 @@ jobs:
   boot-test:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - name: Select source build
         id: source
@@ -45,10 +45,10 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: artifacts
 
-      - name: Install QEMU and OCR
+      - name: Install QEMU
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends qemu-system-x86 tesseract-ocr
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends qemu-system-x86
 
       - name: Boot ISO and inspect the virtual display
         shell: bash
@@ -57,50 +57,19 @@ jobs:
           ISO="artifacts/output/vantor-genesis-0.1.0-x86_64.iso"
           test -s "$ISO"
           QEMU_LOG="$RUNNER_TEMP/qemu.log"
-          MONITOR="$RUNNER_TEMP/qemu-monitor.sock"
-          SCREEN="$RUNNER_TEMP/vantor-screen.ppm"
-          OCR="$RUNNER_TEMP/vantor-screen.txt"
+          set +e
+          timeout --signal=TERM --kill-after=5s 180s \
+            qemu-system-x86_64 \
+              -machine pc,accel=tcg -cpu qemu64 -m 1024 -smp 2 \
+              -cdrom "$ISO" -boot d -display none \
+              -serial stdio -monitor none -no-reboot -no-shutdown \
+              >"$QEMU_LOG" 2>&1
+          QEMU_STATUS=$?
+          set -e
 
-          qemu-system-x86_64 \
-            -machine pc,accel=tcg -cpu qemu64 -m 1024 -smp 2 \
-            -cdrom "$ISO" -boot d -display none -serial none \
-            -monitor "unix:$MONITOR,server,nowait" \
-            -no-reboot -no-shutdown >"$QEMU_LOG" 2>&1 &
-          QEMU_PID=$!
-          cleanup() { kill "$QEMU_PID" 2>/dev/null || true; wait "$QEMU_PID" 2>/dev/null || true; }
-          trap cleanup EXIT
-
-          python3 - "$MONITOR" "$SCREEN" <<'PY'
-          import os, socket, sys, time
-          monitor, screen = sys.argv[1:]
-          deadline = time.time() + 90
-          connection = None
-          while time.time() < deadline:
-              try:
-                  connection = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-                  connection.connect(monitor)
-                  break
-              except OSError:
-                  if connection:
-                      connection.close()
-                  connection = None
-                  time.sleep(1)
-          if connection is None:
-              raise SystemExit("QEMU monitor did not become available")
-          connection.settimeout(2)
-          time.sleep(65)
-          connection.sendall(f"screendump {screen}\n".encode())
-          time.sleep(2)
-          connection.close()
-          if not os.path.isfile(screen) or os.path.getsize(screen) < 1024:
-              raise SystemExit("QEMU did not produce a usable guest screenshot")
-          PY
-
-          tesseract "$SCREEN" "$RUNNER_TEMP/vantor-screen" 2>/dev/null
-          tr '\n' ' ' < "$OCR" > "$RUNNER_TEMP/vantor-screen-normalized.txt"
-          cat "$OCR"
-          if ! grep -Eiq 'Welcome to VANTOR[[:space:]]+Linux Genesis' "$RUNNER_TEMP/vantor-screen-normalized.txt"; then
-            echo "::error::VANTOR Live shell MOTD was not detected; GRUB branding alone is not a successful boot."
+          cat "$QEMU_LOG"
+          if ! grep -Eiq 'Welcome to VANTOR[[:space:]]+Linux Genesis' "$QEMU_LOG"; then
+            echo "::error::VANTOR Live serial shell MOTD was not detected; GRUB branding alone is not a successful boot."
             cat "$QEMU_LOG"
             exit 1
           fi
@@ -113,7 +82,5 @@ jobs:
           name: vantor-qemu-boot-diagnostics-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/qemu.log
-            ${{ runner.temp }}/vantor-screen.ppm
-            ${{ runner.temp }}/vantor-screen.txt
           if-no-files-found: ignore
           retention-days: 7

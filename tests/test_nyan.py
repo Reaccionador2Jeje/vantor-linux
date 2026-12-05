@@ -29,6 +29,7 @@ class NyanIntegrationTests(unittest.TestCase):
         self.repo = self.base / "repo"
         (self.repo / "repo" / "x86_64").mkdir(parents=True)
         (self.repo / "packages" / "x86_64").mkdir(parents=True)
+        (self.repo / "packages" / "all").mkdir(parents=True)
         # A valid empty index is required for tests that only inspect the
         # graphics catalog; package-specific tests append rows to this file.
         (self.repo / "repo" / "x86_64" / "Packages").write_text("# VANTOR-PACKAGES 1\n")
@@ -40,7 +41,7 @@ class NyanIntegrationTests(unittest.TestCase):
         self.root.mkdir()
         catalog = self.root / "usr/share/nyan/catalog.tsv"
         catalog.parent.mkdir(parents=True)
-        catalog.write_text("# package\tcategory\tstatus\tdescription\nbusybox\tsystem\tbundled\tCore shell and utilities\nsudo\tadmin\tplanned\tPrivilege elevation\nxorg-server\tdesktop\tplanned\tX.Org display server\nopenbox\tdesktop\tplanned\tLightweight window manager\n")
+        catalog.write_text("# package\tcategory\tstatus\tdescription\nbusybox\tsystem\tbundled\tCore shell and utilities\nsudo\tadmin\tplanned\tPrivilege elevation\nxorg-server\tdesktop\tplanned\tX.Org display server\nopenbox\tdesktop\tplanned\tLightweight window manager\npipewire\taudio\tplanned\tAudio server\nxf86-video-fbdev\tdrivers\tplanned\tFramebuffer display driver\n")
         self.env = dict(os.environ)
         self.env.update({
             "NYAN_ROOT": str(self.root),
@@ -119,8 +120,39 @@ class NyanIntegrationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("xorg-server", result.stdout)
         self.assertIn("openbox", result.stdout)
+        self.assertIn("pipewire", result.stdout)
+        self.assertIn("xf86-video-fbdev", result.stdout)
         self.assertIn("not-published", result.stdout)
         self.assertNotIn("available", result.stdout.split("xorg-server", 1)[1].splitlines()[0])
+
+    def test_components_and_all_desktop_profiles_are_listed(self) -> None:
+        self.assertEqual(self.run_nyan("update").returncode, 0)
+        components = self.run_nyan("components")
+        self.assertEqual(components.returncode, 0, components.stderr)
+        self.assertIn("pipewire", components.stdout)
+        self.assertIn("xf86-video-fbdev", components.stdout)
+        profiles = self.run_nyan("profiles")
+        self.assertEqual(profiles.returncode, 0, profiles.stderr)
+        for profile in ("wayland", "xfce4", "gnome", "kde-plasma", "lxqt", "lxde", "remote"):
+            self.assertIn(profile, profiles.stdout)
+
+    def test_installs_architecture_independent_package_from_all_repository(self) -> None:
+        archive = self.repo / "packages" / "all" / "universal.tar.gz"
+        with tarfile.open(archive, "w:gz") as tar:
+            info = tarfile.TarInfo("usr/local/bin/universal")
+            data = b"#!/bin/sh\necho universal\n"
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+        digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+        index = self.repo / "repo" / "x86_64" / "Packages"
+        index.write_text(
+            "# VANTOR-PACKAGES 1\n"
+            f"universal\t1.0\tall\t{digest}\tuniversal.tar.gz\tUniversal utility\n"
+        )
+        self.assertEqual(self.run_nyan("update").returncode, 0)
+        result = self.run_nyan("install", "universal")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.root / "usr/local/bin/universal").read_bytes(), b"#!/bin/sh\necho universal\n")
     def test_update_install_and_remove(self) -> None:
         self.make_archive("sample", [("usr/bin/sample", b"hello VANTOR\n", "file")])
         self.assertEqual(self.run_nyan("update").returncode, 0)

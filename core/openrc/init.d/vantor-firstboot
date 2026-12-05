@@ -1,0 +1,8 @@
+#!/sbin/openrc-run
+description="Initialize VANTOR persistent system state"
+depend() { need localmount; after vantor-modules; }
+start() {
+    ebegin "Initializing VANTOR first boot"
+    /usr/sbin/vantor-firstboot
+    eend $?
+}

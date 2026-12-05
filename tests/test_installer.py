@@ -12,6 +12,33 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class InstallerContractTests(unittest.TestCase):
+    def test_installer_has_easy_guided_install(self) -> None:
+        script = (ROOT / "installer/vantor-install").read_text()
+        self.assertIn("Easy guided installation", script)
+        self.assertIn("easy_guided_install()", script)
+        self.assertIn('target="/mnt/vantor-target"', script)
+        self.assertIn("available_root_partitions()", script)
+        self.assertIn("mount -t \"$fs\" -o rw \"$device\" \"$target\"", script)
+
+    def test_installer_has_guarded_disk_partition_and_format(self) -> None:
+        script = (ROOT / "installer/vantor-install").read_text()
+        self.assertIn("partition_disk()", script)
+        self.assertIn("whole_disk_for_partition()", script)
+        self.assertIn("ERASE-DISK $disk", script)
+        self.assertIn("sfdisk --wipe always", script)
+        self.assertIn("mkfs.ext4 -F", script)
+        self.assertIn("mkfs.fat", script)
+        self.assertIn("mount point must not be a symbolic link", script)
+
+    def test_live_busybox_includes_disk_partition_and_format_applets(self) -> None:
+        busybox = (ROOT / "build/scripts/build-busybox.sh").read_text()
+        legacy = (ROOT / "build/scripts/build-busybox-legacy.sh").read_text()
+        for applet in ("CONFIG_FDISK", "CONFIG_MKFS_EXT2", "CONFIG_MKFS_VFAT"):
+            self.assertIn(applet, busybox)
+        self.assertIn("CONFIG_FDISK", legacy)
+        self.assertIn("CONFIG_MKFS_EXT2", legacy)
+        self.assertIn("CONFIG_MKFS_VFAT", legacy)
+
     def test_installer_has_separate_guarded_bios_and_uefi_paths(self) -> None:
         script = (ROOT / "installer/vantor-install").read_text()
         self.assertIn('mode=$(ask "GRUB firmware mode"', script)

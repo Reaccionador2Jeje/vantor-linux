@@ -109,6 +109,7 @@ install -m 0755 core/openrc/init.d/vantor-early "$ROOTFS/etc/init.d/vantor-early
 install -m 0755 core/openrc/init.d/vantor-modules "$ROOTFS/etc/init.d/vantor-modules"
 install -m 0755 core/openrc/init.d/vantor-network "$ROOTFS/etc/init.d/vantor-network"
 install -m 0755 core/openrc/init.d/vantor-console "$ROOTFS/etc/init.d/vantor-console"
+install -m 0755 core/openrc/init.d/vantor-firstboot "$ROOTFS/etc/init.d/vantor-firstboot"
 install -m 0644 core/openrc/rc.conf "$ROOTFS/etc/rc.conf"
 install -m 0644 core/openrc/conf.d/hostname "$ROOTFS/etc/conf.d/hostname"
 
@@ -128,6 +129,7 @@ link_service boot vantor-modules
 # consoles but deliberately skips localmount and network startup.
 rm -f "$ROOTFS/etc/runlevels/boot/localmount"
 link_service default localmount
+link_service default vantor-firstboot
 link_service default vantor-network
 link_service default vantor-console.tty1
 link_service default vantor-console.ttyS0

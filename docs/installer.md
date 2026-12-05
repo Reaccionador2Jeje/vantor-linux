@@ -12,18 +12,27 @@
 ## Minimal installation flow
 
 1. Boot the VANTOR Live environment. Live startup attempts to mount the booted ISO read-only at /run/vantor-media.
-2. Prepare and mount the destination filesystem yourself.
+2. Choose **Easy guided installation** or **Partition and format a disk**.
 3. Run `vantor-install` as root.
 4. Choose **Install VANTOR Minimal**.
 5. Enter the mounted target path, hostname and standard username.
 6. The installer refreshes Nyan and installs `vantor-profile-minimal`.
 7. It ensures the root account, standard account, wheel group, sudoers policy and home directories exist.
 
-The destination must be an empty mounted filesystem (a `lost+found` directory is allowed). The installer refuses `/` and symbolic-link targets.
+For a simpler first-time installation, choose **Easy guided installation**. The installer:
+
+1. Detects unmounted ext2, ext3 or ext4 partitions.
+2. Uses `/mnt/vantor-target` automatically, so no target directory needs to be typed.
+3. Automatically detects the partition filesystem and requires an exact partition confirmation.
+4. Mounts an existing partition read-write, or asks before erasing a disk and creating a fresh root partition.
+5. Asks only for hostname, user and normal system preferences.
+6. Installs the Minimal profile and prepares kernel, initramfs, GRUB menu and fstab when the Live media provides them.
+
+The destination must be an empty mounted filesystem (a `lost+found` directory is allowed). The installer refuses `/`, symbolic-link targets and mounted disks selected for destructive preparation.
 
 ## Safety boundaries in this version
 
-- It does not partition, format, resize or erase disks.
+- Disk changes require explicit selection and confirmation. Partitioning or formatting erases the selected whole disk; it does not resize disks.
 - It does not edit the host's bootloader.
 - It does not configure filesystems or generate `fstab`.
 - The `live` account is retained in the installed system, including its existing password hash, `/home/live` directory and `wheel` membership, even when a different standard username is selected. Its documented initial password is `vantor`; change it with `passwd` after booting. The `live` sudo rule is retained and requires password authentication (no `NOPASSWD` rule).
@@ -72,6 +81,17 @@ The interactive network, Nyan mirror, additional-package and system-preference a
 
 
 ## Disk inspection and GRUB BIOS installation
+
+## Partitioning and formatting
+
+The installer menu provides **Partition and format a disk** and **Easy guided installation** can start this action when no existing target partition is found.
+
+- Only whole disks under `/dev` are accepted.
+- Mounted disks and mounted partitions are rejected.
+- BIOS mode creates a GPT root partition. UEFI mode creates a 512 MiB FAT ESP and a GPT root partition.
+- Supported root formats are ext2, ext3 and ext4 when the matching `mkfs` tools are present.
+- Every destructive action requires typing `ERASE-DISK /dev/DISK` exactly.
+- The selected disk is unmounted and never resized. Partitioning and formatting destroy existing data.
 
 The installer menu now provides two additional actions:
 

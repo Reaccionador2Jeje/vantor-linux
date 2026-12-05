@@ -62,7 +62,7 @@ jobs:
             build/vantor-hyprland-theme-0.3.0-x86_64.tar.gz \
             vantor-hyprland-theme 0.3.0 x86_64 \
             "VANTOR Hyprland, Waybar, Hyprpaper and Foot configuration plus original VANTOR anime artwork" \
-            hyprland,waybar,hyprpaper,foot
+            ""
       - uses: actions/upload-artifact@v4
         with:
           name: vantor-hyprland-theme-0.3.0-x86_64

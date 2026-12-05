@@ -8,15 +8,15 @@ class BootPipelineTests(unittest.TestCase):
     def test_qemu_smoke_test_requires_live_shell_motd(self):
         workflow = (ROOT / ".github/workflows/test-image-qemu.yml").read_text()
         self.assertIn("Welcome to VANTOR[[:space:]]+Linux Genesis", workflow)
-        self.assertIn("vantor-screen-normalized.txt", workflow)
+        self.assertIn("-serial stdio", workflow)
+        self.assertIn("qemu.log", workflow)
         self.assertIn("GRUB branding alone is not a successful boot", workflow)
-        self.assertIn(r'connection.sendall(f"screendump {screen}\n".encode())', workflow)
+        self.assertNotIn("tesseract", workflow)
+        self.assertNotIn("screendump", workflow)
 
     def test_qemu_smoke_test_preserves_failure_diagnostics(self):
         workflow = (ROOT / ".github/workflows/test-image-qemu.yml").read_text()
         self.assertIn("Preserve QEMU boot diagnostics", workflow)
-        self.assertIn("vantor-screen.ppm", workflow)
-        self.assertIn("vantor-screen.txt", workflow)
         self.assertIn("qemu.log", workflow)
 
     def test_busybox_source_fetch_uses_retry_and_verified_mirrors(self):

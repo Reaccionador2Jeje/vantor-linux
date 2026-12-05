@@ -42,7 +42,7 @@ jobs:
       - name: Install legacy image build dependencies
         run: |
           sudo dpkg --add-architecture i386
-          sudo apt-get update
+          sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev libncurses-dev gcc-multilib libc6-dev-i386 libcap-dev:i386 libcrypt-dev:i386 fakeroot meson ninja-build pkg-config cpio gzip bzip2 grub-pc-bin grub-common xorriso mtools
       - name: Validate source and project contracts
         run: |
@@ -80,6 +80,7 @@ jobs:
           files: |
             output/vantor-minimal-0.1.0-i486.iso
             output/vantor-minimal-0.1.0-i486.iso.sha256
+          overwrite_files: true
 
       - name: Upload unboot-tested ISO artifact
         uses: actions/upload-artifact@v4

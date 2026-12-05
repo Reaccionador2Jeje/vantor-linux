@@ -54,7 +54,7 @@ class OpenRCIntegrationTests(unittest.TestCase):
         service = (ROOT / "tools/prepare-rootfs.py").read_text()
         self.assertIn("rc-service", service)
         self.assertIn("rc-update", service)
-        for name in ("vantor-early", "vantor-modules", "vantor-network", "vantor-console"):
+        for name in ("vantor-early", "vantor-modules", "vantor-network", "vantor-console", "vantor-firstboot"):
             script = ROOT / "core/openrc/init.d" / name
             self.assertTrue(script.is_file(), name)
             self.assertIn("#!/sbin/openrc-run", script.read_text())

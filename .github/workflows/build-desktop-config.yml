@@ -68,7 +68,7 @@ jobs:
             build/vantor-desktop-0.2.0-x86_64.tar.gz \
             vantor-desktop 0.2.0 x86_64 \
             "VANTOR Genesis X11 desktop configuration, theme, panels, wallpaper and launchers" \
-            xorg-server,xinit,openbox,tint2,xsetroot,xterm,pcmanfm,dbus,mesa,adwaita-icon-theme,hicolor-icon-theme
+            ""
       - name: Upload package build artifact
         uses: actions/upload-artifact@v4
         with:

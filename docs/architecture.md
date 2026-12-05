@@ -14,6 +14,15 @@ The initial account policy includes:
 - `wheel` group and a sudoers policy for its members.
 - Passwords locked in the initial image until explicitly configured.
 
+The generated rootfs also provides a complete Minimal filesystem foundation:
+
+- Standard mount, runtime, log and persistent-state directories.
+- Hostname, hosts, locale, timezone and machine-id identity files.
+- A Live/installed system mode file for future service and login transitions.
+- `/etc/skel` shell defaults and a VANTOR interactive profile.
+- `/usr/bin/vantor-welcome` and `/usr/sbin/vantor-firstboot` for local first-run state.
+- A read-only-first management surface through `vantorctl`, storage, network and OpenRC services.
+
 The Minimal payload starts with VANTOR Base Files and static BusyBox. BusyBox supplies the bootstrap shell, core utilities and its `vi` applet. `sudo`, standalone `nano`, full `vim`, and `fastfetch` are planned separate packages; a sudoers policy does not mean the sudo executable is already installed.
 
 The native `vantor-install` TUI uses `dialog` when present and a keyboard menu fallback otherwise. In this first stage it installs the published Minimal Nyan profile into an already-mounted empty filesystem and provisions accounts. Disk partitioning, formatting, fstab generation and bootloader installation are deliberately outside its current scope.

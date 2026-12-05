@@ -30,9 +30,17 @@ def main() -> int:
     for directory in (
         "mnt", "media", "opt", "srv", "proc", "sys", "dev", "run",
         "run/lock", "tmp", "var/cache", "var/lib", "var/log",
-        "var/spool", "var/tmp",
+        "var/spool", "var/tmp", "var/log/vantor", "var/lib/vantor",
+        "run/vantor", "etc/profile.d", "etc/skel", "usr/share/doc/vantor",
     ):
         (output / directory).mkdir(parents=True, exist_ok=True)
+    (output / "mnt").chmod(0o755)
+    (output / "media").chmod(0o755)
+    (output / "run/vantor").chmod(0o755)
+    (output / "var/log/vantor").chmod(0o755)
+    (output / "var/lib/vantor").chmod(0o755)
+    (output / "etc/profile.d").chmod(0o755)
+    (output / "etc/skel").chmod(0o755)
     (output / "tmp").chmod(0o1777)
     (output / "var/tmp").chmod(0o1777)
 
@@ -90,6 +98,28 @@ devtmpfs  /dev    devtmpfs  mode=0755         0 0
 tmpfs     /run    tmpfs     mode=0755,nosuid  0 0
 tmpfs     /tmp    tmpfs     mode=1777,nosuid  0 0
 """)
+    write(output / "etc/hosts", """127.0.0.1 localhost
+127.0.1.1 vantor
+::1 localhost ip6-localhost
+""")
+    write(output / "etc/resolv.conf", "")
+    write(output / "etc/locale.conf", "LANG=C.UTF-8\nLC_COLLATE=C\n")
+    write(output / "etc/timezone", "UTC\n")
+    write(output / "etc/machine-id", "00000000000000000000000000000000\n", 0o444)
+    write(output / "etc/vantor/system.conf", """MODE=live
+DISPLAY_PROFILE=console
+NETWORK_POLICY=dhcp
+AUTO_LOGIN=live
+""")
+    write(output / "etc/vantor/firstboot", "pending\n")
+    write(output / "etc/shells", "/bin/sh\n")
+    write(output / "etc/skel/.profile", """# VANTOR user shell profile
+export PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
+export EDITOR=vi
+export PAGER=less
+[ -r /etc/profile ] && . /etc/profile
+""")
+    write(output / "etc/skel/.bashrc", "")
     # The x86_64 image gets a tiny static fbdev renderer. Legacy remains text-only.
     if args.arch == "x86_64":
         splash_source = ROOT / "core/boot/vantor-fb-splash.c"
@@ -351,7 +381,63 @@ fi
 if [ -n "$PS1" ]; then
     PS1='\\[\\033[1;36m\\]vantor\\[\\033[0m\\] \\[\\033[1;34m\\]\\w\\[\\033[0m\\] $ '
 fi
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias cls='clear'
+alias vinfo='/usr/bin/vantorctl status'
 """)
+
+    write(output / "usr/bin/vantor-welcome", """#!/bin/sh
+# VANTOR first-login and recovery overview.
+set -u
+edition=$(awk -F= '$1=="VARIANT" {gsub(/"/,"",$2); print $2}' /etc/os-release 2>/dev/null)
+edition=${edition:-Minimal}
+hostname=$(cat /etc/hostname 2>/dev/null || echo vantor)
+kernel=$(uname -r 2>/dev/null || echo unknown)
+printf '\\033[1;36mVANTOR Linux %s\\033[0m\\n' "$edition"
+printf 'ONE SYSTEM. EVERY GENERATION.\\n'
+printf 'Host: %s  Kernel: %s\\n' "$hostname" "$kernel"
+printf '\\nUseful commands:\\n'
+printf '  vantorctl status       system summary\\n'
+printf '  vantorctl doctor       base-system diagnostics\\n'
+printf '  vantorctl storage      storage inventory\\n'
+printf '  vantorctl network      network interface status\\n'
+printf '  vantorctl service      OpenRC service control\\n'
+printf '  vantor-install         guided system installer\\n'
+printf '  nyan browse            package catalog\\n'
+""", 0o755)
+
+    write(output / "usr/sbin/vantor-firstboot", """#!/bin/sh
+# Initialize one-time state without contacting external services.
+set -u
+MARK=/etc/vantor/firstboot
+[ -r "$MARK" ] || exit 0
+[ "$(cat "$MARK" 2>/dev/null)" = pending ] || exit 0
+
+mkdir -p /var/lib/vantor /var/log/vantor /run/vantor
+chmod 0755 /var/lib/vantor /var/log/vantor /run/vantor
+
+if [ -r /proc/sys/kernel/random/uuid ]; then
+    if [ "$(cat /etc/machine-id 2>/dev/null | tr -d '0\\n')" = "" ]; then
+        cat /proc/sys/kernel/random/uuid | tr -d '-' > /etc/machine-id
+        chmod 0444 /etc/machine-id
+    fi
+fi
+printf 'first-boot initialization completed\\n' > /var/log/vantor/firstboot.log
+printf 'completed\\n' > "$MARK"
+exit 0
+""", 0o755)
+
+    write(output / "etc/init.d/vantor-firstboot", """#!/sbin/openrc-run
+description="Initialize VANTOR persistent system state"
+depend() { need localmount; after vantor-modules; }
+start() {
+    ebegin "Initializing VANTOR first boot"
+    /usr/sbin/vantor-firstboot
+    eend $?
+}
+""", 0o755)
 
     write(output / "init", """#!/bin/sh
 # VANTOR initramfs entry point: Live boot or switch to installed root.
@@ -593,7 +679,7 @@ set -u
 VERSION="0.1.0"
 usage() {
     echo "VANTOR Control $VERSION"
-    echo "Usage: vantorctl {help|version|info|hardware|network|storage|service|doctor|recovery|logs|status}"
+    echo "Usage: vantorctl {help|version|info|hardware|network|storage|service|doctor|recovery|logs|status|welcome|firstboot}"
 }
 case "${1:-help}" in
     help|-h|--help) usage ;;
@@ -619,6 +705,8 @@ case "${1:-help}" in
         shift
         exec /usr/sbin/vantor-service logs "$@"
         ;;
+    welcome) exec /usr/bin/vantor-welcome ;;
+    firstboot) shift; exec /usr/sbin/vantor-firstboot "$@" ;;
     network)
         echo "== Network interfaces =="
         if [ -d /sys/class/net ]; then
@@ -681,6 +769,8 @@ check_file "Sudo privilege manager" /usr/bin/sudo
 check_file "Sudo policy validator" /usr/bin/visudo
 check_file "VANTOR control" /usr/bin/vantorctl
 check_file "Nyan package manager" /usr/bin/nyan
+check_file "VANTOR welcome" /usr/bin/vantor-welcome
+check_file "First-boot initializer" /usr/sbin/vantor-firstboot
 echo "== Virtual filesystems =="
 check_mount procfs /proc
 check_mount sysfs /sys
