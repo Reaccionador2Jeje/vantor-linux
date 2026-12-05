@@ -9,7 +9,6 @@ vdf	0.1.0	x86_64	3200e7e249e247e62b6de98ecc39bdef531833346463b80308c29af056f9663
 vdu	0.1.0	x86_64	b78d2864db1a2f7b9975c3007f9757f5da48d2867bce7970c3e0be71f56e7b78	vdu-0.1.0-all.tar.gz	VANTOR terminal utility: vdu	
 vports	0.1.0	x86_64	5bedb29dda9d1b165c0957973ecd8cbe7386f764dae159dc02b5691860b35289	vports-0.1.0-all.tar.gz	VANTOR terminal utility: vports	
 vman	0.1.0	x86_64	c173d350d650ea58cbc2d149e76e1cc0ac0eb6565480be123f97628933c4c07c	vman-0.1.0-all.tar.gz	VANTOR terminal utility: vman	
-vantor-profile-minimal	0.1.0	x86_64	53225edf5ddca4973c1c3c3348ea3748a16c55d69b90f2898e7ab11ac365a9be	vantor-profile-minimal-0.1.0-x86_64.tar.gz	VANTOR primary Minimal installation profile	vantor-base-files
 less	710	x86_64	3eef14310bbaed4fea77db5a781f4fb5dcaff904ab44083e20ee133e88080bc4	less-710-x86_64.tar.gz	less 710 terminal pager, statically linked with musl	
 vantor-hardware	0.1.0	x86_64	d2dd76572977e23adb06319e44c2ce1eb9d8f399bde705e175dcc89fcbf63e26	vantor-hardware-0.1.0-x86_64.tar.gz	VANTOR read-only hardware inventory utility	
 vantor-installer	0.1.0	x86_64	48957412f8d3ef16a4ea848b1313dd072fd0448ec677554619a5d8e25a7dcf41	vantor-installer-0.1.0-x86_64.tar.gz	VANTOR text-mode system installer	vantor-base-files
@@ -39,3 +38,4 @@ dialog	1.3-20260721	x86_64	b490eb0e4a06ee16934d97495c0d5a71f995170f72505c6062194
 vchecksum	0.1.0	x86_64	1ff62d001df4acb516b3c420cd96d206f1db5d3be5277c68779db8d27f1558e1	vchecksum-0.1.0-all.tar.gz	VANTOR terminal utility: vchecksum	
 jq	1.8.1	x86_64	f68caa1877ce7108d4a3afa372302141abe8cc5b2c5afb119eae6cdf6e7b5fe0	jq-1.8.1-x86_64.tar.gz	jq 1.8.1 JSON processor, statically linked with musl and bundled Oniguruma	
 vantor-base-files	0.1.0	x86_64	1ee9ebc27468afe886eeedfdbc4b91b55bff4e16f81b7404faaed86d681e4395	vantor-base-files-0.1.0-x86_64.tar.gz	VANTOR Minimal base files, BusyBox, init and system accounts	
+vantor-profile-minimal	0.1.0	x86_64	eccbe71b91f5ebdea1ed1e7f6dfbf02586e6ba897d53ef6ec536c84bd2e18738	vantor-profile-minimal-0.1.0-x86_64.tar.gz	VANTOR primary Minimal installation profile	vantor-base-files
