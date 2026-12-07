@@ -263,7 +263,7 @@ case "$cmd" in
       case "$profile" in
         minimal) description="VANTOR Minimal base system";;
         base) description="Essential command-line system";;
-        desktop) description="Graphical desktop environment";;
+        desktop) description="Official VANTOR desktop (runtime packages not published yet)";;
         wayland) description="Hyprland or Wayland-based desktop foundation";;
         xfce4) description="Xfce desktop environment";;
         gnome) description="GNOME desktop environment";;
@@ -286,7 +286,12 @@ case "$cmd" in
     case "$2" in minimal|base|desktop|wayland|xfce4|gnome|kde-plasma|lxqt|lxde|development|network|remote) ;; *) die "unknown profile: $2";; esac
     index=$(index_file); [ -s "$index" ] || die "run 'nyan update' first"
     package="vantor-profile-$2"
-    [ -n "$(package_row "$package")" ] || die "profile '$2' is not published yet"
+    if [ -z "$(package_row "$package")" ]; then
+      if [ "$2" = desktop ]; then
+        die "profile 'desktop' is not published yet; the X.Org, Openbox and panel runtime packages are still required"
+      fi
+      die "profile '$2' is not published yet"
+    fi
     mkdir -p "$NYAN_STATE/installed" "$NYAN_CACHE"
     install_one "$package"
     say "profile '$2' installed"

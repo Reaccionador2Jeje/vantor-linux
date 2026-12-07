@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import os
 import subprocess
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -123,6 +125,31 @@ class DesktopGenesisTests(unittest.TestCase):
         openbox = (DESKTOP / "openbox/rc.xml").read_text()
         for shortcut in ("W-Return", "W-e", "W-d", "C-A-Left", "C-A-Right"):
             self.assertIn(shortcut, openbox)
+
+    def test_official_desktop_profile_command_stays_gated_with_clear_reason(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            index = root / "var/lib/nyan/Packages"
+            index.parent.mkdir(parents=True)
+            index.write_text("# VANTOR-PACKAGES 1\n")
+            env = dict(os.environ)
+            env.update({"NYAN_ROOT": str(root), "NYAN_REPO": "https://example.invalid", "NYAN_ARCH": "x86_64"})
+
+            profiles = subprocess.run(
+                ["sh", str(ROOT / "packages/nyan/nyan"), "profiles"],
+                env=env, capture_output=True, text=True,
+            )
+            self.assertEqual(profiles.returncode, 0, profiles.stderr)
+            self.assertIn("desktop", profiles.stdout)
+            self.assertIn("planned", profiles.stdout)
+            self.assertIn("runtime packages not published yet", profiles.stdout)
+
+            install = subprocess.run(
+                ["sh", str(ROOT / "packages/nyan/nyan"), "install-profile", "desktop"],
+                env=env, capture_output=True, text=True,
+            )
+            self.assertNotEqual(install.returncode, 0)
+            self.assertIn("X.Org, Openbox and panel runtime packages are still required", install.stderr)
 
     def test_platform_profile_manifests_match_nyan_catalog(self) -> None:
         result = subprocess.run(

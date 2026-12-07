@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "desktop/**"
+      - "packages/nyan/nyan"
+      - "tests/test_desktop.py"
+      - "tools/validate-desktop-profiles.py"
       - ".github/workflows/build-desktop-config.yml"
       - "tools/publish-package.sh"
 permissions:
