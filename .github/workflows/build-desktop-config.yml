@@ -2,6 +2,7 @@ name: Build VANTOR Desktop configuration package
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "desktop/**"
       - ".github/workflows/build-desktop-config.yml"
@@ -33,12 +34,15 @@ jobs:
           test -s desktop/openbox/menu.xml
           test -s desktop/tint2/tint2rc
           test -s desktop/themes/VANTOR/openbox-3/themerc
+          test -s desktop/themes/VANTOR/gtk-3.0/gtk.css
+          test -s assets/branding/vantor-mark.svg
           test -s desktop/applications/vantor-terminal.desktop
           test -s desktop/applications/vantor-files.desktop
           test -s desktop/applications/vantor-control.desktop
           test -s desktop/config/gtk-3.0/settings.ini
           test -s desktop/config/Xresources
           test -s desktop/config/picom.conf
+          grep -q '^gtk-theme-name=VANTOR$' desktop/config/gtk-3.0/settings.ini
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends librsvg2-bin
           root="$PWD/build/vantor-desktop"
@@ -51,28 +55,29 @@ jobs:
           cp -a desktop/openbox desktop/tint2 "$root/usr/share/vantor/desktop/"
           cp -a desktop/applications/. "$root/usr/share/applications/"
           cp -a desktop/themes/VANTOR "$root/usr/share/themes/VANTOR"
+          install -D -m 0644 assets/branding/vantor-mark.svg "$root/usr/share/icons/hicolor/scalable/apps/vantor-mark.svg"
           rsvg-convert -w 1920 -h 1080 desktop/hyprland-vantor/wallpaper.svg > build/nebula-bloom.png
           install -D -m 0644 build/nebula-bloom.png "$root/usr/share/backgrounds/vantor/nebula-bloom.png"
           install -D -m 0644 desktop/config/gtk-3.0/settings.ini "$root/etc/xdg/gtk-3.0/settings.ini"
           install -D -m 0644 desktop/config/Xresources "$root/etc/skel/.Xresources"
           install -D -m 0644 desktop/config/picom.conf "$root/etc/xdg/vantor/picom.conf"
           tar --sort=name --mtime="UTC 1970-01-01" --owner=0 --group=0 --numeric-owner \
-            -czf build/vantor-desktop-0.2.0-x86_64.tar.gz -C "$root" .
-          tar -tzf build/vantor-desktop-0.2.0-x86_64.tar.gz
-          sha256sum build/vantor-desktop-0.2.0-x86_64.tar.gz
+            -czf build/vantor-desktop-0.3.0-x86_64.tar.gz -C "$root" .
+          tar -tzf build/vantor-desktop-0.3.0-x86_64.tar.gz
+          sha256sum build/vantor-desktop-0.3.0-x86_64.tar.gz
       - name: Publish Nyan package and dependency metadata
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash tools/publish-package.sh \
-            build/vantor-desktop-0.2.0-x86_64.tar.gz \
-            vantor-desktop 0.2.0 x86_64 \
-            "VANTOR Genesis X11 desktop configuration, theme, panels, wallpaper and launchers" \
+            build/vantor-desktop-0.3.0-x86_64.tar.gz \
+            vantor-desktop 0.3.0 x86_64 \
+            "VANTOR Genesis X11 desktop configuration, GTK theme, anime wallpaper and launchers" \
             ""
       - name: Upload package build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vantor-desktop-0.2.0-x86_64
-          path: build/vantor-desktop-0.2.0-x86_64.tar.gz
+          name: vantor-desktop-0.3.0-x86_64
+          path: build/vantor-desktop-0.3.0-x86_64.tar.gz
           if-no-files-found: error
           retention-days: 14

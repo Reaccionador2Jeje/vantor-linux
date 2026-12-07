@@ -58,7 +58,7 @@ class DesktopGenesisTests(unittest.TestCase):
         self.assertIn("exec-once = waybar", config)
         self.assertIn("exec-once = hyprpaper", config)
         self.assertNotIn("\\n$terminal = foot\\n", config)
-        self.assertIn("WAYLAND // ANIME EDITION", (DESKTOP / "hyprland-vantor/wallpaper.svg").read_text())
+        self.assertIn("VANTOR DESKTOP // ANIME EDITION", (DESKTOP / "hyprland-vantor/wallpaper.svg").read_text())
         self.assertIn("Noto Sans", (DESKTOP / "hyprland-vantor/waybar/style.css").read_text())
         session = (DESKTOP / "hyprland-vantor/vantor-hyprland.desktop").read_text()
         self.assertIn("Exec=Hyprland", session)
@@ -87,6 +87,29 @@ class DesktopGenesisTests(unittest.TestCase):
             root = ET.parse(DESKTOP / relative).getroot()
             self.assertTrue(root.tag.endswith("openbox_config") or root.tag.endswith("openbox_menu"))
 
+    def test_vantor_gtk_theme_and_wallpaper_are_part_of_desktop_package(self) -> None:
+        gtk_settings = (DESKTOP / "config/gtk-3.0/settings.ini").read_text()
+        gtk_theme = (DESKTOP / "themes/VANTOR/gtk-3.0/gtk.css").read_text()
+        self.assertIn("gtk-theme-name=VANTOR", gtk_settings)
+        self.assertIn("#071321", gtk_theme)
+        self.assertIn("#00CFFF", gtk_theme)
+        self.assertIn("#0877FF", gtk_theme)
+        profile = (ROOT / "desktop/profiles/desktop/PROFILE").read_text()
+        self.assertIn("name=desktop", profile)
+        required = profile.split("required=", 1)[1].splitlines()[0].split(",")
+        self.assertIn("feh", required)
+        self.assertIn("vantor-desktop", required)
+        self.assertTrue((DESKTOP / "themes/VANTOR/openbox-3/themerc").is_file())
+
+        wallpaper_script = (DESKTOP / "bin/vantor-wallpaper").read_text()
+        workflow = (ROOT / ".github/workflows/build-desktop-config.yml").read_text()
+        self.assertIn("/usr/share/backgrounds/vantor/nebula-bloom.png", wallpaper_script)
+        self.assertIn('"$root/usr/share/backgrounds/vantor/nebula-bloom.png"', workflow)
+        self.assertIn("desktop/themes/VANTOR/gtk-3.0/gtk.css", workflow)
+        self.assertIn("/usr/share/icons/hicolor/scalable/apps/vantor-mark.svg", workflow)
+        control_launcher = (DESKTOP / "applications/vantor-control.desktop").read_text()
+        self.assertIn("Icon=vantor-mark", control_launcher)
+
     def test_vantor_palette_and_shortcuts_are_present(self) -> None:
         config = (DESKTOP / "tint2/tint2rc").read_text()
         self.assertIn("#071321", (DESKTOP / "bin/vantor-session").read_text())
@@ -107,7 +130,7 @@ class DesktopGenesisTests(unittest.TestCase):
             capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        for profile in ("android-termux", "pc", "remote", "wayland", "xfce4", "gnome", "kde-plasma", "lxqt", "lxde"):
+        for profile in ("android-termux", "desktop", "remote", "wayland", "xfce4", "gnome", "kde-plasma", "lxqt", "lxde"):
             self.assertIn(f"validated {profile}", result.stdout)
 
     def test_desktop_launcher_has_valid_entry(self) -> None:
