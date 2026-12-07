@@ -1,6 +1,6 @@
 # VANTOR graphical profile definitions
 
-These manifests define selectable desktop targets for the Nyan profile selector. Package names must match `packages/catalog.tsv`. A manifest is **not** an installable metapackage: Nyan must wait until every required package and its transitive runtime dependencies have verified archives for the target ABI.
+These manifests define selectable desktop targets for the Nyan profile selector. Package names must match `packages/catalog.tsv`. The canonical local desktop target is `desktop`, matching the user-facing command `nyan install-profile desktop`. A manifest is **not** an installable metapackage: Nyan must wait until every required package and its transitive runtime dependencies have verified archives for the target ABI.
 
 ## Native x86_64 desktops
 
@@ -16,7 +16,7 @@ Hyprland's current upstream build documentation lists C++26 and GCC 16 or Clang 
 
 | Profile | Session | Display stack | Desktop components |
 |---|---|---|---|
-| `pc` | Openbox | X.Org/Xinit | Openbox, tint2, PCManFM |
+| `desktop` | Openbox | X.Org/Xinit | VANTOR GTK theme, anime wallpaper, Openbox, tint2, PCManFM |
 | `wayland` | Hyprland | Wayland | Hyprland, Waybar, Hyprpaper, Foot |
 | `xfce4` | Xfce | X.Org/Xinit | XFCE session, panel, XFWM, settings, terminal, Thunar |
 | `gnome` | GNOME | Wayland | Mutter, GNOME Shell, Control Center, Terminal, Nautilus |

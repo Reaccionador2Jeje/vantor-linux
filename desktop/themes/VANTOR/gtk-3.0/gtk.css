@@ -1,0 +1,99 @@
+/* VANTOR Genesis GTK 3 theme: Deep Space surfaces, titanium text, cyan focus. */
+@define-color theme_bg_color #071321;
+@define-color theme_fg_color #F4F8FF;
+@define-color theme_base_color #091A2B;
+@define-color theme_text_color #F4F8FF;
+@define-color theme_selected_bg_color #0877FF;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color theme_unfocused_bg_color #0C1D30;
+@define-color theme_unfocused_fg_color #9BB0C8;
+@define-color borders #24435F;
+@define-color accent_color #00CFFF;
+@define-color accent_soft #132A43;
+
+* {
+  -GtkWidget-focus-line-width: 2;
+  -GtkWidget-focus-padding: 2;
+  -GtkScrolledWindow-shadow-type: none;
+}
+
+.background, window, dialog, .dialog {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+
+.view, textview text, entry, spinbutton, treeview.view, list, list row {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+}
+
+entry, spinbutton, .frame, .view, treeview.view {
+  border: 1px solid @borders;
+  border-radius: 5px;
+}
+
+entry:focus, spinbutton:focus, button:focus, .view:focus, treeview.view:focus {
+  border-color: @accent_color;
+  outline-color: @accent_color;
+}
+
+button, .button, combobox button, toolbar, .toolbar, menubar, .menubar {
+  background-image: none;
+  background-color: @theme_unfocused_bg_color;
+  color: @theme_fg_color;
+  border: 1px solid @borders;
+  border-radius: 6px;
+}
+
+button:hover, .button:hover, combobox button:hover {
+  background-color: @accent_soft;
+  border-color: @accent_color;
+}
+
+button:active, .button:active, button:checked, .button:checked {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+headerbar, .titlebar {
+  background-image: none;
+  background-color: @theme_unfocused_bg_color;
+  color: @theme_fg_color;
+  border-bottom: 1px solid @accent_color;
+}
+
+menu, .menu, popover, .popover, context-menu {
+  background-color: @theme_unfocused_bg_color;
+  color: @theme_fg_color;
+  border: 1px solid @borders;
+}
+
+menuitem:hover, .menuitem:hover, modelbutton:hover {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+selection, *:selected, .view:selected, textview text selection {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+progressbar trough, scale trough, scrollbar trough {
+  background-color: @theme_base_color;
+  border-color: @borders;
+}
+
+progressbar progress, scale highlight, scale slider, scrollbar slider {
+  background-color: @accent_color;
+  border-color: @accent_color;
+}
+
+tooltip, .tooltip {
+  background-color: #132A43;
+  color: @theme_fg_color;
+  border: 1px solid @accent_color;
+}
+
+*:disabled {
+  color: #71869D;
+}

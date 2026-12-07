@@ -11,7 +11,7 @@ CATALOG = ROOT / "packages/catalog.tsv"
 REPOSITORY = ROOT / "packages/repository"
 ALLOWED = {
     "android-termux": {"platform": "android", "architecture": "aarch64", "mode": "virtual-display", "display": "tigervnc"},
-    "pc": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "xorg"},
+    "desktop": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "xorg"},
     "remote": {"platform": "linux", "architecture": "any", "mode": "remote-access", "display": "remote"},
     "wayland": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "wayland"},
     "xfce4": {"platform": "linux", "architecture": "x86_64", "mode": "native-display", "display": "xorg"},
@@ -92,8 +92,8 @@ def main() -> int:
             fail(f"{path}: anime profile must include the published VANTOR Hyprland theme")
         if name == "hyprland-anime" and not any(rows[pkg] == "planned" for pkg in packages if pkg != "vantor-hyprland-theme"):
             fail(f"{path}: profile must remain non-installable until the compositor stack is built")
-        if name == "pc" and "tigervnc" in values["required"].split(","):
-            fail(f"{path}: TigerVNC must remain optional for native PC desktop")
+        if name == "desktop" and "tigervnc" in values["required"].split(","):
+            fail(f"{path}: TigerVNC must remain optional for the local desktop")
         if name == "remote" and values["session"] != "none":
             fail(f"{path}: remote-only profile must not select a local desktop session")
         print(f"validated {name}: {len(packages)} catalog packages (not yet installable)")
