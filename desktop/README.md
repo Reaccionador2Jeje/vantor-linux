@@ -6,7 +6,7 @@ VANTOR keeps the console-first Minimal base independent from graphical component
 
 | Profile | Session/display stack | Desktop |
 |---|---|---|
-| `wayland` | Wayland libraries, protocol definitions, seat service, D-Bus, Mesa, compositor | Compositor/test session only; Wayland is not a desktop |
+| `desktop` | X.Org/Xinit + Openbox + tint2 | Official lightweight Genesis desktop with VANTOR GTK styling and anime wallpaper |
 | `xfce4` | Xorg + Xinit initially; Wayland compatibility is not assumed | Xfce session, panel, settings, XFWM, Thunar, terminal |
 | `gnome` | Mutter, GNOME session, Wayland + Xorg fallback where built | GNOME Shell, Control Center, Nautilus, terminal |
 | `kde-plasma` | KWin, Plasma workspace, Wayland + Xorg fallback where built | Plasma, Konsole, Dolphin |
@@ -15,9 +15,18 @@ VANTOR keeps the console-first Minimal base independent from graphical component
 
 ## Current status
 
-Published configuration archives: `vantor-desktop` 0.2.0 (`x86_64`) and `vantor-hyprland-theme` 0.2.0 (`x86_64`). Both passed their GitHub Actions packaging jobs and are indexed in the Nyan x86_64 repository. They are configuration bundles, **not complete desktop runtime builds**.
+Published configuration archives: `vantor-desktop` 0.2.0 (`x86_64`) and `vantor-hyprland-theme` 0.3.0 (`x86_64`). Both are indexed in the Nyan x86_64 repository. They are configuration bundles, **not complete desktop runtime builds**. `nyan install vantor-desktop` installs settings and artwork only; it does not install X.Org, Openbox, a terminal, a file manager, or the rest of the runtime. The GTK theme and wallpaper-path fix in the current source are unreleased changes intended for `vantor-desktop` 0.3.0.
 
-The VANTOR X11 configuration archive contains the Openbox session, tint2 panel, theme, launchers, GTK/Xresources defaults, wallpaper and optional Picom settings. The separate Hyprland theme package contains the Wayland session entry, Hyprland configuration, Waybar panel, Hyprpaper wallpaper settings and Foot terminal palette. Neither package contains the actual X.Org server, Openbox, tint2, Hyprland, Waybar, Hyprpaper, Foot, Mesa, or their runtime libraries. Those binaries and dependency closures remain `planned`, so neither desktop profile is installable as a complete environment yet. The repository package index is the source of truth for binary availability.
+The intended single-command user install is:
+
+```sh
+nyan update
+nyan install-profile desktop
+```
+
+That command must remain unavailable until `vantor-profile-desktop` and every required x86_64 runtime package and transitive dependency have verified, published archives. The current repository correctly reports this profile as planned; do not present the configuration package as a working desktop install.
+
+The VANTOR X11 configuration archive contains the Openbox session, tint2 panel, VANTOR GTK 3 theme, launchers, GTK/Xresources defaults, anime wallpaper and optional Picom settings. The separate Hyprland theme package contains the Wayland session entry, Hyprland configuration, Waybar panel, Hyprpaper wallpaper settings and Foot terminal palette. Neither package contains the actual X.Org server, Openbox, tint2, Hyprland, Waybar, Hyprpaper, Foot, Mesa, or their runtime libraries. Those binaries and dependency closures remain `planned`, so neither desktop profile is installable as a complete environment yet. The repository package index is the source of truth for binary availability.
 
 Desktop packaging requires a reproducible source build or trusted upstream binary package, dependency closure, per-architecture ABI/runtime validation, archive checksums, license notices and smoke tests. The first supported graphical target will be x86_64 Genesis. i486 Legacy remains console-first; ARM64 graphical packages are a separate target.
 
@@ -27,13 +36,14 @@ The existing `desktop/bin/vantor-session` and Openbox/tint2 configuration are VA
 
 ## Activation target
 
-Once the graphical runtime packages and dependency closure are published and tested, the intended workflow is:
+Once the graphical runtime packages and dependency closure are published and tested, the intended VANTOR-native workflow is:
 
 ```sh
 nyan update
-nyan profiles
-nyan install-profile xfce4
+nyan install-profile desktop
 ```
+
+Until then, `nyan profiles` must continue to show `desktop` as planned, and `nyan install-profile desktop` must refuse rather than install a partial environment.
 
 The `vantor-session-managers` configuration package supplies VANTOR-branded SDDM, GDM and LightDM greeter settings plus `vantor-display-manager`. The selector registers exactly one installed manager in OpenRC's default runlevel. The manager binaries remain planned until their runtime packages and dependency closures are built.
 
@@ -59,7 +69,7 @@ The package catalog records component names and intent; it does not mean the bin
 The profile manifests under `desktop/profiles/` define nine separate targets:
 
 - `android-termux`: ARM64 Android userspace with XFCE over a private TigerVNC display.
-- `pc`: native X.Org/Xinit Openbox + tint2.
+- `desktop`: canonical native X.Org/Xinit Openbox + tint2 profile; the planned one-command install name is `nyan install-profile desktop`.
 - `wayland`: native Hyprland with Waybar, Hyprpaper and Foot.
 - `xfce4`, `gnome`, `kde-plasma`, `lxqt` and `lxde`: independent desktop environments with their own dependency manifests.
 - `remote`: remote-access tools only; no local desktop session.

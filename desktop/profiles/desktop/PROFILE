@@ -1,0 +1,10 @@
+# VANTOR desktop profile manifest v1
+name=desktop
+platform=linux
+architecture=x86_64
+session=openbox
+display=xorg
+mode=native-display
+required=xorg-server,xinit,openbox,tint2,xsetroot,xterm,pcmanfm,dbus,mesa,adwaita-icon-theme,hicolor-icon-theme,feh,vantor-desktop
+optional=lightdm,tigervnc,x11vnc,remmina,freerdp,picom
+notes=Official lightweight Openbox desktop for VANTOR Genesis x86_64; feh guarantees the branded wallpaper, while display manager and remote access remain opt-in.
