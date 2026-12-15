@@ -89,7 +89,7 @@ class InstallerContractTests(unittest.TestCase):
             os.execvpe("sh", ["sh", "-c", command], os.environ)
         fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
         try:
-            os.write(master, b"q")
+            os.write(master, b"q\\n")
             _, status = os.waitpid(pid, 0)
             output = bytearray()
             while True:
