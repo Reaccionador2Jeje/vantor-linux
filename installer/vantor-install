@@ -34,56 +34,154 @@ require_mounted_target() {
     printf '%s\n' "$candidate"
 }
 
-ask() {
-    title=$1 prompt=$2 default=$3
-    if command -v dialog >/dev/null 2>&1; then
-        answer=$(dialog --stdout --title "$title" --inputbox "$prompt" 9 64 "$default") || return 1
-    else
-        printf '%s [%s]: ' "$prompt" "$default" >/dev/tty
-        IFS= read -r answer </dev/tty || return 1
-        answer=${answer:-$default}
+ui_restore() {
+    if [ "$UI_ACTIVE" = 1 ]; then
+        [ -n "$UI_STTY" ] && stty "$UI_STTY" </dev/tty 2>/dev/null || true
+        printf '\033[0m\033[?25h\033[?1049l' >/dev/tty 2>/dev/null || true
+        UI_ACTIVE=0
     fi
+}
+
+ui_start() {
+    [ -r /dev/tty ] && [ -w /dev/tty ] || die "VANTOR Installer requires an interactive terminal"
+    UI_STTY=$(stty -g </dev/tty 2>/dev/null) || die "could not read terminal settings"
+    UI_ACTIVE=1
+    trap 'ui_restore' EXIT HUP INT TERM
+    set -- $(stty size </dev/tty 2>/dev/null || echo "24 80")
+    UI_ROWS=$1
+    UI_COLS=$2
+    [ -n "$UI_ROWS" ] || UI_ROWS=24
+    [ -n "$UI_COLS" ] || UI_COLS=80
+    [ "$UI_ROWS" -ge 20 ] || UI_ROWS=20
+    [ "$UI_COLS" -ge 60 ] || UI_COLS=60
+    stty echo icanon </dev/tty 2>/dev/null || true
+    printf '\033[?1049h\033[?25l\033[2J\033[H' >/dev/tty
+}
+
+ui_end() {
+    ui_restore
+    trap - EXIT HUP INT TERM
+}
+
+ui_header() {
+    title=$1
+    printf '\033[2J\033[H\033[1;36m' >/dev/tty
+    printf ' VANTOR  /  SYSTEM INSTALLER\n' >/dev/tty
+    printf '\033[0m' >/dev/tty
+    printf ' %s\n' "$title" >/dev/tty
+    printf ' ------------------------------------------------------------------------------\n' >/dev/tty
+}
+
+ui_getbyte() {
+    dd if=/dev/tty bs=1 count=1 2>/dev/null | od -An -tu1 | tr -d '[:space:]'
+}
+
+ui_read_key() {
+    stty -echo -icanon min 0 time 1 </dev/tty 2>/dev/null || true
+    key=$(ui_getbyte)
+    case "$key" in
+        27)
+            second=$(ui_getbyte)
+            third=$(ui_getbyte)
+            case "$second:$third" in
+                91:65) key=UP ;;
+                91:66) key=DOWN ;;
+                *) key=ESC ;;
+            esac
+            ;;
+        10|13) key=ENTER ;;
+        106|115) key=DOWN ;;
+        107|119) key=UP ;;
+        113) key=QUIT ;;
+        *) : ;;
+    esac
+    printf '%s' "$key"
+}
+
+ui_wait() {
+    stty echo icanon </dev/tty 2>/dev/null || true
+    printf '\n\n Press Enter to continue. ' >/dev/tty
+    IFS= read -r _ </dev/tty || true
+}
+
+ask() {
+    title=$1
+    prompt=$2
+    default=$3
+    ui_start
+    ui_header "$title"
+    printf '\n\n %s\n\n > ' "$prompt" >/dev/tty
+    if [ -n "$default" ]; then printf '[%s] ' "$default" >/dev/tty; fi
+    stty echo icanon </dev/tty 2>/dev/null || true
+    IFS= read -r answer </dev/tty || { ui_end; return 1; }
+    if [ -z "$answer" ]; then answer=$default; fi
+    ui_end
     printf '%s' "$answer"
 }
 
 message() {
-    if command -v dialog >/dev/null 2>&1; then
-        dialog --title "VANTOR Installer" --msgbox "$1" 10 68
-    else
-        printf '\n%s\n\nPress Enter to continue...' "$1" >/dev/tty
-        IFS= read -r _ </dev/tty || true
-    fi
+    ui_start
+    ui_header "NOTICE"
+    printf '\n\n' >/dev/tty
+    printf '%b\n' "$1" >/dev/tty
+    ui_wait
+    ui_end
 }
 
 menu() {
-    if command -v dialog >/dev/null 2>&1; then
-        dialog --clear --title "VANTOR Linux — Minimal" --menu "ONE SYSTEM. EVERY GENERATION.\n\nChoose an action:" 18 72 6 \
-            easy "Easy guided installation" \
-            prepare "Partition and format a disk" \
-            install "Install VANTOR Minimal" \
-            configure "Configure installed system" \
-            boot "Prepare installed boot files" \
-            about "About this installer" \
-            network "Configure network" \
-            mirror "Configure Nyan mirror" \
-            packages "Install additional packages" \
-            prefs "Language, timezone and hostname" \
-            storage "Inspect disks and partitions" \
-            mountroot "Mount existing Linux partition" \
-            check "Check installation readiness" \
-            bootloader "Install GRUB bootloader" \
-            exit "Exit" 3>&1 1>&2 2>&3
-    else
-        printf '\n==============================================\n' >/dev/tty
-        printf ' VANTOR LINUX — MINIMAL INSTALLER %s\n' "$VERSION" >/dev/tty
-        printf ' ONE SYSTEM. EVERY GENERATION.\n' >/dev/tty
-        printf '==============================================\n' >/dev/tty
-        printf '        1) Easy guided installation\n2) Partition and format a disk\n3) Install VANTOR Minimal\n4) Configure installed system\n5) Prepare installed boot files\n6) Configure network\n7) Nyan mirror\n8) Additional packages\n9) System preferences\n10) About\n11) Inspect disks\n12) Mount existing Linux partition\n13) Check installation readiness\n14) Install GRUB bootloader\n15) Exit\nSelect: ' >/dev/tty
-        IFS= read -r choice </dev/tty || return 1
-                case "$choice" in 1) printf easy;; 2) printf prepare;; 3) printf install;; 4) printf configure;; 5) printf boot;; 6) printf network;; 7) printf mirror;; 8) printf packages;; 9) printf prefs;; 10) printf about;; 11) printf storage;; 12) printf mountroot;; 13) printf check;; 14) printf bootloader;; *) printf exit;; esac
-    fi
+    selected=1
+    ui_start
+    while :; do
+        ui_header "VANTOR MINIMAL  /  MAIN MENU"
+        printf '\n ONE SYSTEM. EVERY GENERATION.\n\n' >/dev/tty
+        index=1
+        while [ "$index" -le 15 ]; do
+            case "$index" in
+                1) label="Easy guided installation";;
+                2) label="Partition and format a disk";;
+                3) label="Install VANTOR Minimal";;
+                4) label="Configure installed system";;
+                5) label="Prepare installed boot files";;
+                6) label="Configure network";;
+                7) label="Configure Nyan mirror";;
+                8) label="Install additional packages";;
+                9) label="Language, timezone and hostname";;
+                10) label="About this installer";;
+                11) label="Inspect disks and partitions";;
+                12) label="Mount existing Linux partition";;
+                13) label="Check installation readiness";;
+                14) label="Install GRUB bootloader";;
+                15) label="Exit installer";;
+            esac
+            if [ "$index" -eq "$selected" ]; then
+                printf '\033[7;36m  > %-68s \033[0m\n' "$label" >/dev/tty
+            else
+                printf '    %-68s\n' "$label" >/dev/tty
+            fi
+            index=$((index + 1))
+        done
+        printf '\n\n Up/Down or j/k: move     Enter: select     q/Esc: exit\n' >/dev/tty
+        key=$(ui_read_key)
+        case "$key" in
+            UP) [ "$selected" -gt 1 ] && selected=$((selected - 1));;
+            DOWN) [ "$selected" -lt 15 ] && selected=$((selected + 1));;
+            QUIT|ESC) selected=15;;
+            ENTER)
+                case "$selected" in
+                    1) action=easy;; 2) action=prepare;; 3) action=install;;
+                    4) action=configure;; 5) action=boot;; 6) action=network;;
+                    7) action=mirror;; 8) action=packages;; 9) action=prefs;;
+                    10) action=about;; 11) action=storage;; 12) action=mountroot;;
+                    13) action=check;; 14) action=bootloader;; 15) action=exit;;
+                esac
+                ui_end
+                printf '%s' "$action"
+                return 0
+                ;;
+            *) : ;;
+        esac
+    done
 }
-
 network_setup() {
  if [ "$#" -gt 0 ]; then target=$1; else target=$(ask "Network" "Installed system root:" "/mnt") || return 0; fi
  target=$(require_mounted_target "$target") || die "network settings require an existing mounted target other than / or a symbolic link"
@@ -694,31 +792,66 @@ if [ "${VANTOR_INSTALLER_LIBRARY:-0}" != 1 ]; then
         exit 0
     fi
     if [ "$(id -u)" -ne 0 ]; then die "run the installer as root"; fi
+    run_action() {
+        selected_action=$1
+        log_file=$(mktemp "/tmp/vantor-installer.XXXXXX") || die "could not create installer log"
+        if (
+            case "$selected_action" in
+                easy) easy_guided_install ;;
+                prepare) partition_disk ;;
+                install) install_minimal ;;
+                configure)
+                    target=$(ask "Target" "Installed system directory:" "/mnt") || exit 0
+                    hostname=$(ask "Hostname" "System hostname:" "vantor") || exit 0
+                    username=$(ask "User" "Standard user:" "live") || exit 0
+                    configure_target "$target" "$hostname" "$username"
+                    message "System account configuration completed."
+                    ;;
+                boot) prepare_boot_interactive ;;
+                network) network_setup ;;
+                mirror) mirror_setup ;;
+                packages) packages_setup ;;
+                prefs) preferences_setup ;;
+                storage) storage_inspect ;;
+                mountroot) mount_existing_partition ;;
+                check) installation_check ;;
+                bootloader) install_bootloader ;;
+                about) about ;;
+                *) exit 2 ;;
+            esac
+        ) >"$log_file" 2>&1; then
+            result=0
+        else
+            result=$?
+        fi
+        ui_start
+        ui_header "TASK OUTPUT"
+        if [ "$result" -eq 0 ]; then
+            printf '\n Result: SUCCESS\n\n' >/dev/tty
+        else
+            printf '\n Result: FAILED (exit %s)\n\n' "$result" >/dev/tty
+        fi
+        if [ -s "$log_file" ]; then
+            tail -n "$((UI_ROWS - 12))" "$log_file" | while IFS= read -r line; do
+                printf ' %s\n' "$line" >/dev/tty
+            done
+        else
+            printf ' No additional output.\n' >/dev/tty
+        fi
+        if [ "$result" -ne 0 ]; then
+            printf '\n The operation failed. Review the diagnostic output above.\n' >/dev/tty
+        fi
+        ui_wait
+        ui_end
+        rm -f "$log_file"
+        return 0
+    }
+
     while :; do
         action=$(menu) || exit 0
         case "$action" in
-            easy) easy_guided_install ;;
-            prepare) partition_disk ;;
-            install) install_minimal ;;
-            configure)
-                target=$(ask "Target" "Installed system directory:" "/mnt") || continue
-                hostname=$(ask "Hostname" "System hostname:" "vantor") || continue
-                username=$(ask "User" "Standard user:" "live") || continue
-                configure_target "$target" "$hostname" "$username"
-                message "System account configuration completed."
-                ;;
-            boot) prepare_boot_interactive ;;
-            network) network_setup ;;
-            mirror) mirror_setup ;;
-            packages) packages_setup ;;
-            prefs) preferences_setup ;;
-            storage) storage_inspect ;;
-            mountroot) mount_existing_partition ;;
-            check) installation_check ;;
-            bootloader) install_bootloader ;;
-            about) about ;;
-            exit) clear 2>/dev/null || true; exit 0 ;;
-            *) exit 0 ;;
+            exit) exit 0 ;;
+            *) run_action "$action" ;;
         esac
     done
 fi
