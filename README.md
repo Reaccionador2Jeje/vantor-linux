@@ -15,7 +15,7 @@ VANTOR is an independent Linux distribution project built from source rather tha
 1. Open the [x86_64 ISO build workflow](../../actions/workflows/build-image.yml) and select a successful run. Its ISO is an Actions artifact, subject to expiration and GitHub's download requirements.
 2. Check that the corresponding [QEMU boot test](../../actions/workflows/test-image-qemu.yml) also succeeded for that build. A successful build alone does not prove it boots.
 3. Download the artifact and try the ISO in an isolated virtual machine. For Android, see the [Limbo guide](docs/testing-limbo.md). Back up data and avoid attaching important disks.
-4. The [installer guide](docs/installer.md) describes the experimental manual installation path and its limits. The installer does not partition or format disks, and current Live images do not bundle the GRUB tools needed to finish bootloader installation. A complete installed-system boot has not been validated.
+4. The [installer guide](docs/installer.md) describes the experimental full-screen installer and its limits. It can prepare an explicitly selected disk only after an exact destructive confirmation; review the warning and protect existing data before any disk operation. Current Live images still do not bundle the GRUB tools needed to finish bootloader installation. A complete installed-system boot has not been validated.
 
 The i486 Legacy image has a separate [build workflow](../../actions/workflows/build-legacy-image.yml); its boot and real-hardware compatibility are not yet confirmed. The earlier successful [x86_64 build](../../actions/runs/46091676515) and [QEMU test](../../actions/runs/46092967766) are historical results, not a guarantee for subsequent commits.
 
