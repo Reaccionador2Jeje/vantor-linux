@@ -5,7 +5,6 @@ xorgproto	2026.1	x86_64	29d7f44bbeaf25fa437494b2176cd672fbed86d71370d3ff4bac5e06
 vantor-session-managers	0.1.0	x86_64	3db9906cb615007647a47b833e01f6ea8b45c2dfc6b40f6cc9107afce7b494b4	vantor-session-managers-0.1.0-x86_64.tar.gz	VANTOR Nebula Bloom SDDM GDM and LightDM greeter integration	
 vantor-hyprland-theme	0.3.0	x86_64	a0a4c1e6ae0fae91a78973f153bc44d5c6018f8daf60b5f0c4fcc2bdeef4d2a2	vantor-hyprland-theme-0.3.0-x86_64.tar.gz	VANTOR Hyprland, Waybar, Hyprpaper and Foot configuration plus original VANTOR anime artwork	
 vantor-desktop	0.2.0	x86_64	e0fb524a5a9ce50aa7b91acef6c35ebcd5f266c2c9f4402db2b3892fd59d3cfe	vantor-desktop-0.2.0-x86_64.tar.gz	VANTOR Genesis X11 desktop configuration, theme, panels, wallpaper and launchers	
-vram	0.1.0	x86_64	0f9bd3ca02a1a567e64a8ac0bf59fd5bc5f5421ada79db4c2ddb5225b82a3d59	vram-0.1.0-all.tar.gz	VANTOR terminal utility: vram	
 vpath	0.1.0	x86_64	8154f45720a59522327ee25e4de7101e44a5b7a2f054e6fb9d6937f30a41e790	vpath-0.1.0-all.tar.gz	VANTOR terminal utility: vpath	
 vusers	0.1.0	x86_64	c59537241f74242270bfe27b9c6385a7199f8f498a601da551260e622a2397c1	vusers-0.1.0-all.tar.gz	VANTOR terminal utility: vusers	
 nano	9.2	x86_64	007f0ad700a80617e4ac55bdfb1db20f82336a6d6dfcde0dcedca24d01f5a067	nano-9.2-x86_64.tar.gz	GNU nano 9.2 tiny static editor (musl + ncurses)	
@@ -39,3 +38,4 @@ watch	0.1.0	x86_64	a20d171c86256b4295296bfa42067984472f0356d94cd1349c402ad2f328c
 which	0.1.0	x86_64	71e066a4c0840ff9ff1e654c1b0815300cb48b3e889cac3057a4f566e89dbabf	which-0.1.0-all.tar.gz	VANTOR terminal utility: which	
 filetype	0.1.0	x86_64	707fb6392fb407e4115289dab8723c4fa66c78de78314db0c89160e53a949f93	filetype-0.1.0-all.tar.gz	VANTOR terminal utility: filetype	
 vtop	0.1.0	x86_64	4e120837a680b1dc094670cfd19d48c4bbded96f48229b6a61dce669538715ce	vtop-0.1.0-all.tar.gz	VANTOR terminal utility: vtop	
+vram	0.1.0	x86_64	0f9bd3ca02a1a567e64a8ac0bf59fd5bc5f5421ada79db4c2ddb5225b82a3d59	vram-0.1.0-all.tar.gz	VANTOR terminal utility: vram	
