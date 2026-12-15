@@ -1,13 +1,16 @@
 # VANTOR Minimal Installer
 
-`vantor-install` is the first version of VANTOR's native text-mode installer.
+`vantor-install` 0.5.0 is VANTOR's full-screen terminal installer.
 
-## Interface
+## Interface (0.5.0)
 
-- Uses `dialog` when available.
-- Falls back to a keyboard-driven terminal menu when `dialog` is absent.
-- Offers installation, installed-system account configuration, boot-file preparation and an About screen.
-- The UI and provisioning logic live in one small shell program for the early BusyBox environment.
+- Opens a dedicated alternate terminal screen; it does not print a CLI-style numbered menu.
+- Uses a highlighted selection bar with Up/Down arrows or j/k, Enter to select, and q/Esc to exit.
+- Prompts and notices each occupy a full-screen view.
+- Every action runs with its output captured; the installer returns to a bounded full-screen result view instead of flooding the terminal.
+- Restores the original terminal mode and screen when leaving the interface.
+- Does not require `dialog`, `whiptail`, Python, or an external TUI runtime; the UI is implemented in POSIX shell with BusyBox-compatible terminal utilities.
+- Requires an interactive TTY. It deliberately refuses to fall back to a line-oriented pseudo-installer when no TTY is available.
 
 ## Minimal installation flow
 
