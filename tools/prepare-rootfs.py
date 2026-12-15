@@ -679,7 +679,7 @@ set -u
 VERSION="0.1.0"
 usage() {
     echo "VANTOR Control $VERSION"
-    echo "Usage: vantorctl {help|version|info|hardware|network|storage|service|doctor|recovery|logs|status|welcome|firstboot}"
+    echo "Usage: vantorctl {help|version|info|hardware|devices|network|storage|service|doctor|recovery|logs|status|welcome|firstboot}"
 }
 case "${1:-help}" in
     help|-h|--help) usage ;;
