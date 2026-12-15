@@ -2,7 +2,7 @@
 # VANTOR Installer — Minimal edition, TUI front end.
 set -eu
 
-VERSION="0.4.0"
+VERSION="0.5.0"
 TARGET=""
 HOSTNAME="vantor"
 USERNAME="live"
@@ -52,7 +52,7 @@ ui_start() {
     UI_COLS=$2
     [ -n "$UI_ROWS" ] || UI_ROWS=24
     [ -n "$UI_COLS" ] || UI_COLS=80
-    [ "$UI_ROWS" -ge 20 ] || UI_ROWS=20
+    [ "$UI_ROWS" -ge 24 ] || UI_ROWS=24
     [ "$UI_COLS" -ge 60 ] || UI_COLS=60
     stty echo icanon </dev/tty 2>/dev/null || true
     printf '\033[?1049h\033[?25l\033[2J\033[H' >/dev/tty
