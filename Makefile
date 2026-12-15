@@ -130,6 +130,10 @@ core-files:
 	@test -s core/openrc/init.d/vantor-network
 	@test -s core/openrc/init.d/vantor-console
 	@test -s core/hardware/vantor-hw
+	@test -s core/hardware/vantor-devices
+	@sh -n core/hardware/vantor-devices
+	@test -s docs/device-manager.md
+	@test -s tests/test_vantor_devices.py
 	@test -s core/boot/vantor-fb-splash.c
 	@grep -q 'VANTOR Hardware' core/hardware/vantor-hw
 	@sh -n core/hardware/vantor-hw
