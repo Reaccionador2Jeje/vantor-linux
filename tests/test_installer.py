@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 import os
+import fcntl
+import pty
+import struct
+import termios
 import shlex
 import shutil
 import subprocess
@@ -56,6 +60,50 @@ class InstallerContractTests(unittest.TestCase):
         self.assertIn('refusing to modify the Live root', script)
         self.assertIn('target is not a mounted filesystem', script)
         self.assertIn('GRUB configuration is missing; prepare boot files first', script)
+
+    def test_installer_is_a_full_screen_tui_not_a_cli_fallback(self) -> None:
+        script = (ROOT / "installer/vantor-install").read_text()
+        self.assertIn(r"\\033[?1049h", script)
+        self.assertIn(r"\\033[?1049l", script)
+        self.assertIn("ui_read_key()", script)
+        self.assertIn("run_action()", script)
+        self.assertNotIn("dialog --stdout", script)
+        self.assertNotIn("Select: ", script)
+
+    def test_full_screen_menu_enters_and_restores_alternate_screen(self) -> None:
+        master, slave = pty.openpty()
+        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
+        command = (
+            f". {shlex.quote(str(ROOT / 'installer/vantor-install'))}; "
+            'action=$(menu); printf "ACTION=%s\\n" "$action"'
+        )
+        env = {**os.environ, "VANTOR_INSTALLER_LIBRARY": "1"}
+        process = subprocess.Popen(
+            ["sh", "-c", command], stdin=slave, stdout=slave, stderr=slave,
+            env=env, close_fds=True,
+        )
+        os.close(slave)
+        try:
+            os.write(master, b"q\\n")
+            process.wait(timeout=5)
+            output = bytearray()
+            while True:
+                try:
+                    chunk = os.read(master, 65536)
+                except OSError:
+                    break
+                if not chunk:
+                    break
+                output.extend(chunk)
+            rendered = output.decode("utf-8", errors="replace")
+            self.assertIn("ACTION=exit", rendered)
+            self.assertIn("\\x1b[?1049h", rendered)
+            self.assertIn("\\x1b[?1049l", rendered)
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait()
+            os.close(master)
 
     def test_installer_shell_syntax(self) -> None:
         shell = shutil.which("sh")
