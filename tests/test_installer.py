@@ -78,21 +78,19 @@ class InstallerContractTests(unittest.TestCase):
         self.assertNotIn("Select: ", script)
 
     def test_full_screen_menu_enters_and_restores_alternate_screen(self) -> None:
-        master, slave = pty.openpty()
-        fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
         command = (
             f". {shlex.quote(str(ROOT / 'installer/vantor-install'))}; "
             'action=$(menu); printf "ACTION=%s\\n" "$action"'
         )
         env = {**os.environ, "VANTOR_INSTALLER_LIBRARY": "1"}
-        process = subprocess.Popen(
-            ["sh", "-c", command], stdin=slave, stdout=slave, stderr=slave,
-            env=env, close_fds=True,
-        )
-        os.close(slave)
+        pid, master = pty.fork()
+        if pid == 0:
+            os.environ.update(env)
+            os.execvpe("sh", ["sh", "-c", command], os.environ)
+        fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
         try:
-            os.write(master, b"q\n")
-            process.wait(timeout=5)
+            os.write(master, b"q")
+            _, status = os.waitpid(pid, 0)
             output = bytearray()
             while True:
                 try:
@@ -103,13 +101,17 @@ class InstallerContractTests(unittest.TestCase):
                     break
                 output.extend(chunk)
             rendered = output.decode("utf-8", errors="replace")
+            self.assertTrue(os.WIFEXITED(status), rendered)
+            self.assertEqual(os.WEXITSTATUS(status), 0, rendered)
             self.assertIn("ACTION=exit", rendered)
-            self.assertIn("\x1b[?1049h", rendered)
-            self.assertIn("\x1b[?1049l", rendered)
+            self.assertIn("\\x1b[?1049h", rendered)
+            self.assertIn("\\x1b[?1049l", rendered)
         finally:
-            if process.poll() is None:
-                process.kill()
-                process.wait()
+            try:
+                os.kill(pid, 9)
+                os.waitpid(pid, os.WNOHANG)
+            except ProcessLookupError:
+                pass
             os.close(master)
 
     def test_installer_shell_syntax(self) -> None:
