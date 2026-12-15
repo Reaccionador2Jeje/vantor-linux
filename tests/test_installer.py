@@ -63,8 +63,8 @@ class InstallerContractTests(unittest.TestCase):
 
     def test_installer_is_a_full_screen_tui_not_a_cli_fallback(self) -> None:
         script = (ROOT / "installer/vantor-install").read_text()
-        self.assertIn(r"\\033[?1049h", script)
-        self.assertIn(r"\\033[?1049l", script)
+        self.assertIn(r"\033[?1049h", script)
+        self.assertIn(r"\033[?1049l", script)
         self.assertIn("ui_read_key()", script)
         self.assertIn("run_action()", script)
         self.assertNotIn("dialog --stdout", script)
@@ -84,7 +84,7 @@ class InstallerContractTests(unittest.TestCase):
         )
         os.close(slave)
         try:
-            os.write(master, b"q\\n")
+            os.write(master, b"q\n")
             process.wait(timeout=5)
             output = bytearray()
             while True:
@@ -97,8 +97,8 @@ class InstallerContractTests(unittest.TestCase):
                 output.extend(chunk)
             rendered = output.decode("utf-8", errors="replace")
             self.assertIn("ACTION=exit", rendered)
-            self.assertIn("\\x1b[?1049h", rendered)
-            self.assertIn("\\x1b[?1049l", rendered)
+            self.assertIn("\x1b[?1049h", rendered)
+            self.assertIn("\x1b[?1049l", rendered)
         finally:
             if process.poll() is None:
                 process.kill()
