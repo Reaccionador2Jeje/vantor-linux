@@ -3,6 +3,8 @@
 set -eu
 
 VERSION="0.5.0"
+UI_ACTIVE=0
+UI_STTY=""
 TARGET=""
 HOSTNAME="vantor"
 USERNAME="live"
@@ -52,8 +54,10 @@ ui_start() {
     UI_COLS=$2
     [ -n "$UI_ROWS" ] || UI_ROWS=24
     [ -n "$UI_COLS" ] || UI_COLS=80
-    [ "$UI_ROWS" -ge 24 ] || UI_ROWS=24
-    [ "$UI_COLS" -ge 60 ] || UI_COLS=60
+    [ "$UI_ROWS" -gt 0 ] || UI_ROWS=24
+    [ "$UI_COLS" -gt 0 ] || UI_COLS=80
+    [ "$UI_ROWS" -ge 24 ] || die "terminal must be at least 24 rows high"
+    [ "$UI_COLS" -ge 80 ] || die "terminal must be at least 80 columns wide"
     stty echo icanon </dev/tty 2>/dev/null || true
     printf '\033[?1049h\033[?25l\033[2J\033[H' >/dev/tty
 }
