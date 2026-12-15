@@ -61,6 +61,13 @@ class InstallerContractTests(unittest.TestCase):
         self.assertIn('target is not a mounted filesystem', script)
         self.assertIn('GRUB configuration is missing; prepare boot files first', script)
 
+    def test_live_busybox_builds_include_required_tui_applets(self) -> None:
+        for path in ("build/scripts/build-busybox.sh", "build/scripts/build-busybox-legacy.sh"):
+            script = (ROOT / path).read_text()
+            for applet in ("CONFIG_OD", "CONFIG_STTY", "CONFIG_TR", "CONFIG_TAIL", "CONFIG_MKTEMP"):
+                self.assertIn(applet, script, f"{path}: {applet}")
+            self.assertIn("od stty tr tail mktemp", script)
+
     def test_installer_is_a_full_screen_tui_not_a_cli_fallback(self) -> None:
         script = (ROOT / "installer/vantor-install").read_text()
         self.assertIn(r"\033[?1049h", script)
