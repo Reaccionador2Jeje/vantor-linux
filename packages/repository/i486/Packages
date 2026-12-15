@@ -7,7 +7,6 @@ jq	1.8.1	i486	82045191220987d96c363ebfa215218f4d4a4dc80de60ef0bfd79ab3905a887b	j
 less	710	i486	462e2af1ac9d92ef8acf2f499d15c7e9862605fb9d3f74fdf015a5ec577f0a2b	less-710-i486.tar.gz	less 710 terminal pager, statically linked with musl	
 vantor-base-files	0.1.0	i486	c32895585b34abf82bd860f791392c2db61f9ba528ab5d4d388eb6c440d02f4a	vantor-base-files-0.1.0-i486.tar.gz	VANTOR Minimal i486 base files and static 486-compatible BusyBox	
 vantor-profile-minimal	0.1.0	i486	75a9a98d6ffea463cf4a4f08f8b79f8653437850885be5ca901e2930c4d36aa7	vantor-profile-minimal-0.1.0-i486.tar.gz	VANTOR Minimal profile for 486SX/486DX and later 32-bit PCs	vantor-base-files
-vps	0.1.0	i486	261621aa91ceffd74d3655feb920f1b60291a5707794a898c726b423f575b0b0	vps-0.1.0-all.tar.gz	VANTOR terminal utility: vps	
 vdf	0.1.0	i486	3200e7e249e247e62b6de98ecc39bdef531833346463b80308c29af056f96639	vdf-0.1.0-all.tar.gz	VANTOR terminal utility: vdf	
 vdu	0.1.0	i486	b78d2864db1a2f7b9975c3007f9757f5da48d2867bce7970c3e0be71f56e7b78	vdu-0.1.0-all.tar.gz	VANTOR terminal utility: vdu	
 vports	0.1.0	i486	5bedb29dda9d1b165c0957973ecd8cbe7386f764dae159dc02b5691860b35289	vports-0.1.0-all.tar.gz	VANTOR terminal utility: vports	
@@ -34,3 +33,4 @@ vusers	0.1.0	i486	c59537241f74242270bfe27b9c6385a7199f8f498a601da551260e622a2397
 vtime	0.1.0	i486	39f7d560539b09d6aadfc05f02de72989b0c9a9ecf4d220e0afdd534d76f4123	vtime-0.1.0-all.tar.gz	VANTOR terminal utility: vtime	
 vchecksum	0.1.0	i486	1ff62d001df4acb516b3c420cd96d206f1db5d3be5277c68779db8d27f1558e1	vchecksum-0.1.0-all.tar.gz	VANTOR terminal utility: vchecksum	
 varchive	0.1.0	i486	78381e9aa686714f4e7399f430790b161f697042afa22fe12ad35a6c1c435d68	varchive-0.1.0-all.tar.gz	VANTOR terminal utility: varchive	
+vps	0.1.0	i486	261621aa91ceffd74d3655feb920f1b60291a5707794a898c726b423f575b0b0	vps-0.1.0-all.tar.gz	VANTOR terminal utility: vps	
