@@ -686,6 +686,7 @@ case "${1:-help}" in
     version|--version) echo "VANTOR Control $VERSION" ;;
     info) [ -r /etc/os-release ] && cat /etc/os-release ;;
     hardware) exec /usr/bin/vantor-hw ;;
+    devices) shift; exec /usr/sbin/vantor-devices "$@" ;;
     storage) shift; if [ "$#" -gt 0 ]; then exec /usr/sbin/vantor-storage "$@"; else exec /usr/sbin/vantor-storage status; fi ;;\n    service) shift; exec /usr/sbin/vantor-service "$@" ;;
     doctor) exec /usr/bin/vantor-doctor "$@" ;;
     recovery)
@@ -728,6 +729,10 @@ case "${1:-help}" in
     *) usage >&2; exit 2 ;;
 esac
 """, 0o755)
+
+    device_tool = ROOT / "core/hardware/vantor-devices"
+    shutil.copy2(device_tool, output / "usr/sbin/vantor-devices")
+    (output / "usr/sbin/vantor-devices").chmod(0o755)
 
     hardware_tool = ROOT / "core/hardware/vantor-hw"
     shutil.copy2(hardware_tool, output / "usr/bin/vantor-hw")
