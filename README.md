@@ -60,6 +60,7 @@ These project choices do not imply every component has been validated on every t
 - `build/config/` — versioned build configuration
 - `build/scripts/` — build and validation scripts
 - `docs/` — architecture, branding, and development notes
+- `docs/device-manager.md` — VANTOR Device Manager commands and safety boundaries
 - `kernel/` — kernel configuration and integration
 - `packages/` — package metadata and recipes
 - `rootfs/` — root filesystem skeleton documentation
