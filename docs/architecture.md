@@ -25,7 +25,7 @@ The generated rootfs also provides a complete Minimal filesystem foundation:
 
 The Minimal payload starts with VANTOR Base Files and static BusyBox. BusyBox supplies the bootstrap shell, core utilities and its `vi` applet. `sudo`, standalone `nano`, full `vim`, and `fastfetch` are planned separate packages; a sudoers policy does not mean the sudo executable is already installed.
 
-The native `vantor-install` TUI uses `dialog` when present and a keyboard menu fallback otherwise. In this first stage it installs the published Minimal Nyan profile into an already-mounted empty filesystem and provisions accounts. Disk partitioning, formatting, fstab generation and bootloader installation are deliberately outside its current scope.
+The native `vantor-install` 0.5.0 interface is a full-screen POSIX-shell TUI using the terminal alternate screen, keyboard navigation, full-screen prompts and bounded task-output views. It does not depend on `dialog` and has no line-oriented CLI fallback. Provisioning and guarded disk/boot operations remain separate from the UI layer.
 
 The first x86_64 Minimal package is built by `.github/workflows/build-nyan-minimal.yml`. It assembles the generated rootfs and static BusyBox, removes archive symlinks, and supplies real BusyBox copies at `/bin/sh` and `/sbin/init` so the archive can pass Nyan's current no-links policy and bootstrap execution.
 
