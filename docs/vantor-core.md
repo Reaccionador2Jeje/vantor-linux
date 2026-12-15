@@ -10,6 +10,7 @@ VANTOR Core is the small distribution-owned userspace layer. BusyBox supplies st
 - **Sudo 1.9.17p2** (`/usr/bin/sudo`, `/usr/bin/visudo`): statically linked privilege delegation with the sudoers policy embedded in the executable. The temporary Live account uses a passwordless rule; the installer removes it, while the general `wheel` rule requires authentication.\n- **VANTOR Control 0.1.0** (`/usr/bin/vantorctl`): dispatches system information and diagnostics. Its service and log commands delegate to OpenRC.
 - **VANTOR Doctor 0.2.0** (`/usr/bin/vantor-doctor`): built-in offline read-only checks for core binaries, virtual filesystem mounts, user environment, Nyan configuration, OpenRC and network-interface presence.
 - **VANTOR Hardware 0.1.0** (`/usr/bin/vantor-hw`): read-only inventory of CPU, memory, block devices, PCI devices and bound drivers, VirtIO devices, USB devices and network interfaces.
+- **VANTOR Device Manager 0.1.0** (`/usr/sbin/vantor-devices`): read-only PCI, USB, VirtIO, network and block-device inventory with bound-driver and module-candidate reporting. It never changes driver bindings or device state.
 - **VANTOR Modules** (`/usr/sbin/vantor-modules`): loads optional storage, filesystem, VirtIO, USB and network drivers listed in `/etc/modules`.
 - **VANTOR Network** (`/usr/sbin/vantor-network`): reads installer settings as data, validates interface and IPv4 fields, applies static IPv4 or starts BusyBox DHCP.
 - **VANTOR Storage** (`/usr/sbin/vantor-storage`): reports block devices, mounted filesystems and kernel filesystem support. Its explicit mount commands do not partition or format disks.
@@ -32,6 +33,7 @@ The `nonetwork` recovery runlevel keeps the console available but omits local fi
 |---|---|
 | `vantorctl info` | Show OS release metadata |
 | `vantorctl hardware` | Run the VANTOR Hardware inventory |
+| `vantorctl devices [COMMAND]` | Run the VANTOR Device Manager (`scan`, `pci`, `usb`, `virtio`, `network`, `block`, `summary`) |
 | `vantorctl network` | Report network interface operational states |
 | `vantorctl storage scan` | List detected block devices and mounted filesystems |
 | `vantorctl storage filesystems` | Show filesystem support exposed by the kernel |
