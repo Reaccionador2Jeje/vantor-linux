@@ -62,6 +62,11 @@ set_config CONFIG_FEATURE_FDISK_ADVANCED y
 set_config CONFIG_MKFS_EXT2 y
 set_config CONFIG_MKFS_VFAT y
 set_config CONFIG_DD y
+set_config CONFIG_OD y
+set_config CONFIG_STTY y
+set_config CONFIG_TR y
+set_config CONFIG_TAIL y
+set_config CONFIG_MKTEMP y
 
 make -C "$SOURCE_DIR" O="$BUILD_DIR" CC="$CC_LEGACY" oldconfig </dev/null
 grep -q '^CONFIG_STATIC=y$' "$BUILD_DIR/.config"
@@ -73,7 +78,7 @@ make -C "$SOURCE_DIR" O="$BUILD_DIR" CC="$CC_LEGACY" CONFIG_PREFIX="$ROOTFS" ins
 file "$ROOTFS/bin/busybox" | grep -q 'ELF 32-bit'
 readelf -h "$ROOTFS/bin/busybox" | grep -q 'Intel 80386'
 "$ROOTFS/bin/busybox" --list > "$BUILD_DIR/applets.txt"
-for applet in init start-stop-daemon vi getty su mdev udhcpc ip mount umount passwd chpasswd reboot halt poweroff switch_root fdisk mkfs.ext2 mkfs.vfat; do
+for applet in init start-stop-daemon vi getty su mdev udhcpc ip mount umount passwd chpasswd reboot halt poweroff switch_root fdisk mkfs.ext2 mkfs.vfat od stty tr tail mktemp; do
     grep -qx "$applet" "$BUILD_DIR/applets.txt" || { echo "[ERROR] Legacy BusyBox applet missing: $applet" >&2; exit 1; }
 done
 echo "[OK] Static i486 BusyBox built and installed into build/work/rootfs-legacy."
