@@ -25,7 +25,7 @@ for arch in x86_64 i486 aarch64; do
     core/hardware/vantor-hw usr/local/bin/vantor-hw
   if [[ "$arch" != aarch64 ]]; then
     make_pkg "$arch" vantor-installer \
-      "VANTOR text-mode system installer" \
+      "VANTOR full-screen terminal system installer" \
       installer/vantor-install usr/local/sbin/vantor-install
   fi
   for file in vantor-mark.svg vantor-lockup.svg theme.json theme.css; do
