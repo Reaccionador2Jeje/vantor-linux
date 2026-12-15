@@ -77,7 +77,7 @@ ui_header() {
 }
 
 ui_getbyte() {
-    dd if=/dev/tty bs=1 count=1 2>/dev/null | od -An -tu1 | tr -d '[:space:]'
+    dd if=/dev/tty bs=1 count=1 2>/dev/null | od -A n -t u1 | tr -d ' \n'
 }
 
 ui_read_key() {
