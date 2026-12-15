@@ -1,0 +1,130 @@
+#!/bin/sh
+# VANTOR Device Manager 0.1.0 — read-only hardware/driver inventory.
+# It never loads, unloads, binds, unbinds, or changes device configuration.
+set -u
+VERSION=0.1.0
+SYS_ROOT=${VANTOR_SYS_ROOT:-/sys}
+PROC_ROOT=${VANTOR_PROC_ROOT:-/proc}
+
+usage() {
+    cat <<'EOF'
+VANTOR Device Manager 0.1.0
+Usage: vantor-devices [scan|pci|usb|virtio|network|block|summary|version|help]
+
+Read-only inventory of devices, bound drivers, modaliases and available
+module candidates. No hardware configuration is changed.
+EOF
+}
+read_value() {
+    [ -r "$1" ] && { IFS= read -r value < "$1" || :; printf '%s' "$value"; }
+}
+driver_name() {
+    if [ -L "$1/driver" ]; then
+        name=$(readlink "$1/driver" 2>/dev/null) || name=
+        printf '%s' "${name##*/}"
+    else
+        printf '%s' "unbound"
+    fi
+}
+module_candidates() {
+    alias=$(read_value "$1/modalias")
+    [ -n "$alias" ] || { printf '%s' "unknown"; return; }
+    if command -v modprobe >/dev/null 2>&1; then
+        candidates=$(modprobe -R "$alias" 2>/dev/null | tr '\n' ' ')
+        [ -n "$candidates" ] && { printf '%s' "$candidates"; return; }
+    fi
+    printf '%s' "not-resolved"
+}
+print_device() {
+    path=$1
+    kind=$2
+    [ -d "$path" ] || return 0
+    name=${path##*/}
+    driver=$(driver_name "$path")
+    modalias=$(read_value "$path/modalias")
+    candidates=$(module_candidates "$path")
+    case "$kind" in
+        pci)
+            vendor=$(read_value "$path/vendor"); device=$(read_value "$path/device")
+            class=$(read_value "$path/class")
+            printf 'PCI %s vendor=%s device=%s class=%s driver=%s modules=%s\n' \
+                "$name" "${vendor:-unknown}" "${device:-unknown}" \
+                "${class:-unknown}" "$driver" "$candidates"
+            ;;
+        usb)
+            vendor=$(read_value "$path/idVendor"); device=$(read_value "$path/idProduct")
+            product=$(read_value "$path/product"); manufacturer=$(read_value "$path/manufacturer")
+            printf 'USB %s vendor=%s product_id=%s manufacturer=%s name=%s driver=%s modules=%s\n' \
+                "$name" "${vendor:-unknown}" "${device:-unknown}" \
+                "${manufacturer:-unknown}" "${product:-unknown}" "$driver" "$candidates"
+            ;;
+        virtio)
+            vendor=$(read_value "$path/vendor"); device=$(read_value "$path/device")
+            printf 'VirtIO %s vendor=%s device=%s driver=%s modules=%s\n' \
+                "$name" "${vendor:-unknown}" "${device:-unknown}" "$driver" "$candidates"
+            ;;
+    esac
+}
+scan_dir() {
+    directory=$1
+    kind=$2
+    [ -d "$directory" ] || { printf 'No %s device directory available.\n' "$kind"; return 0; }
+    found=0
+    for path in "$directory"/*; do
+        [ -d "$path" ] || continue
+        found=1
+        print_device "$path" "$kind"
+    done
+    [ "$found" -eq 1 ] || printf 'No %s devices detected.\n' "$kind"
+}
+scan_network() {
+    directory="$SYS_ROOT/class/net"
+    [ -d "$directory" ] || { echo "Network sysfs data unavailable."; return 0; }
+    for path in "$directory"/*; do
+        [ -d "$path" ] || continue
+        name=${path##*/}
+        state=$(read_value "$path/operstate")
+        address=$(read_value "$path/address")
+        [ "$name" = lo ] && continue
+        printf 'NET %s state=%s address=%s\n' "$name" "${state:-unknown}" "${address:-unknown}"
+    done
+}
+scan_block() {
+    directory="$SYS_ROOT/block"
+    [ -d "$directory" ] || { echo "Block-device sysfs data unavailable."; return 0; }
+    for path in "$directory"/*; do
+        [ -d "$path" ] || continue
+        name=${path##*/}
+        sectors=$(read_value "$path/size")
+        removable=$(read_value "$path/removable")
+        printf 'BLOCK %s sectors=%s removable=%s\n' "$name" "${sectors:-unknown}" "${removable:-unknown}"
+    done
+}
+summary() {
+    printf 'VANTOR Device Manager %s\n' "$VERSION"
+    printf 'Kernel: %s\n' "$(uname -r 2>/dev/null || echo unknown)"
+    printf 'PCI: '; if [ -d "$SYS_ROOT/bus/pci/devices" ]; then find "$SYS_ROOT/bus/pci/devices" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l; else echo 0; fi
+    printf 'USB: '; if [ -d "$SYS_ROOT/bus/usb/devices" ]; then find "$SYS_ROOT/bus/usb/devices" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l; else echo 0; fi
+    printf 'VirtIO: '; if [ -d "$SYS_ROOT/bus/virtio/devices" ]; then find "$SYS_ROOT/bus/virtio/devices" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l; else echo 0; fi
+    printf 'Network interfaces: '; if [ -d "$SYS_ROOT/class/net" ]; then find "$SYS_ROOT/class/net" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l; else echo 0; fi
+    printf 'Block devices: '; if [ -d "$SYS_ROOT/block" ]; then find "$SYS_ROOT/block" -mindepth 1 -maxdepth 1 2>/dev/null | wc -l; else echo 0; fi
+}
+case "${1:-scan}" in
+    scan)
+        echo "VANTOR Device Manager — read-only scan"
+        scan_dir "$SYS_ROOT/bus/pci/devices" pci
+        scan_dir "$SYS_ROOT/bus/usb/devices" usb
+        scan_dir "$SYS_ROOT/bus/virtio/devices" virtio
+        scan_network
+        scan_block
+        ;;
+    pci) scan_dir "$SYS_ROOT/bus/pci/devices" pci ;;
+    usb) scan_dir "$SYS_ROOT/bus/usb/devices" usb ;;
+    virtio) scan_dir "$SYS_ROOT/bus/virtio/devices" virtio ;;
+    network) scan_network ;;
+    block) scan_block ;;
+    summary) summary ;;
+    version) echo "$VERSION" ;;
+    help|-h|--help) usage ;;
+    *) usage >&2; exit 2 ;;
+esac
