@@ -163,9 +163,9 @@ menu() {
         printf '\n\n Up/Down or j/k: move     Enter: select     q/Esc: exit\n' >/dev/tty
         key=$(ui_read_key)
         case "$key" in
-            UP) [ "$selected" -gt 1 ] && selected=$((selected - 1));;
-            DOWN) [ "$selected" -lt 15 ] && selected=$((selected + 1));;
-            QUIT|ESC) selected=15;;
+            UP) if [ "$selected" -gt 1 ]; then selected=$((selected - 1)); fi;;
+            DOWN) if [ "$selected" -lt 15 ]; then selected=$((selected + 1)); fi;;
+            QUIT|ESC) ui_end; printf exit; return 0;;
             ENTER)
                 case "$selected" in
                     1) action=easy;; 2) action=prepare;; 3) action=install;;
