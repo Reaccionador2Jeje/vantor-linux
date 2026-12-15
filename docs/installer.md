@@ -10,6 +10,7 @@
 - Every action runs with its output captured; the installer returns to a bounded full-screen result view instead of flooding the terminal.
 - Restores the original terminal mode and screen when leaving the interface.
 - Does not require `dialog`, `whiptail`, Python, or an external TUI runtime; the UI is implemented in POSIX shell with BusyBox-compatible terminal utilities.
+- The Live BusyBox builds explicitly include `dd`, `od`, `stty`, `tr`, `tail` and `mktemp`, which the interface uses. A terminal of at least 80 columns by 24 rows is required.
 - Requires an interactive TTY. It deliberately refuses to fall back to a line-oriented pseudo-installer when no TTY is available.
 
 ## Minimal installation flow
