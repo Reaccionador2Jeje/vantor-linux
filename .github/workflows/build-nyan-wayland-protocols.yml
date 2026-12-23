@@ -1,0 +1,74 @@
+name: Build VANTOR Wayland protocol data
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "tools/build-nyan-wayland-protocols.sh"
+      - "tests/test_wayland_protocols_builder.py"
+      - "packages/catalog.tsv"
+      - ".github/workflows/build-nyan-wayland-protocols.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/build-nyan-wayland-protocols.sh"
+      - "tests/test_wayland_protocols_builder.py"
+      - "packages/catalog.tsv"
+      - ".github/workflows/build-nyan-wayland-protocols.yml"
+      - "tools/publish-package.sh"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vantor-wayland-protocols-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential curl xz-utils python3 meson ninja-build pkg-config
+      - name: Validate builder and desktop profile
+        run: |
+          bash -n tools/build-nyan-wayland-protocols.sh
+          python3 -m unittest tests.test_wayland_protocols_builder -v
+          python3 tools/validate-desktop-profiles.py
+      - name: Build and validate architecture-independent protocol data
+        run: bash tools/build-nyan-wayland-protocols.sh build/nyan-wayland
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wayland-protocols-1.49-${{ github.sha }}
+          path: build/nyan-wayland/wayland-protocols-1.49-all.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: wayland-protocols-1.49-${{ github.sha }}
+          path: build/nyan-wayland
+      - name: Publish verified data package to supported architecture indexes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          archive=build/nyan-wayland/wayland-protocols-1.49-all.tar.gz
+          for arch in x86_64 i486 aarch64; do
+            bash tools/publish-package.sh \
+              "$archive" wayland-protocols 1.49 "$arch" \
+              "Wayland protocol XML definitions and pkg-config metadata (architecture-independent data)"
+          done

@@ -89,7 +89,7 @@ class InstallerContractTests(unittest.TestCase):
             os.execvpe("sh", ["sh", "-c", command], os.environ)
         fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 80, 0, 0))
         try:
-            os.write(master, b"q\\n")
+            os.write(master, b"q\n")
             _, status = os.waitpid(pid, 0)
             output = bytearray()
             while True:
@@ -104,8 +104,8 @@ class InstallerContractTests(unittest.TestCase):
             self.assertTrue(os.WIFEXITED(status), rendered)
             self.assertEqual(os.WEXITSTATUS(status), 0, rendered)
             self.assertIn("ACTION=exit", rendered)
-            self.assertIn("\\x1b[?1049h", rendered)
-            self.assertIn("\\x1b[?1049l", rendered)
+            self.assertIn("\x1b[?1049h", rendered)
+            self.assertIn("\x1b[?1049l", rendered)
         finally:
             try:
                 os.kill(pid, 9)

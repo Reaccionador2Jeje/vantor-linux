@@ -63,7 +63,7 @@ vports	network	building	Read-only TCP listening and UDP socket overview
 vman	documentation	building	View local manual pages or command help
 jq	development	published	jq 1.8.1 static musl JSON processor with bundled Oniguruma (x86_64, i486)
 less	editors	published	less 710 static musl terminal pager (x86_64, i486)
-wayland-protocols	desktop	planned	Wayland protocol definitions
+wayland-protocols	desktop	building	Wayland protocol XML/data foundation (build pipeline started; not yet in Nyan indexes)
 wayland	desktop	planned	Wayland client and server libraries
 wlroots	desktop	planned	Wayland compositor library for lightweight sessions
 weston	desktop	planned	Reference Wayland compositor and test session
@@ -258,3 +258,32 @@ kscreen	desktop	planned	KDE display configuration service
 kglobalaccel	desktop	planned	KDE global shortcut daemon
 spectacle	desktop	planned	KDE screenshot utility
 xwayland	desktop	planned	X11 application compatibility on Wayland
+hyprland-protocols	desktop	planned	Hyprland Wayland protocol definitions
+hyprwayland-scanner	development	planned	Hyprland Wayland protocol scanner used when building Hypr* components
+hyprutils	desktop	planned	Version-coupled Hyprland utility library
+hyprlang	desktop	planned	Hyprland configuration-language library
+hyprcursor	desktop	planned	Hyprland cursor theme and runtime library
+hyprgraphics	desktop	planned	Hyprland graphics utility library
+aquamarine	desktop	planned	Hyprland rendering and backend library for DRM, Wayland and session devices
+hyprwire	desktop	planned	Hyprland IPC and wire protocol library
+hyprtoolkit	desktop	planned	Hyprland toolkit library for companion applications
+hyprland-qtutils	desktop	planned	Qt utility dialogs used by Hyprland ecosystem components
+libdisplay-info	desktop	planned	Display identification and EDID parsing library
+libliftoff	desktop	planned	KMS plane assignment helper library
+pixman	desktop	planned	Low-level pixel manipulation and compositing library
+libxcb	desktop	planned	X protocol C-language binding runtime
+xcb-proto	desktop	planned	X protocol descriptions used by libxcb and X11 compatibility dependencies
+xcb-util	desktop	planned	Common XCB utility library
+xcb-util-keysyms	desktop	planned	XCB keyboard symbol utilities
+xcb-util-wm	desktop	planned	XCB window-manager utility library
+xcb-util-errors	desktop	planned	XCB protocol error description library
+libxfixes	desktop	planned	X.Org XFixes client library
+libx11	desktop	planned	X.Org X11 client library for optional Xwayland support
+libxcomposite	desktop	planned	X.Org Composite extension client library
+libxrender	desktop	planned	X.Org Render extension client library
+libxcursor	desktop	planned	X cursor theme and client library
+tomlplusplus	desktop	planned	C++ TOML parser dependency for Hyprland components
+re2	desktop	planned	Regular-expression library used by Hyprland dependencies
+glaze	desktop	planned	C++ serialization dependency used by current Hyprland components
+muparser	desktop	planned	Mathematical expression parser for Hyprland toolkit components
+libxkbcommon	desktop	planned	Keyboard keymap and input handling library for Wayland and X11 sessions
