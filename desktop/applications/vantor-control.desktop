@@ -3,6 +3,6 @@ Type=Application
 Name=VANTOR Control
 Comment=Inspect and manage the VANTOR system
 Exec=xterm -e vantorctl status
-Icon=preferences-system
+Icon=vantor-mark
 Terminal=false
 Categories=System;Settings;

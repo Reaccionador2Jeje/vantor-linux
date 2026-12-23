@@ -1,7 +1,8 @@
 #!/bin/sh
 # Apply the VANTOR wallpaper with a graceful no-extra-dependencies fallback.
 set -eu
-WALLPAPER=/usr/share/backgrounds/vantor/nebula-bloom.svg
+# The package build rasterizes the source SVG and installs this PNG path.
+WALLPAPER=/usr/share/backgrounds/vantor/nebula-bloom.png
 if command -v feh >/dev/null 2>&1 && [ -r "$WALLPAPER" ]; then
     feh --no-fehbg --bg-fill "$WALLPAPER"
 else
