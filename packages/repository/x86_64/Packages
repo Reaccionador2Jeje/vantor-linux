@@ -30,7 +30,6 @@ vdu	0.1.0	x86_64	b78d2864db1a2f7b9975c3007f9757f5da48d2867bce7970c3e0be71f56e7b7
 vports	0.1.0	x86_64	5bedb29dda9d1b165c0957973ecd8cbe7386f764dae159dc02b5691860b35289	vports-0.1.0-all.tar.gz	VANTOR terminal utility: vports	
 vman	0.1.0	x86_64	c173d350d650ea58cbc2d149e76e1cc0ac0eb6565480be123f97628933c4c07c	vman-0.1.0-all.tar.gz	VANTOR terminal utility: vman	
 wayland-protocols	1.49	x86_64	6eb0d037f9c8f7faa916c4b7f4399ffeb38f31b37c433a681d8f5461755a074d	wayland-protocols-1.49-all.tar.gz	Wayland protocol XML definitions and pkg-config metadata (architecture-independent data)	
-vantor-base-files	0.1.0	x86_64	203226b03c2803027691ffbbfbb4289429511256895ba49b7b7184b0ed018b1e	vantor-base-files-0.1.0-x86_64.tar.gz	VANTOR Minimal base files, BusyBox, init and system accounts	
 vantor-profile-minimal	0.1.0	x86_64	a9aabe15ad2e8e12e6ca125c3b3f1168970852c2abf2fa73a38259a2eb511223	vantor-profile-minimal-0.1.0-x86_64.tar.gz	VANTOR primary Minimal installation profile	vantor-base-files
 nano	9.2	x86_64	007f0ad700a80617e4ac55bdfb1db20f82336a6d6dfcde0dcedca24d01f5a067	nano-9.2-x86_64.tar.gz	GNU nano 9.2 tiny static editor (musl + ncurses)	
 htop	3.4.1	x86_64	1ecb217ff2f5335e5c30b010d3f54d60841fd2a43384fb20b2446cdda0ed5696	htop-3.4.1-x86_64.tar.gz	htop 3.4.1 static process monitor (musl + ncurses)	
@@ -40,3 +39,4 @@ less	710	x86_64	3eef14310bbaed4fea77db5a781f4fb5dcaff904ab44083e20ee133e88080bc4
 vantor-session-managers	0.1.0	x86_64	b8e86e9239bfbaa0ded4966295f0918945b6408068ba2479bf9bc167afc278b3	vantor-session-managers-0.1.0-x86_64.tar.gz	VANTOR Nebula Bloom SDDM GDM and LightDM greeter integration	
 vantor-desktop	0.3.0	x86_64	9311462846c3010acc7761d3962ca0697d86dca13986ab30219bc5cafeeb1a5d	vantor-desktop-0.3.0-x86_64.tar.gz	VANTOR Genesis X11 desktop configuration, GTK theme, anime wallpaper and launchers	
 vantor-hyprland-theme	0.3.0	x86_64	0f250c23caad5bfd029f4c35a2b06fd574a47052197f8000c0c82c9b19a95d3a	vantor-hyprland-theme-0.3.0-x86_64.tar.gz	VANTOR Hyprland, Waybar, Hyprpaper and Foot configuration plus original VANTOR anime artwork	
+vantor-base-files	0.1.0	x86_64	cf4e5f434b5759c7c7f4b9b06890666c2cb769669b69544b45598124936914b9	vantor-base-files-0.1.0-x86_64.tar.gz	VANTOR Minimal base files, BusyBox, init and system accounts	
