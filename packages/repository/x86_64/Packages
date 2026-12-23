@@ -21,7 +21,6 @@ vantor-config-backup	0.1.0	x86_64	da492a2980e087e71ba22aae042f63a24d2b355fc3a3f9
 vantor-mountinfo	0.1.0	x86_64	41ec5296aeb3d61268c08c054dc047bfec8ae91cb9958b22dba5129aac2913f1	vantor-mountinfo-0.1.0-all.tar.gz	VANTOR utility: vantor-mountinfo (architecture-independent)	
 fastfetch	0.1.0	x86_64	18c69f7a8868fd0bb40e3690b5083a52a884acbec805da2f02aab419a3e8a5e7	fastfetch-0.1.0-all.tar.gz	VANTOR terminal utility: fastfetch	
 tree	0.1.0	x86_64	56525330801027e43c88416e1364e7ba58c190e0ca3192e83097ae880440ec78	tree-0.1.0-all.tar.gz	VANTOR terminal utility: tree	
-vantor-profile-minimal	0.1.0	x86_64	45dbb27369963db2436b614282cce3a337cae141b83e93fc86e5caba838bcbe4	vantor-profile-minimal-0.1.0-x86_64.tar.gz	VANTOR primary Minimal installation profile	vantor-base-files
 watch	0.1.0	x86_64	a20d171c86256b4295296bfa42067984472f0356d94cd1349c402ad2f328cd0d	watch-0.1.0-all.tar.gz	VANTOR terminal utility: watch	
 which	0.1.0	x86_64	71e066a4c0840ff9ff1e654c1b0815300cb48b3e889cac3057a4f566e89dbabf	which-0.1.0-all.tar.gz	VANTOR terminal utility: which	
 filetype	0.1.0	x86_64	707fb6392fb407e4115289dab8723c4fa66c78de78314db0c89160e53a949f93	filetype-0.1.0-all.tar.gz	VANTOR terminal utility: filetype	
@@ -40,3 +39,4 @@ vman	0.1.0	x86_64	c173d350d650ea58cbc2d149e76e1cc0ac0eb6565480be123f97628933c4c0
 wayland-protocols	1.49	x86_64	6eb0d037f9c8f7faa916c4b7f4399ffeb38f31b37c433a681d8f5461755a074d	wayland-protocols-1.49-all.tar.gz	Wayland protocol XML definitions and pkg-config metadata (architecture-independent data)	
 vantor-desktop	0.2.0	x86_64	e0fb524a5a9ce50aa7b91acef6c35ebcd5f266c2c9f4402db2b3892fd59d3cfe	vantor-desktop-0.2.0-x86_64.tar.gz	VANTOR Genesis X11 desktop configuration, theme, panels, wallpaper and launchers	
 vantor-base-files	0.1.0	x86_64	203226b03c2803027691ffbbfbb4289429511256895ba49b7b7184b0ed018b1e	vantor-base-files-0.1.0-x86_64.tar.gz	VANTOR Minimal base files, BusyBox, init and system accounts	
+vantor-profile-minimal	0.1.0	x86_64	a9aabe15ad2e8e12e6ca125c3b3f1168970852c2abf2fa73a38259a2eb511223	vantor-profile-minimal-0.1.0-x86_64.tar.gz	VANTOR primary Minimal installation profile	vantor-base-files
